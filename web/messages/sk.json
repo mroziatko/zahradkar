@@ -29,7 +29,8 @@
     "plants": "Rastliny",
     "unmaintained": "Neudržiavané hriadky",
     "notifications": "Upozornenia",
-    "adminNotifications": "Nastavenie upozornení"
+    "adminNotifications": "Nastavenie upozornení",
+    "adminTasks": "Správa úloh"
   },
   "people": {
     "title": "Ľudia",
@@ -432,5 +433,33 @@
     "resolve": "Označiť za vyriešené",
     "resolved": "vyriešené",
     "confirmations": "{count, plural, =0 {Zatiaľ nikto nepotvrdil} one {Potvrdil 1 pestovateľ} few {Potvrdili # pestovatelia} other {Potvrdilo # pestovateľov}}"
+  },
+  "tasks": {
+    "title": "Úlohy",
+    "manage": "Správa úloh",
+    "manageTitle": "Správa úloh",
+    "mine": "Moje",
+    "open": "Voľné",
+    "noneMine": "Nemáte pridelenú žiadnu úlohu.",
+    "noneOpen": "Žiadne voľné úlohy.",
+    "done": "hotovo",
+    "complete": "Hotovo",
+    "claim": "Beriem",
+    "release": "Vrátiť",
+    "error": "Nepodarilo sa uložiť.",
+    "new": "Nová úloha",
+    "taskTitle": "Názov",
+    "note": "Poznámka",
+    "recurrence": "Opakovanie",
+    "create": "Vytvoriť",
+    "assignee": "Zodpovedný",
+    "unassigned": "Nikto",
+    "delete": "Zmazať",
+    "recurrences": {
+      "daily": "Denne",
+      "weekly": "Týždenne",
+      "monthly": "Mesačne",
+      "seasonal": "Sezónne"
+    }
   }
 }

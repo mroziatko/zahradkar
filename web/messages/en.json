@@ -29,7 +29,8 @@
     "plants": "Plants",
     "unmaintained": "Unmaintained beds",
     "notifications": "Notifications",
-    "adminNotifications": "Notification settings"
+    "adminNotifications": "Notification settings",
+    "adminTasks": "Manage tasks"
   },
   "people": {
     "title": "People",
@@ -432,5 +433,33 @@
     "resolve": "Mark resolved",
     "resolved": "resolved",
     "confirmations": "{count, plural, =0 {Nobody confirmed yet} one {1 gardener confirmed} other {# gardeners confirmed}}"
+  },
+  "tasks": {
+    "title": "Tasks",
+    "manage": "Manage tasks",
+    "manageTitle": "Manage tasks",
+    "mine": "Mine",
+    "open": "Open",
+    "noneMine": "Nothing assigned to you.",
+    "noneOpen": "No open tasks.",
+    "done": "done",
+    "complete": "Done",
+    "claim": "Take it",
+    "release": "Give back",
+    "error": "Could not save.",
+    "new": "New task",
+    "taskTitle": "Title",
+    "note": "Note",
+    "recurrence": "Repeats",
+    "create": "Create",
+    "assignee": "Assignee",
+    "unassigned": "Unassigned",
+    "delete": "Delete",
+    "recurrences": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "seasonal": "Seasonal"
+    }
   }
 }

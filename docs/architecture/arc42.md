@@ -137,6 +137,10 @@ C4Component
   Rel(api, pests, "validate, store")
   Rel(pests, dbm, "pest_report, pest_confirmation")
   Rel(pests, notify, "alertPest: radius or whole garden")
+  Component(tasks, "Tasks", "TypeScript", "src/lib/tasks, app/tasks, app/admin/tasks: recurring tasks, claim, complete per occurrence (ADR-0029)")
+  Rel(pages, api, "tasks: GET/POST /api/tasks, PUT/DELETE /api/tasks/[id] (admin), POST/DELETE /api/tasks/[id]/claim, POST /api/tasks/[id]/complete")
+  Rel(api, tasks, "validate, store")
+  Rel(tasks, dbm, "task, task_completion")
 ```
 
 | Path | Responsibility |
@@ -149,8 +153,9 @@ C4Component
 | `web/src/lib/plants/suggest.ts`, `lib/beds/suggest.ts`, `app/bed/[id]/suggest` | Planting suggestions: pure ranking by neighbours' crops and the companion table, page per bed and season (ADR-0022). |
 | `web/src/lib/beds/unmaintained.ts`, `unmaintained-days.ts`, `app/admin/unmaintained`, `app/api/beds/[id]/alerts` | Unmaintained-bed counter (days since the last field-book entry, winter months paused), anonymous reminder and report to the admin, admin settings and open reports (ADR-0023). |
 | `web/src/app/manifest.ts`, `app/Pwa.tsx`, `public/sw.js`, `public/offline.html`, `public/icons` | PWA shell: web app manifest, install button, service worker with offline page and Web Push display (ADR-0025). |
-| `web/src/app/TabBar.tsx`, `app/bed/page.tsx`, `app/tasks` | Mobile tab bar rendered by the root layout for signed-in users; `/bed` redirects to the own bed; Tasks placeholder (ADR-0026). |
+| `web/src/app/TabBar.tsx`, `app/bed/page.tsx`, `app/tasks` | Mobile tab bar rendered by the root layout for signed-in users; `/bed` redirects to the own bed; Tasks tab (ADR-0026). |
 | `web/src/lib/pests`, `app/pests`, `app/api/pests` | Pest reports: bed, map point or garden-wide, optional photo, confirmations, resolve by reporter or admin, alert by radius or everyone (ADR-0028). |
+| `web/src/lib/tasks`, `app/tasks`, `app/admin/tasks`, `app/api/tasks` | Recurring tasks: period key per recurrence (`period.ts`), claim/release/complete, "Mine" and "Open" lists for gardeners, admin create/assign/delete (ADR-0029). |
 | `web/src/lib/board`, `app/board`, `app/api/board`, `app/api/display-name` | Board: categorised posts, comments, admin pinning; authors by self-chosen display name only (ADR-0027). |
 | `web/src/lib/notify`, `app/notifications`, `app/admin/notifications`, `app/api/notifications/push`, `app/api/cron/digest`, `public/sw.js` | Notification infrastructure: `Channel` interface with e-mail and Web Push, built-in and admin-edited templates, per-user categories/channels/pest radius with garden defaults, localized sign-in e-mail, weekly digest (ADR-0024). |
 | `web/src/lib/session.ts` | `requireUser`, `requireAdmin` guards used by pages and actions. |

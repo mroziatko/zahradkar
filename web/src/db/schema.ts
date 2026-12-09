@@ -278,3 +278,23 @@ export const pestConfirmations = pgTable("pest_confirmation", {
   reportId: text("report_id").notNull().references(() => pestReports.id, { onDelete: "cascade" }),
   userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
 }, (t) => [primaryKey({ columns: [t.reportId, t.userId] })]);
+
+export const taskRecurrenceEnum = pgEnum("task_recurrence", ["daily", "weekly", "monthly", "seasonal"]);
+
+// A recurring garden task with one assignee or none; anyone can claim an unassigned one (ADR-0029).
+export const tasks = pgTable("task", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  title: text("title").notNull(),
+  note: text("note").notNull().default(""),
+  recurrence: taskRecurrenceEnum("recurrence").notNull(),
+  assigneeId: text("assignee_id").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+});
+
+// One row per task and occurrence; `period` is the key from lib/tasks/period.ts (e.g. 2026-W50).
+export const taskCompletions = pgTable("task_completion", {
+  taskId: text("task_id").notNull().references(() => tasks.id, { onDelete: "cascade" }),
+  period: text("period").notNull(),
+  userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
+  doneAt: timestamp("done_at", { mode: "date" }).notNull().defaultNow(),
+}, (t) => [primaryKey({ columns: [t.taskId, t.period] })]);
