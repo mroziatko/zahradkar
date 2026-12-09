@@ -366,5 +366,16 @@
       "digest": "Weekly digest",
       "waitlist": "Waitlist offer (e-mail only)"
     }
+  },
+  "nav": {
+    "label": "Main navigation",
+    "map": "Map",
+    "bed": "Bed",
+    "plants": "Plants",
+    "board": "Board",
+    "tasks": "Tasks",
+    "soon": "Coming soon.",
+    "noBedTitle": "No bed yet",
+    "noBedBody": "You have no bed assigned. Get in touch with the garden admin."
   }
 }

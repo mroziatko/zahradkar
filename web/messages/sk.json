@@ -366,5 +366,16 @@
       "digest": "Týždenný prehľad",
       "waitlist": "Ponuka z čakacej listiny (len e-mail)"
     }
+  },
+  "nav": {
+    "label": "Hlavná navigácia",
+    "map": "Mapa",
+    "bed": "Záhon",
+    "plants": "Rastliny",
+    "board": "Nástenka",
+    "tasks": "Úlohy",
+    "soon": "Čoskoro.",
+    "noBedTitle": "Zatiaľ žiadny záhon",
+    "noBedBody": "Nemáte pridelený záhon. Obráťte sa na správcu záhrady."
   }
 }
