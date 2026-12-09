@@ -18,11 +18,14 @@ docker compose up --build
 | web | http://localhost:3000 | the app |
 | mailpit | http://localhost:8025 | catches every e-mail, including sign-in links |
 | db | localhost:5432 | Postgres (`hriadka` / `hriadka`) |
+| s3 | localhost:8333 | SeaweedFS S3 API for photos (`hriadka` / `hriadka-local-secret`) |
 
 Sign in as `admin@hriadka.local` (set `ADMIN_EMAIL` to change it), open Mailpit and click the link.
 That address becomes the first admin; everyone else must be added by an admin under **People**.
 
-Parts can run on their own: `docker compose up db mailpit` starts only the database and mail catcher.
+Parts can run on their own: `docker compose up db mailpit s3` starts the services without the app.
+
+Tests: `npm test` in `web/` runs unit tests; `npm run e2e` runs end-to-end tests against the running stack.
 
 ### If containers can't reach the network
 

@@ -7,10 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "e2e": "node e2e/smoke.mjs"
+    "e2e": "node --test --test-concurrency=1 e2e/*.e2e.*",
+    "test": "node --test src/**/*.test.ts"
   },
   "dependencies": {
     "@auth/drizzle-adapter": "^1.11.3",
+    "aws4fetch": "^1.0.20",
     "drizzle-orm": "^0.45.4",
     "next": "16.5.1",
     "next-auth": "^5.0.0-beta.32",

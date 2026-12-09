@@ -63,13 +63,13 @@ C4Container
   Person(user, "Gardener / admin")
   System_Boundary(h, "Hriadka instance") {
     Container(web, "Web app", "Next.js 16, Node 24", "Pages, server actions, Auth.js API, migrations on start")
-    ContainerDb(db, "Database", "Postgres 17", "Users, sessions; later map, beds, field book, board")
-    Container(store, "Object storage", "S3-compatible / MinIO / Vercel Blob", "Photos and map underlay (planned, #2)")
+    ContainerDb(db, "Database", "Postgres 17", "Users, sessions, file metadata, garden map, beds")
+    Container(store, "Object storage", "S3-compatible; SeaweedFS locally", "Photos and map underlay (ADR-0012)")
   }
   System_Ext(smtp, "SMTP server")
   Rel(user, web, "HTTPS")
   Rel(web, db, "SQL", "postgres-js")
-  Rel(web, store, "S3 API (planned)")
+  Rel(web, store, "S3 API", "aws4fetch")
   Rel(web, smtp, "SMTP")
 ```
 
@@ -80,6 +80,9 @@ C4Component
   title Web app components (C4 level 3)
   Container_Boundary(web, "Web app") {
     Component(pages, "Pages", "React Server Components", "src/app: login, home, admin/people")
+    Component(api, "API routes", "Route handlers", "api/files, files/[id], api/map, api/map/publish; each checks the session")
+    Component(map, "Map model", "TypeScript", "src/lib/map: types, geometry, validation, draft/publish store")
+    Component(storage, "Storage", "aws4fetch", "src/lib/storage.ts; src/lib/upload.ts checks images, 10 MB")
     Component(actions, "Server actions", "Next.js", "src/app/actions.ts and inline actions; every action re-checks the role")
     Component(auth, "Auth", "Auth.js v5", "src/auth.ts: e-mail link, optional Google, invite-only signIn callback, roles in session")
     Component(i18n, "i18n", "next-intl", "src/i18n/request.ts + messages/*.json")
@@ -93,6 +96,9 @@ C4Component
   Rel(auth, dbm, "Drizzle adapter")
   Rel(mig, db, "applies drizzle/*.sql")
   Rel(dbm, db, "SQL")
+  Rel(api, map, "validate, save, publish")
+  Rel(api, storage, "put/get objects")
+  Rel(map, dbm, "garden_map, bed")
 ```
 
 | Path | Responsibility |
@@ -101,7 +107,10 @@ C4Component
 | `web/src/auth.ts` | Auth.js config, role on the session, first-admin bootstrap from `ADMIN_EMAIL`. |
 | `web/src/lib/session.ts` | `requireUser`, `requireAdmin` guards used by pages and actions. |
 | `web/src/db` | Drizzle schema and client. Migrations in `web/drizzle`. |
+| `web/src/lib/map` | Map document types, geometry (area, perimeter, scale), validation of browser input, draft/publish store. |
+| `web/src/lib/storage.ts`, `upload.ts` | S3 client and upload rules. |
 | `web/messages` | UI strings per locale. |
+| `web/e2e` | End-to-end tests against a running stack (`npm run e2e`); unit tests sit next to the code as `*.test.ts` (`npm test`). |
 
 ## 6. Runtime view
 
@@ -127,6 +136,28 @@ sequenceDiagram
   end
 ```
 
+Publishing the map ([map-model.feature](../features/map-model.feature), ADR-0013):
+
+```mermaid
+sequenceDiagram
+  actor A as Admin
+  participant W as Web app
+  participant D as Postgres
+  A->>W: GET /api/map?draft
+  W-->>A: draft + updatedAt
+  A->>W: PUT /api/map {map, baseUpdatedAt}
+  W->>W: validate every field
+  W->>D: lock row; is updatedAt still baseUpdatedAt?
+  alt someone saved meanwhile
+    W-->>A: 409 Conflict
+  else
+    W->>D: store draft, new updatedAt
+    A->>W: POST /api/map/publish
+    W->>D: published = draft; deactivate all beds; upsert beds on the map (id, number, kind, shape, area)
+    W-->>A: publishedAt, bed count
+  end
+```
+
 ## 7. Deployment view
 
 ```mermaid
@@ -136,16 +167,18 @@ C4Deployment
     Container(web, "web", "image built from web/Dockerfile", "port 3000")
     ContainerDb(db, "db", "postgres:17-alpine", "port 5432, volume db-data")
     Container(mail, "mailpit", "axllent/mailpit", "SMTP 1025, UI 8025")
+    Container(s3, "s3", "chrislusf/seaweedfs", "S3 API 8333, volume s3-data")
   }
   Rel(web, db, "SQL")
   Rel(web, mail, "SMTP")
+  Rel(web, s3, "S3 API")
 ```
 
 | Target | How | Notes |
 |---|---|---|
 | Local | `docker compose up --build` | Mailpit catches all e-mail. `docker-compose.hostnet.yml` is a workaround for engines with a broken bridge network. |
-| Vercel | Vercel project on `web/`, Postgres from Neon, any SMTP | Vercel Hobby is non-commercial only; check the terms. |
-| Own server | Same compose file with a real SMTP server and `AUTH_SECRET` | Object storage via MinIO once photos land. |
+| Vercel | Vercel project on `web/`, Postgres from Neon, any SMTP, an S3 bucket (R2, S3, B2…) | Vercel Hobby is non-commercial only; check the terms. Vercel Blob is not supported (ADR-0012). |
+| Own server | Same compose file with a real SMTP server, `AUTH_SECRET` and own S3 credentials | Change the SeaweedFS credentials in `docker-compose.yml`. |
 
 ## 8. Cross-cutting concepts
 
@@ -153,6 +186,8 @@ C4Deployment
 - **Privacy**: names of other gardeners are never sent to a gardener's view, only bed numbers; the board shows a self-chosen display name. Waitlist data is deleted after a retention period (planned).
 - **i18n**: no locale in URLs; cookie, then browser language, then `DEFAULT_LOCALE`. Plants will be keyed by Latin name.
 - **Configuration**: all through environment variables, read at request time (Auth.js lazy config), so one image fits every garden.
+- **Untrusted input**: everything from the browser is validated on the server: the map field by field (`validateMap`), uploads by their first bytes, not the declared type.
+- **Concurrent edits**: whole-document saves carry the version they were based on; a stale save gets 409 (ADR-0013).
 - **Schema changes**: edit `src/db/schema.ts`, run `npx drizzle-kit generate`, commit the SQL; it applies on next start.
 
 ## 9. Architecture decisions
@@ -176,6 +211,8 @@ See [`docs/adr`](../adr/README.md).
 | Sign-in e-mail uses Auth.js's default English text | Slovak users get an English e-mail | Localized template with the notifications work ([#14](https://github.com/mroziatko/zahradkar/issues/14)). |
 | Some Docker engines (Kiri/WSL2) have no bridge networking | Local build/run fails | Host-network builder + `docker-compose.hostnet.yml`, documented in README. |
 | `next-auth` v5 is still beta | API changes on upgrade | Pin the version; upgrade deliberately. |
+| Any signed-in user can read any uploaded file | A gardener could open another bed's field-book photo by its id | Per-file access check with the field book ([#11](https://github.com/mroziatko/zahradkar/issues/11)); `shortcut:` in `files/[id]/route.ts`. |
+| SeaweedFS ignores its S3 config file; auth only via env credentials | A misconfigured deployment allows anonymous S3 access | `e2e/storage.e2e.ts` asserts wrong credentials are refused. |
 
 ## 12. Glossary
 

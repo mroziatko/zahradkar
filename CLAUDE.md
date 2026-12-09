@@ -11,7 +11,7 @@ Open-source community-garden app (Next.js 16 in `web/`, Postgres, Docker). The u
 - Behaviour written as Gherkin in `docs/features/<area>.feature`.
 - `docs/architecture/arc42.md` (C4 diagrams in Mermaid) updated; a new ADR in `docs/adr/` for every new decision, listed in `docs/adr/README.md`.
 - Runs in Docker: `docker compose up --build`, then `npm run e2e` in `web/` passes, extended with the issue's Gherkin scenarios (`web/e2e/`; sign-in links are read from Mailpit, http://localhost:8025).
-- `npx tsc --noEmit` and `npx eslint src` clean in `web/`.
+- `npm test`, `npx tsc --noEmit` and `npx eslint src e2e` clean in `web/`.
 - Commit message ends with `Closes #N`; push to `main`.
 
 ## Gotchas

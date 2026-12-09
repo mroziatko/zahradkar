@@ -1,6 +1,6 @@
 # 0008 – Map as SVG in metres, geometry in code
 
-Date: 2026-12-09 · Status: accepted, not yet built
+Date: 2026-12-09 · Status: accepted; data model and geometry built (#3), editor pending (#4)
 
 ## Context
 Neighbour detection (1.5 m), pest alerts (5 m radius) and bed areas need real distances. A garden is a few

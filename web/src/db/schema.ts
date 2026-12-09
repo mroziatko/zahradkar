@@ -1,5 +1,7 @@
-import { pgTable, text, timestamp, integer, primaryKey, pgEnum } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, integer, primaryKey, pgEnum, jsonb, real, boolean, uniqueIndex } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 import type { AdapterAccountType } from "next-auth/adapters";
+import { BED_KINDS, type GardenMap, type Shape } from "../lib/map/types.ts";
 
 export const roleEnum = pgEnum("role", ["admin", "gardener"]);
 
@@ -15,6 +17,43 @@ export const users = pgTable("user", {
   displayName: text("display_name"),
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
 });
+
+// Uploaded files live in S3 under `key`; the app serves them at /files/:id after an access check.
+export const files = pgTable("file", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  key: text("key").notNull(),
+  contentType: text("content_type").notNull(),
+  size: integer("size").notNull(),
+  uploadedBy: text("uploaded_by").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+});
+
+// The garden map is one document (single row, id 1): the admin edits `draft`, gardeners see `published`.
+export const gardenMap = pgTable("garden_map", {
+  id: integer("id").primaryKey().default(1),
+  draft: jsonb("draft").$type<GardenMap>().notNull(),
+  published: jsonb("published").$type<GardenMap>(),
+  updatedAt: timestamp("updated_at", { mode: "date" }).notNull().defaultNow(),
+  publishedAt: timestamp("published_at", { mode: "date" }),
+});
+
+export const bedKindEnum = pgEnum("bed_kind", BED_KINDS);
+
+// One row per bed ever published; id = the map feature id. Beds removed from the map turn inactive so their
+// field book and history survive (ADR-0009).
+export const beds = pgTable(
+  "bed",
+  {
+    id: text("id").primaryKey(),
+    number: text("number").notNull(),
+    kind: bedKindEnum("kind").notNull(),
+    shape: jsonb("shape").$type<Shape>().notNull(),
+    areaM2: real("area_m2").notNull(),
+    active: boolean("active").notNull().default(true),
+    updatedAt: timestamp("updated_at", { mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("bed_active_number").on(sql`upper(${t.number})`).where(sql`${t.active}`)],
+);
 
 export const accounts = pgTable(
   "account",
