@@ -286,6 +286,7 @@ export default function MapEditor({ initial, updatedAt }: { initial: GardenMap; 
             <>
               <h2>{t("title")}</h2>
               <p className="muted" style={{ margin: 0 }}>{t("panel.features", { count: map.features.length })}</p>
+              <NeighbourSetting />
               <UnderlayPanel u={u} onUpload={upload} onChange={setUnderlay} onRemove={() => commit({ ...map, underlay: undefined })} />
               {errors.length > 0 && (
                 <div className="notice error" role="alert">
@@ -338,6 +339,67 @@ function NumField({ value, label, onCommit, min = 0.01 }: { value: number; label
 }
 
 type Overview = { beds: { id: string; number: string }[]; people: { id: string; email: string }[]; links: { bedId: string; userId: string }[] };
+
+type Neighbours = { threshold: number; beds: { id: string; number: string }[]; pairs: { a: string; b: string; manual: boolean }[] };
+const postJson = (method: string, body: unknown) => fetch("/api/neighbours", { method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
+
+/** The garden-wide distance under which beds count as neighbours (ADR-0016). */
+function NeighbourSetting() {
+  const t = useTranslations("mapEditor.neighbours");
+  const [value, setValue] = useState<number | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => { fetch("/api/neighbours").then((r) => r.json()).then((o: Neighbours) => setValue(o.threshold)).catch(() => setFailed(true)); }, []);
+  async function save(m: number) {
+    const res = await postJson("PUT", { threshold: m });
+    setFailed(!res?.ok);
+    if (res?.ok) setValue(m);
+  }
+  return (
+    <div className="stack" style={{ gap: 8 }} data-testid="neighbour-setting">
+      <span className="ed-sub">{t("settingTitle")}</span>
+      {value !== null && <label className="ed-edge">{t("threshold")}<NumField value={value} label={t("threshold")} min={0} onCommit={save} /></label>}
+      <p className="muted" style={{ margin: 0, fontSize: 13 }}>{t("settingHelp")}</p>
+      {failed && <div className="notice error" role="alert">{t("failed")}</div>}
+    </div>
+  );
+}
+
+/** Neighbours of a published bed: automatic by distance, plus the admin's manual additions and removals (ADR-0016). */
+function BedNeighbours({ bedId }: { bedId: string }) {
+  const t = useTranslations("mapEditor.neighbours");
+  const [ov, setOv] = useState<Neighbours | null>(null);
+  const [pick, setPick] = useState("");
+  const [failed, setFailed] = useState(false);
+  const load = () => fetch("/api/neighbours").then((r) => r.json()).then(setOv).catch(() => setFailed(true));
+  useEffect(() => { load(); }, []);
+  async function set(other: string, neighbour: boolean) {
+    const res = await postJson("POST", { a: bedId, b: other, neighbour });
+    setFailed(!res?.ok);
+    setPick("");
+    load();
+  }
+  if (!ov) return failed ? <div className="notice error" role="alert">{t("failed")}</div> : null;
+  if (!ov.beds.some((b) => b.id === bedId)) return null; // not published yet, the gardeners panel says so
+  const number = (id: string) => ov.beds.find((b) => b.id === id)?.number ?? id;
+  const mine = ov.pairs.filter((p) => p.a === bedId || p.b === bedId).map((p) => ({ id: p.a === bedId ? p.b : p.a, manual: p.manual }));
+  return (
+    <div className="stack" style={{ gap: 8 }} data-testid="bed-neighbours">
+      <span className="ed-sub">{t("title")}</span>
+      <div className="ed-chips">
+        {mine.length === 0 && <span className="muted" style={{ fontSize: 13 }}>{t("none")}</span>}
+        {mine.map((n) => <button key={n.id} className="ed-chip" aria-label={t("remove", { number: number(n.id) })} onClick={() => set(n.id, false)}>{number(n.id)}{n.manual ? " ✎" : ""} ×</button>)}
+      </div>
+      <div className="ed-chips">
+        <select className="input" style={{ height: 36, width: "auto", flex: 1 }} value={pick} onChange={(e) => setPick(e.target.value)} aria-label={t("bed")}>
+          <option value="">{t("choose")}</option>
+          {ov.beds.filter((b) => b.id !== bedId && !mine.some((m) => m.id === b.id)).map((b) => <option key={b.id} value={b.id}>{b.number}</option>)}
+        </select>
+        <button className="ed-chip" disabled={!pick} onClick={() => set(pick, true)}>{t("add")}</button>
+      </div>
+      {failed && <div className="notice error" role="alert">{t("failed")}</div>}
+    </div>
+  );
+}
 
 /** Assign and remove gardeners of a published bed (ADR-0015). Works on the server state, not on the draft. */
 function BedGardeners({ bedId }: { bedId: string }) {
@@ -428,6 +490,7 @@ function Properties({ f, vtx, num, onShape, onUpdate, onType, onRemove, onVtx }:
             </div>
           </div>
           <BedGardeners bedId={f.id} />
+          <BedNeighbours bedId={f.id} />
         </>
       ) : (
         <div className="ed-field">

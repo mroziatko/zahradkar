@@ -20,3 +20,4 @@ numbered in order; to change a decision, add a new ADR that supersedes the old o
 | [0013](0013-map-document-and-bed-table.md) | Map as one draft/published document; beds mirrored into a table | accepted |
 | [0014](0014-map-editor-client-side.md) | Map editor: one client component over pure helpers, autosave by debounce | accepted |
 | [0015](0015-bed-assignments.md) | Bed assignments: a link table to published beds, admin-only API | accepted |
+| [0016](0016-neighbour-detection.md) | Neighbours by edge distance within a garden threshold, plus manual overrides | accepted |

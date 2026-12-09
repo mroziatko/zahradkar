@@ -60,3 +60,47 @@ export function scaleMap(map: GardenMap, f: number): GardenMap {
     underlay: map.underlay && { ...map.underlay, x: map.underlay.x * f, y: map.underlay.y * f, width: map.underlay.width * f },
   };
 }
+
+type Seg = [Point, Point];
+
+function pointSegDist(p: Point, [a, b]: Seg) {
+  const dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+  const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2));
+  return distance(p, { x: a.x + t * dx, y: a.y + t * dy });
+}
+
+const cross = (o: Point, a: Point, b: Point) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+
+function segsCross([a, b]: Seg, [c, d]: Seg) {
+  return cross(a, b, c) * cross(a, b, d) < 0 && cross(c, d, a) * cross(c, d, b) < 0;
+}
+
+const segDist = (s: Seg, t: Seg) =>
+  segsCross(s, t) ? 0 : Math.min(pointSegDist(s[0], t), pointSegDist(s[1], t), pointSegDist(t[0], s), pointSegDist(t[1], s));
+
+function inPolygon(p: Point, pts: Point[]) {
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    if (pts[i].y > p.y !== pts[j].y > p.y && p.x < ((pts[j].x - pts[i].x) * (p.y - pts[i].y)) / (pts[j].y - pts[i].y) + pts[i].x) inside = !inside;
+  }
+  return inside;
+}
+
+const segments = (pts: Point[]): Seg[] => pts.map((p, i) => [p, pts[(i + 1) % pts.length]]);
+
+/** Gap in metres between the edges of two bed shapes (polygon or circle); 0 when they touch or overlap. */
+export function shapeDistance(a: Shape, b: Shape): number {
+  if (a.kind === "circle" && b.kind === "circle") return Math.max(0, distance(a.center, b.center) - a.r - b.r);
+  if (a.kind === "circle" && b.kind === "polygon") return circleToPolygon(a, b);
+  if (a.kind === "polygon" && b.kind === "circle") return circleToPolygon(b, a);
+  if (a.kind !== "polygon" || b.kind !== "polygon") throw new Error("Only polygons and circles have edges");
+  if (inPolygon(a.points[0], b.points) || inPolygon(b.points[0], a.points)) return 0;
+  let best = Infinity;
+  for (const s of segments(a.points)) for (const t of segments(b.points)) best = Math.min(best, segDist(s, t));
+  return best;
+}
+
+function circleToPolygon(c: Extract<Shape, { kind: "circle" }>, p: Extract<Shape, { kind: "polygon" }>) {
+  if (inPolygon(c.center, p.points)) return 0;
+  return Math.max(0, Math.min(...segments(p.points).map((s) => pointSegDist(c.center, s))) - c.r);
+}

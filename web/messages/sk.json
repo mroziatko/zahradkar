@@ -142,6 +142,18 @@
       "add": "Priradiť",
       "publishFirst": "Najprv zverejni mapu, potom môžeš k záhonu priradiť záhradkárov.",
       "failed": "Priradenie sa nepodarilo zmeniť."
+    },
+    "neighbours": {
+      "settingTitle": "Susedia",
+      "threshold": "Vzdialenosť susedov (m)",
+      "settingHelp": "Záhony, ktorých okraje sú takto blízko, sa považujú za susedov.",
+      "title": "Susedia",
+      "none": "Bez susedov",
+      "remove": "Odobrať záhon {number} zo susedov",
+      "bed": "Záhon",
+      "choose": "Vyber záhon…",
+      "add": "Pridať",
+      "failed": "Susedov sa nepodarilo zmeniť."
     }
   }
 }

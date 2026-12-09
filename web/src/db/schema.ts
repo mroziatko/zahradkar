@@ -99,3 +99,20 @@ export const verificationTokens = pgTable(
   },
   (t) => [primaryKey({ columns: [t.identifier, t.token] })],
 );
+
+// Garden-wide settings, single row (id 1). Beds whose edges are within this many metres are neighbours (ADR-0016).
+export const gardenSettings = pgTable("garden_settings", {
+  id: integer("id").primaryKey().default(1),
+  neighbourThresholdM: real("neighbour_threshold_m").notNull().default(1.5),
+});
+
+// Admin's manual correction of the automatic neighbours; (bed_a < bed_b). neighbour=false removes an automatic pair.
+export const bedNeighbourOverrides = pgTable(
+  "bed_neighbour_override",
+  {
+    bedA: text("bed_a").notNull().references(() => beds.id),
+    bedB: text("bed_b").notNull().references(() => beds.id),
+    neighbour: boolean("neighbour").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.bedA, t.bedB] })],
+);

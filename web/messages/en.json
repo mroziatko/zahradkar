@@ -142,6 +142,18 @@
       "add": "Assign",
       "publishFirst": "Publish the map first, then you can assign gardeners to this bed.",
       "failed": "Could not update the assignment."
+    },
+    "neighbours": {
+      "settingTitle": "Neighbours",
+      "threshold": "Neighbour distance (m)",
+      "settingHelp": "Beds whose edges are this close count as neighbours.",
+      "title": "Neighbours",
+      "none": "No neighbours",
+      "remove": "Remove bed {number} from the neighbours",
+      "bed": "Bed",
+      "choose": "Choose a bed…",
+      "add": "Add",
+      "failed": "Could not update the neighbours."
     }
   }
 }
