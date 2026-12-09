@@ -1,0 +1,37 @@
+Feature: Passwordless, invite-only sign-in
+  Only people an admin added can sign in, with a link sent by e-mail.
+  See ADR-0005.
+
+  Background:
+    Given the instance has ADMIN_EMAIL "admin@hriadka.local"
+
+  Scenario: The first admin signs in
+    Given nobody has signed in yet
+    When "admin@hriadka.local" requests a sign-in link
+    Then the sign-in page says "Check your inbox"
+    And an e-mail with a sign-in link is sent to "admin@hriadka.local"
+    When they open the link
+    Then they are signed in
+    And their role is "admin"
+
+  Scenario: An invited gardener signs in
+    Given an admin added "eva@example.com" as a gardener
+    When "eva@example.com" requests a sign-in link and opens it
+    Then they are signed in
+    And their role is "gardener"
+
+  Scenario: A stranger is refused
+    When "stranger@example.com" requests a sign-in link
+    Then no e-mail is sent
+    And no account is created
+    And the sign-in page says the e-mail is not known and to ask the admin
+
+  Scenario: Google sign-in only when configured
+    Given AUTH_GOOGLE_ID and AUTH_GOOGLE_SECRET are not set
+    When someone opens the sign-in page
+    Then there is no "Continue with Google" button
+
+  Scenario: Signing out
+    Given "eva@example.com" is signed in
+    When she signs out
+    Then she is on the sign-in page

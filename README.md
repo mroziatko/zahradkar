@@ -3,6 +3,10 @@
 Open-source app for a community garden: map of beds, field book, neighbours, board, tasks and waitlist.
 One deployment serves one garden. License: AGPL-3.0.
 
+Docs: [architecture (arc42 + C4)](docs/architecture/arc42.md) · [decisions (ADR)](docs/adr/README.md) ·
+[behaviour (Gherkin)](docs/features) · progress in [issues](https://github.com/mroziatko/zahradkar/issues) and
+[milestones](https://github.com/mroziatko/zahradkar/milestones).
+
 ## Run locally with Docker
 
 ```sh

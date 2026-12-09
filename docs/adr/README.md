@@ -1,0 +1,18 @@
+# Architecture decision records
+
+Format: context, decision, consequences. Status is `accepted` unless noted. Add a new file for each decision,
+numbered in order; to change a decision, add a new ADR that supersedes the old one.
+
+| # | Decision | Status |
+|---|---|---|
+| [0001](0001-single-garden-self-hosted-agpl.md) | One garden per deployment, open source under AGPL-3.0 | accepted |
+| [0002](0002-one-pwa.md) | One PWA for gardeners and admins | accepted |
+| [0003](0003-nextjs-fullstack.md) | Next.js full-stack app in TypeScript | accepted |
+| [0004](0004-postgres-drizzle-migrations-on-start.md) | Postgres only, Drizzle, migrations on server start | accepted |
+| [0005](0005-invite-only-passwordless-sign-in.md) | Invite-only, passwordless sign-in | accepted |
+| [0006](0006-locale-without-url-prefix.md) | Slovak and English, locale without URL prefix | accepted |
+| [0007](0007-gdpr-bed-numbers-only.md) | Other gardeners are shown as bed numbers only | accepted |
+| [0008](0008-map-svg-in-metres.md) | Map as SVG in metres, geometry in code | accepted, not yet built |
+| [0009](0009-bed-sections-and-plantings.md) | Beds split into free-form sections; plantings have season and status | accepted, not yet built |
+| [0010](0010-pluggable-notification-channels.md) | Pluggable notification channels; MVP push and e-mail | accepted, not yet built |
+| [0011](0011-mvp-scope-cuts.md) | Features left out of the first version | accepted |
