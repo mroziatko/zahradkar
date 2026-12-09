@@ -17,6 +17,7 @@ export default async function Home() {
       <Link href="/notifications">{t("notifications")}</Link>
       {user.role === "admin" && <Link href="/admin/notifications">{t("adminNotifications")}</Link>}
       {user.role === "admin" && <Link href="/admin/people">{t("people")}</Link>}
+      {user.role === "admin" && <Link href="/admin/waitlist">{t("adminWaitlist")}</Link>}
       {user.role === "admin" && <Link href="/admin/unmaintained">{t("unmaintained")}</Link>}
       {user.role === "admin" && <Link href="/admin/tasks">{t("adminTasks")}</Link>}
       {user.role === "admin" && <Link href="/admin/map">{t("map")}</Link>}

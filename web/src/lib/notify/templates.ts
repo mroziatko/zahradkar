@@ -1,7 +1,7 @@
 // Built-in message templates; the admin can override each per language (ADR-0024). Placeholders: {bed} {beds} {count} {title} {url}.
 export const LOCALES = ["sk", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
-export const TEMPLATE_KEYS = ["signin", "pest", "pestgarden", "task", "pinned", "digest", "waitlist", "waitlistverify"] as const;
+export const TEMPLATE_KEYS = ["signin", "pest", "pestgarden", "task", "pinned", "digest", "waitlist", "waitlistverify", "waitlistreminder"] as const;
 export type TemplateKey = (typeof TEMPLATE_KEYS)[number];
 export type Template = { subject: string; body: string };
 
@@ -35,8 +35,12 @@ export const DEFAULT_TEMPLATES: Record<TemplateKey, Record<Locale, Template>> = 
     en: { subject: "Confirm your e-mail for the waitlist", body: "Thanks for your interest in a bed. Open this link to confirm your e-mail:\n{url}\n\nIf you did not apply, ignore this message." },
   },
   waitlist: {
-    sk: { subject: "Uvoľnila sa hriadka", body: "Pre vás sa uvoľnila hriadka {bed}. Ozvite sa správcovi záhrady." },
-    en: { subject: "A bed is free for you", body: "Bed {bed} is free for you. Contact the garden admin." },
+    sk: { subject: "Uvoľnila sa hriadka {bed}", body: "Pre vás sa uvoľnila hriadka {bed}. Prijmete ju jedným kliknutím, vytvorí sa vám účet:\n{url}" },
+    en: { subject: "Bed {bed} is free for you", body: "Bed {bed} is free for you. Accept it with one click and your account is created:\n{url}" },
+  },
+  waitlistreminder: {
+    sk: { subject: "Ponuka hriadky čaká na odpoveď", body: "Počet ponúk bez odpovede viac ako 7 dní: {count}. Pozrite čakaciu listinu v administrácii." },
+    en: { subject: "A bed offer is waiting for an answer", body: "Offers unanswered for over 7 days: {count}. See the waitlist in the admin area." },
   },
 };
 

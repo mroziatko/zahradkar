@@ -5,4 +5,7 @@ export async function register() {
   // Container cron for the weekly digest: hourly check, on Mondays (UTC) runDigest sends at most once per six days (ADR-0024).
   const { runDigest } = await import("./lib/notify/notify");
   setInterval(() => new Date().getUTCDay() === 1 && runDigest().catch((e) => console.error("digest failed", e)), 3600e3).unref();
+  // Hourly: remind the admins of waitlist offers unanswered for 7 days (once per offer, ADR-0031).
+  const { remindOverdue } = await import("./lib/waitlist/offers");
+  setInterval(() => remindOverdue().catch((e) => console.error("waitlist reminder failed", e)), 3600e3).unref();
 }

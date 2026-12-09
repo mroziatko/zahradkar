@@ -5,9 +5,9 @@ import LocaleSwitch from "../LocaleSwitch";
 
 // Public page: no session needed (ADR-0030).
 export default async function WaitlistPage({ searchParams }: PageProps<"/waitlist">) {
-  const { sent, verified, error } = await searchParams;
+  const { sent, verified, accepted, error, offer } = await searchParams;
   const t = await getTranslations("waitlist");
-  const done = sent ? "sent" : verified ? "verified" : null;
+  const done = sent ? "sent" : verified ? "verified" : accepted ? "accepted" : null;
 
   return (
     <main className="page">
@@ -16,14 +16,21 @@ export default async function WaitlistPage({ searchParams }: PageProps<"/waitlis
         <p className="muted" style={{ margin: 0 }}>{t("intro")}</p>
       </div>
 
-      {done ? (
+      {typeof offer === "string" && !done ? (
+        <form action="/waitlist/accept" method="post" className="card stack" data-testid="waitlist-confirm">
+          <h2>{t("confirmTitle")}</h2>
+          <p className="muted" style={{ margin: 0 }}>{t("confirmBody")}</p>
+          <input type="hidden" name="token" value={offer} />
+          <button className="btn primary">{t("confirm")}</button>
+        </form>
+      ) : done ? (
         <div className="card stack" data-testid={`waitlist-${done}`}>
           <h2>{t(`${done}Title`)}</h2>
           <p className="muted" style={{ margin: 0 }}>{t(`${done}Body`)}</p>
         </div>
       ) : (
         <form action="/api/waitlist" method="post" className="stack">
-          {error && <p className="notice error" role="alert">{t(`error.${error === "rate" || error === "token" ? error : "invalid"}`)}</p>}
+          {error && <p className="notice error" role="alert">{t(`error.${error === "rate" || error === "token" || error === "offer" ? error : "invalid"}`)}</p>}
           <label htmlFor="name">{t("name")}</label>
           <input id="name" name="name" required maxLength={100} autoComplete="name" className="input" />
           <label htmlFor="email">{t("email")}</label>

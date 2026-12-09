@@ -35,3 +35,4 @@ numbered in order; to change a decision, add a new ADR that supersedes the old o
 | [0028](0028-pest-reports.md) | Pest reports: scope bed, point or garden, anonymous reporter, confirmations, field-book opt-in | accepted |
 | [0029](0029-tasks.md) | Tasks: recurring, computed period key, claim and complete per occurrence | accepted |
 | [0030](0030-public-waitlist.md) | Public waitlist: own table, e-mail verified by hashed token, honeypot and in-memory rate limit | accepted |
+| [0031](0031-waitlist-offers.md) | Waitlist offers: one-click accept creates the account, reminder after 7 days instead of auto-pass | accepted |

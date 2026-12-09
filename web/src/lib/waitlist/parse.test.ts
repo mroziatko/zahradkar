@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseApplication, rateLimiter } from "./parse.ts";
+import { offerOverdue, parseApplication, rateLimiter } from "./parse.ts";
 
 const form = (o: Record<string, string>) => Object.entries(o).reduce((f, [k, v]) => (f.set(k, v), f), new FormData());
 const ok = { name: " Eva ", email: "Eva@Example.com", preference: "raised", note: "", consent: "on" };
@@ -28,4 +28,10 @@ test("rate limiter blocks after max and recovers after the window", () => {
   assert.ok(hit("b"));
   t = 1001;
   assert.ok(hit("a"));
+});
+
+test("an offer is overdue after exactly seven days", () => {
+  const at = new Date("2026-12-01T10:00:00Z");
+  assert.ok(!offerOverdue(at, new Date("2026-12-08T09:59:59Z")));
+  assert.ok(offerOverdue(at, new Date("2026-12-08T10:00:00Z")));
 });

@@ -146,6 +146,9 @@ C4Component
   Rel(api, waitlist, "validate, rate limit, store")
   Rel(waitlist, dbm, "waitlist")
   Rel(waitlist, notify, "verification e-mail template")
+  Component(offers, "Waitlist offers", "TypeScript", "src/lib/waitlist/offers.ts, app/admin/waitlist, app/waitlist/accept: queue, offer a free bed, one-click accept, 7-day reminder (ADR-0031)")
+  Rel(offers, dbm, "waitlist, bed, bed_gardener, user")
+  Rel(offers, notify, "offer e-mail (waitlist template), admin reminder (waitlistreminder)")
 ```
 
 | Path | Responsibility |
@@ -161,6 +164,7 @@ C4Component
 | `web/src/app/TabBar.tsx`, `app/bed/page.tsx`, `app/tasks` | Mobile tab bar rendered by the root layout for signed-in users; `/bed` redirects to the own bed; Tasks tab (ADR-0026). |
 | `web/src/lib/pests`, `app/pests`, `app/api/pests` | Pest reports: bed, map point or garden-wide, optional photo, confirmations, resolve by reporter or admin, alert by radius or everyone (ADR-0028). |
 | `web/src/lib/waitlist`, `app/waitlist`, `app/api/waitlist` | Public waitlist form linked from the sign-in page: validation and honeypot (`parse.ts`), in-memory rate limit, verification token (only its hash is stored), verify route (ADR-0030). |
+| `web/src/lib/waitlist/offers.ts`, `app/admin/waitlist`, `app/waitlist/accept` | Admin queue, free beds, offer with hashed one-click token, accept (creates user, assigns bed, deletes entry), withdraw, 7-day reminder to admins by hourly timer and cron endpoint (ADR-0031). |
 | `web/src/lib/tasks`, `app/tasks`, `app/admin/tasks`, `app/api/tasks` | Recurring tasks: period key per recurrence (`period.ts`), claim/release/complete, "Mine" and "Open" lists for gardeners, admin create/assign/delete (ADR-0029). |
 | `web/src/lib/board`, `app/board`, `app/api/board`, `app/api/display-name` | Board: categorised posts, comments, admin pinning; authors by self-chosen display name only (ADR-0027). |
 | `web/src/lib/notify`, `app/notifications`, `app/admin/notifications`, `app/api/notifications/push`, `app/api/cron/digest`, `public/sw.js` | Notification infrastructure: `Channel` interface with e-mail and Web Push, built-in and admin-edited templates, per-user categories/channels/pest radius with garden defaults, localized sign-in e-mail, weekly digest (ADR-0024). |
@@ -304,6 +308,25 @@ sequenceDiagram
   W->>M: verification link
   A->>W: GET /waitlist/verify?token=...
   W->>D: set verified_at
+```
+
+Offer and accept (ADR-0031):
+
+```mermaid
+sequenceDiagram
+  actor Adm as Admin
+  actor A as Applicant
+  participant W as Web
+  participant D as Postgres
+  participant M as Mail
+  Adm->>W: offer free bed (server action)
+  W->>D: set offer bed, token hash, offered_at
+  W->>M: offer e-mail with /waitlist/accept?token=...
+  A->>W: GET /waitlist/accept?token=... (confirm page only)
+  A->>W: POST /waitlist/accept (confirm)
+  W->>D: tx: create user, assign bed, delete waitlist row
+  W-->>A: redirect, sign in by e-mail link
+  Note over W,Adm: after 7 days unanswered: hourly timer mails admins once
 ```
 
 ## 9. Architecture decisions

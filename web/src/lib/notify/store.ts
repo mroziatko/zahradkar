@@ -38,7 +38,7 @@ export const allTemplates = () => db.select().from(notificationTemplates);
 /** Saves an override; empty subject and body remove it (back to the built-in text). False for unknown key or language. */
 export async function saveTemplate(key: unknown, locale: unknown, subject: string, body: string) {
   if (!isTemplateKey(key) || !isLocale(locale)) return false;
-  if ((key === "signin" || key === "waitlistverify") && (subject.trim() || body.trim()) && !body.includes("{url}")) return false;
+  if ((key === "signin" || key === "waitlistverify" || key === "waitlist") && (subject.trim() || body.trim()) && !body.includes("{url}")) return false;
   if (!subject.trim() && !body.trim()) await db.delete(notificationTemplates).where(and(eq(notificationTemplates.key, key), eq(notificationTemplates.locale, locale)));
   else await db.insert(notificationTemplates).values({ key, locale, subject, body }).onConflictDoUpdate({ target: [notificationTemplates.key, notificationTemplates.locale], set: { subject, body } });
   return true;

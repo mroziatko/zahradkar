@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { runDigest } from "@/lib/notify/notify";
+import { remindOverdue } from "@/lib/waitlist/offers";
 
 const safeEqual = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
@@ -8,5 +9,5 @@ export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret) return Response.json({ error: "not found" }, { status: 404 });
   if (!safeEqual(request.headers.get("authorization") ?? "", `Bearer ${secret}`)) return Response.json({ error: "unauthorized" }, { status: 401 });
-  return Response.json({ sent: await runDigest() });
+  return Response.json({ sent: await runDigest(), reminded: await remindOverdue() });
 }

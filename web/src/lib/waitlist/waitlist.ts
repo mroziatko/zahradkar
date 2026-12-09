@@ -8,7 +8,7 @@ import { allTemplates } from "@/lib/notify/store";
 import { isLocale, pickTemplate, render } from "@/lib/notify/templates.ts";
 import type { Application } from "./parse.ts";
 
-const sha = (s: string) => createHash("sha256").update(s).digest("hex");
+export const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 
 /**
  * Stores the application (or refreshes an unverified one) and mails the verification link. A verified address is left
@@ -19,13 +19,19 @@ export async function apply(a: Application, origin: string) {
   const values = { ...a, tokenHash: sha(token), consentAt: new Date() };
   const rows = await db.insert(waitlist).values(values).onConflictDoUpdate({ target: waitlist.email, set: values, setWhere: isNull(waitlist.verifiedAt) }).returning({ id: waitlist.id });
   if (!rows.length) return;
+  await sendTemplated("waitlistverify", a.email, { url: `${origin}/waitlist/verify?token=${token}` });
+}
+
+/** Mails a template to a person who has no account, in the language of the current request; a failure is logged, not thrown. */
+export async function sendTemplated(key: "waitlistverify" | "waitlist", to: string, vars: Record<string, string>) {
   const locale = await getLocale().then((l) => (isLocale(l) ? l : "sk" as const));
-  const url = `${origin}/waitlist/verify?token=${token}`;
-  const t = pickTemplate("waitlistverify", locale, await allTemplates());
+  const t = pickTemplate(key, locale, await allTemplates());
   try {
-    await createTransport(process.env.EMAIL_SERVER).sendMail({ from: process.env.EMAIL_FROM, to: a.email, subject: render(t.subject, { url }), text: render(t.body, { url }) });
+    await createTransport(process.env.EMAIL_SERVER).sendMail({ from: process.env.EMAIL_FROM, to, subject: render(t.subject, vars), text: render(t.body, vars) });
+    return true;
   } catch (e) {
-    console.error("waitlist: verification mail failed", e); // row is kept; a retry overwrites it
+    console.error(`waitlist: ${key} mail failed`, e);
+    return false;
   }
 }
 

@@ -313,4 +313,9 @@ export const waitlist = pgTable("waitlist", {
   verifiedAt: timestamp("verified_at", { mode: "date" }),
   consentAt: timestamp("consent_at", { mode: "date" }).notNull(),
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+  // Open offer (ADR-0031): one bed, one-click accept link (only its hash is stored); `reminderAt` once the admin was reminded.
+  offerBedId: text("offer_bed_id").unique().references(() => beds.id, { onDelete: "set null" }), // unique: one open offer per bed
+  offerTokenHash: text("offer_token_hash"),
+  offeredAt: timestamp("offered_at", { mode: "date" }),
+  reminderAt: timestamp("reminder_at", { mode: "date" }),
 });

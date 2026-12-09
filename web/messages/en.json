@@ -31,7 +31,8 @@
     "unmaintained": "Unmaintained beds",
     "notifications": "Notifications",
     "adminNotifications": "Notification settings",
-    "adminTasks": "Manage tasks"
+    "adminTasks": "Manage tasks",
+    "adminWaitlist": "Waitlist"
   },
   "people": {
     "title": "People",
@@ -369,7 +370,8 @@
       "pinned": "Pinned post",
       "digest": "Weekly digest",
       "waitlist": "Waitlist offer (e-mail only)",
-      "waitlistverify": "Waitlist e-mail verification"
+      "waitlistverify": "Waitlist e-mail verification",
+      "waitlistreminder": "Waitlist offer reminder (e-mail only)"
     }
   },
   "nav": {
@@ -486,7 +488,31 @@
     "error": {
       "invalid": "Check your details and consent and try again.",
       "rate": "Too many attempts. Try again later.",
-      "token": "This link is not valid."
-    }
+      "token": "This link is not valid.",
+      "offer": "This offer is no longer valid."
+    },
+    "confirmTitle": "Accept the bed?",
+    "confirmBody": "Confirm to create your account and take the bed offered to you.",
+    "confirm": "Accept the bed",
+    "acceptedTitle": "The bed is yours",
+    "acceptedBody": "Your account is created. Sign in with an e-mail link."
+  },
+  "adminWaitlist": {
+    "title": "Waitlist",
+    "back": "Back",
+    "empty": "Nobody is on the list.",
+    "applicant": "Applicant",
+    "preference": "Preference",
+    "status": "Status",
+    "verified": "e-mail verified",
+    "unverified": "e-mail not verified",
+    "offered": "offer: bed {bed} since {date}",
+    "overdue": "No answer for over 7 days",
+    "bed": "Bed",
+    "chooseBed": "Choose a bed",
+    "noFreeBed": "No free bed",
+    "offer": "Offer",
+    "withdraw": "Withdraw offer",
+    "remove": "Remove"
   }
 }

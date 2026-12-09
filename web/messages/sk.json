@@ -31,7 +31,8 @@
     "unmaintained": "Neudržiavané hriadky",
     "notifications": "Upozornenia",
     "adminNotifications": "Nastavenie upozornení",
-    "adminTasks": "Správa úloh"
+    "adminTasks": "Správa úloh",
+    "adminWaitlist": "Čakacia listina"
   },
   "people": {
     "title": "Ľudia",
@@ -369,7 +370,8 @@
       "pinned": "Pripnutý príspevok",
       "digest": "Týždenný prehľad",
       "waitlist": "Ponuka z čakacej listiny (len e-mail)",
-      "waitlistverify": "Overenie e-mailu pre čakaciu listinu"
+      "waitlistverify": "Overenie e-mailu pre čakaciu listinu",
+      "waitlistreminder": "Pripomienka ponuky z čakacej listiny (len e-mail)"
     }
   },
   "nav": {
@@ -486,7 +488,31 @@
     "error": {
       "invalid": "Skontrolujte údaje a súhlas a skúste to znova.",
       "rate": "Príliš veľa pokusov. Skúste to neskôr.",
-      "token": "Odkaz nie je platný."
-    }
+      "token": "Odkaz nie je platný.",
+      "offer": "Ponuka už neplatí."
+    },
+    "confirmTitle": "Prijať hriadku?",
+    "confirmBody": "Potvrďte vytvorenie účtu a prevzatie ponúknutej hriadky.",
+    "confirm": "Prijať hriadku",
+    "acceptedTitle": "Hriadka je vaša",
+    "acceptedBody": "Účet je vytvorený. Prihláste sa e-mailovým odkazom."
+  },
+  "adminWaitlist": {
+    "title": "Čakacia listina",
+    "back": "Späť",
+    "empty": "Na listine nikto nie je.",
+    "applicant": "Záujemca",
+    "preference": "Preferencia",
+    "status": "Stav",
+    "verified": "e-mail overený",
+    "unverified": "e-mail neoverený",
+    "offered": "ponuka: hriadka {bed} od {date}",
+    "overdue": "Bez odpovede viac ako 7 dní",
+    "bed": "Hriadka",
+    "chooseBed": "Vyberte hriadku",
+    "noFreeBed": "Žiadna voľná hriadka",
+    "offer": "Ponúknuť",
+    "withdraw": "Stiahnuť ponuku",
+    "remove": "Odstrániť"
   }
 }

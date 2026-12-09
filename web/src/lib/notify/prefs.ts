@@ -19,11 +19,11 @@ export function parsePrefs(categories: unknown[], channels: unknown[], radius: u
 /** Does a pest `distM` metres away fall inside the user's radius? */
 export const inPestRadius = (distM: number, radiusM: number) => radiusM === 0 || distM <= radiusM;
 
-/** Waitlist offers ignore the category switch (ADR-0010); garden-wide pest alerts follow the "pest" switch. */
-export const wantsCategory = (key: string, categories: string[]) => key === "waitlist" || categories.includes(key === "pestgarden" ? "pest" : key);
+/** Waitlist messages ignore the category switch (ADR-0010); garden-wide pest alerts follow the "pest" switch. */
+export const wantsCategory = (key: string, categories: string[]) => key.startsWith("waitlist") || categories.includes(key === "pestgarden" ? "pest" : key);
 
 /** Waitlist offers go by e-mail only, whatever channels the user chose (ADR-0010). */
-export const wantsChannel = (key: string, channelId: string, channels: string[]) => (key === "waitlist" ? channelId === "email" : channels.includes(channelId));
+export const wantsChannel = (key: string, channelId: string, channels: string[]) => (key.startsWith("waitlist") ? channelId === "email" : channels.includes(channelId));
 
 /** Only the big browser push services; stops a gardener from making the server call an internal URL (SSRF). */
 const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /^([a-z0-9-]+\.)?push\.services\.mozilla\.com$/, /^[a-z0-9.-]+\.notify\.windows\.com$/, /^([a-z0-9-]+\.)?push\.apple\.com$/];

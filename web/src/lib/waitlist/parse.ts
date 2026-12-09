@@ -26,3 +26,8 @@ export function rateLimiter(max: number, windowMs: number, now: () => number = D
     return e.n <= max;
   };
 }
+
+export const OFFER_REMINDER_DAYS = 7;
+
+/** An offer unanswered for 7 days makes the admin get a reminder; nothing is passed on automatically (ADR-0011). */
+export const offerOverdue = (offeredAt: Date, now: Date) => now.getTime() - offeredAt.getTime() >= OFFER_REMINDER_DAYS * 864e5;

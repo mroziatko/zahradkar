@@ -11,10 +11,10 @@ import { isLocale, pickTemplate, render, type Locale, type TemplateKey } from ".
 const defaultLocale = (): Locale => (isLocale(process.env.DEFAULT_LOCALE) ? process.env.DEFAULT_LOCALE : "sk");
 
 /**
- * Sends a templated message to users on the channels each one enabled. Waitlist offers go by e-mail only, whatever the
+ * Sends a templated message to users on the channels each one enabled. Waitlist reminders go by e-mail only, whatever the
  * user chose (ADR-0010). A failing channel is logged and never blocks the others.
  */
-export async function notify(key: Exclude<TemplateKey, "signin" | "waitlistverify">, userIds: string[], vars: Record<string, string | number> = {}) {
+export async function notify(key: Exclude<TemplateKey, "signin" | "waitlistverify" | "waitlist">, userIds: string[], vars: Record<string, string | number> = {}) {
   if (!userIds.length) return;
   const [people, prefs, overrides] = await Promise.all([
     db.select({ id: users.id, email: users.email, locale: users.locale }).from(users).where(inArray(users.id, userIds)),
