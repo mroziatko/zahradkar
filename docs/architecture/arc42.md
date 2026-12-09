@@ -247,8 +247,8 @@ C4Deployment
 | Target | How | Notes |
 |---|---|---|
 | Local | `docker compose up --build` | Mailpit catches all e-mail. Web Push needs `VAPID_PUBLIC_KEY`/`VAPID_PRIVATE_KEY` and `CRON_SECRET` (guards the digest endpoint) are optional, with no committed defaults. `docker-compose.hostnet.yml` is a workaround for engines with a broken bridge network. |
-| Vercel | Vercel project on `web/`, Postgres from Neon, any SMTP, an S3 bucket (R2, S3, B2…) | Vercel Hobby is non-commercial only; check the terms. Vercel Blob is not supported (ADR-0012). |
-| Own server | Same compose file with a real SMTP server, `AUTH_SECRET` and own S3 credentials | Change the SeaweedFS credentials in `docker-compose.yml`. |
+| Vercel | Vercel project on `web/`, Postgres from Neon, any SMTP, an S3 bucket (R2, S3, B2…) | Vercel Hobby is non-commercial only; check the terms. Vercel Blob is not supported (ADR-0012). `web/vercel.json` calls the cron endpoint weekly. Full guide: [deployment.md](../deployment.md), ADR-0033. |
+| Own server | Edited copy of the compose file with a real SMTP server, `AUTH_SECRET`, own S3 credentials and an HTTPS reverse proxy | Change the SeaweedFS credentials; timers run in the container. Backups: [deployment.md](../deployment.md). |
 
 ## 8. Cross-cutting concepts
 

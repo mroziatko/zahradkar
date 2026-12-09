@@ -37,3 +37,4 @@ numbered in order; to change a decision, add a new ADR that supersedes the old o
 | [0030](0030-public-waitlist.md) | Public waitlist: own table, e-mail verified by hashed token, honeypot and in-memory rate limit | accepted |
 | [0031](0031-waitlist-offers.md) | Waitlist offers: one-click accept creates the account, reminder after 7 days instead of auto-pass | accepted |
 | [0032](0032-retention-and-account-deletion.md) | Retention: closed waitlist entries purged after 12 months; account deletion keeps entries as "former gardener" | accepted |
+| [0033](0033-deployment-targets.md) | Deployment: one guide for Vercel + Neon and own server, weekly Vercel cron | accepted |

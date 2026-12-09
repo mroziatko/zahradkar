@@ -50,10 +50,10 @@ npm run dev
 Database migrations run automatically on server start. After changing `web/src/db/schema.ts`, run
 `npx drizzle-kit generate` in `web/` to create a new migration.
 
-## Deploying to Vercel
+## Deploying
 
-Use a hosted Postgres (for example Neon) for `DATABASE_URL` and an SMTP provider for `EMAIL_SERVER`.
-Note: the Vercel Hobby plan is for personal, non-commercial use only; check its terms for your garden association.
+Step-by-step guide for Vercel + Neon and for your own server, with environment reference and backups: [docs/deployment.md](docs/deployment.md).
+Note: the Vercel Hobby plan is for personal, non-commercial use only.
 
 ## Configuration
 
