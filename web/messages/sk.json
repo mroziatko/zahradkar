@@ -242,5 +242,20 @@
     "circleNoSplit": "Kruhový úsek sa nedá deliť čiarou.",
     "tooMany": "Viac úsekov sa nedá.",
     "saveFailed": "Uloženie sa nepodarilo."
+  },
+  "plantings": {
+    "current": "Táto sezóna ({year})",
+    "next": "Plán na {year}",
+    "empty": "Zatiaľ nič.",
+    "planned": "plánované",
+    "planted": "zasadené",
+    "confirm": "Označiť ako zasadené",
+    "remove": "Odstrániť {name}",
+    "plant": "Rastlina",
+    "choose": "Vyber rastlinu…",
+    "season": "Sezóna",
+    "status": "Stav",
+    "add": "Pridať",
+    "error": "Nepodarilo sa uložiť."
   }
 }

@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
-import { bedSections, beds, gardenMap } from "@/db/schema";
+import { bedSections, beds, gardenMap, plantings } from "@/db/schema";
 import { area } from "./geometry.ts";
 import { emptyMap, type GardenMap } from "./types.ts";
 import { parseMap } from "./validate.ts";
@@ -40,7 +40,10 @@ export async function publish() {
     // Sections lie on the old shape; once a bed is redrawn they would float off it, so they start over (ADR-0019).
     const old = new Map<string, unknown>((await tx.select({ id: beds.id, shape: beds.shape }).from(beds)).map((b) => [b.id, b.shape]));
     const changed = mapBeds.filter((b) => old.has(b.id) && !isDeepStrictEqual(old.get(b.id), b.shape)).map((b) => b.id);
-    if (changed.length) await tx.delete(bedSections).where(inArray(bedSections.bedId, changed));
+    if (changed.length) {
+      await tx.delete(plantings).where(inArray(plantings.bedId, changed));
+      await tx.delete(bedSections).where(inArray(bedSections.bedId, changed));
+    }
 
     // Deactivate all, then re-activate the map's beds: a number moved between beds can't collide on the unique index,
     // and beds no longer on the map stay inactive with their history.

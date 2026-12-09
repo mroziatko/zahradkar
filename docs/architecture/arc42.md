@@ -63,7 +63,7 @@ C4Container
   Person(user, "Gardener / admin")
   System_Boundary(h, "Hriadka instance") {
     Container(web, "Web app", "Next.js 16, Node 24", "Pages, server actions, Auth.js API, migrations on start")
-    ContainerDb(db, "Database", "Postgres 17", "Users, sessions, file metadata, garden map, beds, bed sections, plants and companion pairs")
+    ContainerDb(db, "Database", "Postgres 17", "Users, sessions, file metadata, garden map, beds, bed sections, plantings, plants and companion pairs")
     Container(store, "Object storage", "S3-compatible; SeaweedFS locally", "Photos and map underlay (ADR-0012)")
   }
   System_Ext(smtp, "SMTP server")
@@ -110,6 +110,8 @@ C4Component
   Rel(mig, dbm, "seedPlants on empty plant table")
   Rel(pages, api, "split editor (/bed/[id]/split) PUT /api/beds/[id]/sections")
   Rel(api, dbm, "bed_section")
+  Rel(pages, api, "bed screen: /api/beds/[id]/plantings")
+  Rel(api, dbm, "planting")
 ```
 
 | Path | Responsibility |
@@ -121,7 +123,7 @@ C4Component
 | `web/src/lib/plants`, `app/plants`, `app/admin/plants`, `app/api/plants` | Plant database: parsing (`parse.ts`), store, starter seed; gardener list/search/propose, admin CRUD, approve, companion pairs (ADR-0018). |
 | `web/src/lib/session.ts` | `requireUser`, `requireAdmin` guards used by pages and actions. |
 | `web/src/db` | Drizzle schema and client. Migrations in `web/drizzle`. |
-| `web/src/app/map`, `web/src/app/bed/[id]`, `web/src/lib/beds/gardener.ts` | Gardener map (server-rendered SVG: own bed linked, neighbours by number, others grey) and placeholder bed screen; bed numbers only (ADR-0017). |
+| `web/src/app/map`, `web/src/app/bed/[id]`, `web/src/lib/beds/gardener.ts` | Gardener map (server-rendered SVG: own bed linked, neighbours by number, others grey) and the bed screen (sections with plantings, `lib/beds/plantings.ts`, ADR-0020); bed numbers only (ADR-0017). |
 | `web/src/app/admin/map` | Admin map editor (client component, SVG): tools, properties, undo/redo, autosave, publish, photo underlay. |
 | `web/src/app/bed/[id]/split`, `web/src/lib/map/sections.ts`, `web/src/lib/beds/sections.ts`, `web/src/app/api/beds` | Mobile split editor (client component), split/validation logic, section store and API; sections are rows in `bed_section` (ADR-0019). |
 | `web/src/lib/map` | Map document types, geometry (area, perimeter, scale), validation of browser input, draft/publish store. |

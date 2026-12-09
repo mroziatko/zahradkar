@@ -157,3 +157,17 @@ export const bedSections = pgTable("bed_section", {
   shape: jsonb("shape").$type<SectionShape>().notNull(),
   areaM2: real("area_m2").notNull(),
 }, (t) => [primaryKey({ columns: [t.bedId, t.id] })]);
+
+export const plantingStatusEnum = pgEnum("planting_status", ["planned", "planted"]);
+
+// A crop in a bed section for a season (calendar year) that is planned or already planted (ADR-0009, ADR-0020).
+// sectionId has no foreign key: a never-split bed has a virtual whole-bed section (see lib/beds/sections.ts).
+export const plantings = pgTable("planting", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  bedId: text("bed_id").notNull().references(() => beds.id),
+  sectionId: text("section_id").notNull(),
+  plantId: text("plant_id").notNull().references(() => plants.id, { onDelete: "cascade" }),
+  season: integer("season").notNull(),
+  status: plantingStatusEnum("status").notNull().default("planned"),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+});

@@ -1,6 +1,6 @@
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, notInArray } from "drizzle-orm";
 import { db } from "@/db";
-import { bedGardeners, bedSections, beds } from "@/db/schema";
+import { bedGardeners, bedSections, beds, plantings } from "@/db/schema";
 import { area } from "@/lib/map/geometry";
 import { validateSections, type Section } from "@/lib/map/sections";
 import type { Shape } from "@/lib/map/types";
@@ -33,5 +33,7 @@ export async function saveSections(bed: { id: string; shape: Shape }, input: unk
   await db.transaction(async (tx) => {
     await tx.delete(bedSections).where(eq(bedSections.bedId, bed.id));
     await tx.insert(bedSections).values(list.map((s, position) => ({ id: s.id, bedId: bed.id, position, shape: s.shape, areaM2: area(s.shape) })));
+    // Plantings of a deleted section go with it (ADR-0020).
+    await tx.delete(plantings).where(and(eq(plantings.bedId, bed.id), notInArray(plantings.sectionId, list.map((s) => s.id))));
   });
 }

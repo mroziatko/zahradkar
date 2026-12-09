@@ -242,5 +242,20 @@
     "circleNoSplit": "A circular section can not be split by a line.",
     "tooMany": "No more sections possible.",
     "saveFailed": "Could not save."
+  },
+  "plantings": {
+    "current": "This season ({year})",
+    "next": "Plan for {year}",
+    "empty": "Nothing yet.",
+    "planned": "planned",
+    "planted": "planted",
+    "confirm": "Mark planted",
+    "remove": "Remove {name}",
+    "plant": "Plant",
+    "choose": "Choose a plant…",
+    "season": "Season",
+    "status": "Status",
+    "add": "Add",
+    "error": "Could not save."
   }
 }
