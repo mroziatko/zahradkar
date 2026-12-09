@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { offerOverdue, parseApplication, rateLimiter } from "./parse.ts";
+import { offerOverdue, parseApplication, rateLimiter, retentionCutoff, retentionMonths } from "./parse.ts";
 
 const form = (o: Record<string, string>) => Object.entries(o).reduce((f, [k, v]) => (f.set(k, v), f), new FormData());
 const ok = { name: " Eva ", email: "Eva@Example.com", preference: "raised", note: "", consent: "on" };
@@ -34,4 +34,13 @@ test("an offer is overdue after exactly seven days", () => {
   const at = new Date("2026-12-01T10:00:00Z");
   assert.ok(!offerOverdue(at, new Date("2026-12-08T09:59:59Z")));
   assert.ok(offerOverdue(at, new Date("2026-12-08T10:00:00Z")));
+});
+
+test("retention defaults to 12 months and computes the cutoff", () => {
+  assert.equal(retentionMonths(undefined), 12);
+  assert.equal(retentionMonths("x"), 12);
+  assert.equal(retentionMonths("0"), 12);
+  assert.equal(retentionMonths("6"), 6);
+  assert.equal(retentionCutoff(new Date("2026-12-09T00:00:00Z"), 12).toISOString(), "2025-12-09T00:00:00.000Z");
+  assert.equal(retentionCutoff(new Date("2026-03-15T00:00:00Z"), 6).toISOString(), "2025-09-15T00:00:00.000Z");
 });

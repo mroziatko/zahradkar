@@ -149,6 +149,9 @@ C4Component
   Component(offers, "Waitlist offers", "TypeScript", "src/lib/waitlist/offers.ts, app/admin/waitlist, app/waitlist/accept: queue, offer a free bed, one-click accept, 7-day reminder (ADR-0031)")
   Rel(offers, dbm, "waitlist, bed, bed_gardener, user")
   Rel(offers, notify, "offer e-mail (waitlist template), admin reminder (waitlistreminder)")
+  Component(account, "Account and retention", "TypeScript", "src/lib/account.ts, app/account, purgeClosed in offers.ts: delete account, anonymize authorship, purge closed waitlist entries (ADR-0032)")
+  Rel(account, dbm, "user (cascades), file, waitlist")
+  Rel(account, storage, "delete photo objects")
 ```
 
 | Path | Responsibility |
@@ -164,7 +167,8 @@ C4Component
 | `web/src/app/TabBar.tsx`, `app/bed/page.tsx`, `app/tasks` | Mobile tab bar rendered by the root layout for signed-in users; `/bed` redirects to the own bed; Tasks tab (ADR-0026). |
 | `web/src/lib/pests`, `app/pests`, `app/api/pests` | Pest reports: bed, map point or garden-wide, optional photo, confirmations, resolve by reporter or admin, alert by radius or everyone (ADR-0028). |
 | `web/src/lib/waitlist`, `app/waitlist`, `app/api/waitlist` | Public waitlist form linked from the sign-in page: validation and honeypot (`parse.ts`), in-memory rate limit, verification token (only its hash is stored), verify route (ADR-0030). |
-| `web/src/lib/waitlist/offers.ts`, `app/admin/waitlist`, `app/waitlist/accept` | Admin queue, free beds, offer with hashed one-click token, accept (creates user, assigns bed, deletes entry), withdraw, 7-day reminder to admins by hourly timer and cron endpoint (ADR-0031). |
+| `web/src/lib/account.ts`, `app/account` | Account deletion: photos removed from S3 and the database, the user row deleted, authorship nulled by foreign keys ("former gardener"); admins refused (ADR-0032). Closed waitlist entries are purged after `WAITLIST_RETENTION_MONTHS` (default 12) by `purgeClosed`. |
+| `web/src/lib/waitlist/offers.ts`, `app/admin/waitlist`, `app/waitlist/accept` | Admin queue, free beds, offer with hashed one-click token, accept (creates user, assigns bed, closes entry), withdraw, 7-day reminder to admins by hourly timer and cron endpoint (ADR-0031). |
 | `web/src/lib/tasks`, `app/tasks`, `app/admin/tasks`, `app/api/tasks` | Recurring tasks: period key per recurrence (`period.ts`), claim/release/complete, "Mine" and "Open" lists for gardeners, admin create/assign/delete (ADR-0029). |
 | `web/src/lib/board`, `app/board`, `app/api/board`, `app/api/display-name` | Board: categorised posts, comments, admin pinning; authors by self-chosen display name only (ADR-0027). |
 | `web/src/lib/notify`, `app/notifications`, `app/admin/notifications`, `app/api/notifications/push`, `app/api/cron/digest`, `public/sw.js` | Notification infrastructure: `Channel` interface with e-mail and Web Push, built-in and admin-edited templates, per-user categories/channels/pest radius with garden defaults, localized sign-in e-mail, weekly digest (ADR-0024). |
@@ -249,7 +253,7 @@ C4Deployment
 ## 8. Cross-cutting concepts
 
 - **Authorization**: pages and server actions call `requireUser`/`requireAdmin`; a server action never trusts that the UI hid a button.
-- **Privacy**: names of other gardeners are never sent to a gardener's view, only bed numbers; the board shows a self-chosen display name. The display name is set on the board and is the only name any query on `post`/`post_comment` selects. The public waitlist form is the only unauthenticated write: it needs explicit consent, a honeypot and a rate limit, and stores only name, e-mail, preference and note. Waitlist data is deleted after a retention period (planned).
+- **Privacy**: names of other gardeners are never sent to a gardener's view, only bed numbers; the board shows a self-chosen display name. The display name is set on the board and is the only name any query on `post`/`post_comment` selects. The public waitlist form is the only unauthenticated write: it needs explicit consent, a honeypot and a rate limit, and stores only name, e-mail, preference and note. Closed waitlist entries are deleted after 12 months and a deleted account loses its photos and authorship (ADR-0032).
 - **i18n**: no locale in URLs; cookie, then browser language, then `DEFAULT_LOCALE`. Plants will be keyed by Latin name.
 - **Configuration**: all through environment variables, read at request time (Auth.js lazy config), so one image fits every garden.
 - **Untrusted input**: everything from the browser is validated on the server: the map field by field (`validateMap`), uploads by their first bytes, not the declared type.

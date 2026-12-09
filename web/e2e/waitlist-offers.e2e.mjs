@@ -30,7 +30,7 @@ test("the admin page is admin only and lists applicants with free beds", async (
   assert.ok(html.includes(`>${bedNo}</option>`), "free bed can be offered");
 });
 
-test("accepting an offer creates the account, assigns the bed and deletes the applicant", async () => {
+test("accepting an offer creates the account, assigns the bed and closes the entry", async () => {
   const token = `tok-${rnd()}`;
   const { email, bedId } = await seed({ token, offeredDaysAgo: 1 });
   const get = await jar().fetch(`/waitlist/accept?token=${token}`);
@@ -43,7 +43,7 @@ test("accepting an offer creates the account, assigns the bed and deletes the ap
     const [u] = await db`select id, role from "user" where email = ${email}`;
     assert.equal(u.role, "gardener");
     assert.equal((await db`select 1 from bed_gardener where bed_id = ${bedId} and user_id = ${u.id}`).length, 1);
-    assert.equal((await db`select 1 from waitlist where email = ${email}`).length, 0);
+    assert.equal((await db`select 1 from waitlist where email = ${email} and closed_at is not null and offer_token_hash is null`).length, 1, "closed, not deleted");
   });
   assert.equal((await jar().fetch("/waitlist/accept", { method: "POST", body: new URLSearchParams({ token }) })).headers.get("location"), "/waitlist?error=offer", "link works once");
   assert.equal((await jar().fetch("/waitlist/accept", { method: "POST", body: new URLSearchParams({ token: "nope" }) })).headers.get("location"), "/waitlist?error=offer");

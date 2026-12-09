@@ -32,7 +32,8 @@
     "notifications": "Upozornenia",
     "adminNotifications": "Nastavenie upozornení",
     "adminTasks": "Správa úloh",
-    "adminWaitlist": "Čakacia listina"
+    "adminWaitlist": "Čakacia listina",
+    "deleteAccount": "Zmazať účet"
   },
   "people": {
     "title": "Ľudia",
@@ -52,7 +53,9 @@
     "assign": "Priradiť",
     "chooseBed": "Vyber záhon…",
     "noBeds": "Zatiaľ nie sú zverejnené žiadne záhony",
-    "removeBed": "Odobrať {email} zo záhona {bed}"
+    "removeBed": "Odobrať {email} zo záhona {bed}",
+    "delete": "Zmazať",
+    "deleteAria": "Zmazať účet {email}"
   },
   "mapEditor": {
     "title": "Kreslenie mapy",
@@ -472,7 +475,7 @@
     "email": "E-mail",
     "preference": "Aká hriadka vás láka?",
     "note": "Poznámka (nepovinné)",
-    "consent": "Súhlasím so spracovaním mena, e-mailu a poznámky na účely zaradenia na čakaciu listinu. Údaje sa zmažú po pridelení hriadky alebo po odvolaní súhlasu.",
+    "consent": "Súhlasím so spracovaním mena, e-mailu a poznámky na účely zaradenia na čakaciu listinu. Údaje sa zmažú 12 mesiacov po pridelení hriadky alebo po odvolaní súhlasu.",
     "submit": "Zapísať sa",
     "backToLogin": "Späť na prihlásenie",
     "pref": {
@@ -514,5 +517,13 @@
     "offer": "Ponúknuť",
     "withdraw": "Stiahnuť ponuku",
     "remove": "Odstrániť"
+  },
+  "account": {
+    "title": "Zmazať účet",
+    "back": "Späť",
+    "what": "Zmazaním účtu sa odstráni tvoj e-mail, meno, nastavenia a nahrané fotky. Záznamy v denníku hriadky, príspevky na nástenke a hlásenia škodcov zostanú v záhrade ako „bývalý záhradkár“. Nedá sa vrátiť späť.",
+    "adminBlocked": "Administrátor nemôže zmazať vlastný účet. Najprv ho nechaj zmeniť na záhradkára iným administrátorom.",
+    "confirm": "Rozumiem a chcem zmazať svoj účet",
+    "delete": "Zmazať môj účet"
   }
 }

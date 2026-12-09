@@ -1,0 +1,1 @@
+ALTER TABLE "waitlist" ADD COLUMN "closed_at" timestamp;

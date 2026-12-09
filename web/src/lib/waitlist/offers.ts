@@ -5,12 +5,12 @@ import { db } from "@/db";
 import { bedGardeners, beds, users, waitlist } from "@/db/schema";
 import { notify } from "@/lib/notify/notify";
 import { isLocale } from "@/lib/notify/templates.ts";
-import { OFFER_REMINDER_DAYS } from "./parse.ts";
+import { OFFER_REMINDER_DAYS, retentionCutoff, retentionMonths } from "./parse.ts";
 import { sendTemplated, sha } from "./waitlist";
 
 /** Whole list in queue order (oldest first), with the offered bed's number. Admin only: applicants' names are shown here (ADR-0007 covers gardeners). */
 export const queue = () => db.select({ id: waitlist.id, name: waitlist.name, email: waitlist.email, preference: waitlist.preference, note: waitlist.note, createdAt: waitlist.createdAt, verifiedAt: waitlist.verifiedAt, offeredAt: waitlist.offeredAt, bed: beds.number })
-  .from(waitlist).leftJoin(beds, eq(beds.id, waitlist.offerBedId)).orderBy(asc(waitlist.createdAt));
+  .from(waitlist).leftJoin(beds, eq(beds.id, waitlist.offerBedId)).where(isNull(waitlist.closedAt)).orderBy(asc(waitlist.createdAt));
 
 /** Active beds nobody tends and no open offer points at. */
 export const freeBeds = () => db.select({ id: beds.id, number: beds.number }).from(beds).where(and(
@@ -25,7 +25,7 @@ export async function offer(id: string, bedId: string, origin: string) {
   const token = randomBytes(32).toString("base64url");
   // The unique index on offer_bed_id makes a concurrent second offer for the same bed fail here.
   const rows = await db.update(waitlist).set({ offerBedId: bedId, offerTokenHash: sha(token), offeredAt: new Date(), reminderAt: null })
-    .where(and(eq(waitlist.id, id), isNotNull(waitlist.verifiedAt), isNull(waitlist.offerBedId))).returning({ email: waitlist.email }).catch((e) => {
+    .where(and(eq(waitlist.id, id), isNotNull(waitlist.verifiedAt), isNull(waitlist.offerBedId), isNull(waitlist.closedAt))).returning({ email: waitlist.email }).catch((e) => {
       if ((e?.cause ?? e)?.code === "23505") return [];
       throw e;
     });
@@ -39,10 +39,18 @@ export async function offer(id: string, bedId: string, origin: string) {
 /** Withdraws an open offer so the bed is free again; the applicant keeps their place. */
 export const withdraw = (id: string) => db.update(waitlist).set({ offerBedId: null, offerTokenHash: null, offeredAt: null, reminderAt: null }).where(eq(waitlist.id, id));
 
-/** Deletes an entry (applicant withdrew consent, or admin cleans up). */
-export const remove = (id: string) => db.delete(waitlist).where(eq(waitlist.id, id));
+const closed = (now = new Date()) => ({ closedAt: now, offerBedId: null, offerTokenHash: null, offeredAt: null, reminderAt: null });
 
-/** One click: creates the account (or reuses one with this e-mail), assigns the bed and deletes the applicant's data. False for an unknown or stale link. */
+/** Closes an entry (applicant withdrew consent, or admin cleans up): off the list now, deleted after the retention period (ADR-0032). */
+export const remove = (id: string) => db.update(waitlist).set(closed()).where(and(eq(waitlist.id, id), isNull(waitlist.closedAt)));
+
+/** Deletes entries closed more than the retention period ago (WAITLIST_RETENTION_MONTHS, default 12). Returns how many. */
+export async function purgeClosed(now = new Date()) {
+  const rows = await db.delete(waitlist).where(and(isNotNull(waitlist.closedAt), lt(waitlist.closedAt, retentionCutoff(now, retentionMonths(process.env.WAITLIST_RETENTION_MONTHS))))).returning({ id: waitlist.id });
+  return rows.length;
+}
+
+/** One click: creates the account (or reuses one with this e-mail), assigns the bed and closes the entry (data deleted after the retention period). False for an unknown or stale link. */
 export async function accept(token: string) {
   const locale = await getLocale().then((l) => (isLocale(l) ? l : null)).catch(() => null);
   return db.transaction(async (tx) => {
@@ -53,7 +61,7 @@ export async function accept(token: string) {
     await tx.insert(users).values({ email: w.email, locale }).onConflictDoNothing();
     const [u] = await tx.select({ id: users.id }).from(users).where(eq(users.email, w.email));
     await tx.insert(bedGardeners).values({ bedId: bed.id, userId: u.id }).onConflictDoNothing();
-    await tx.delete(waitlist).where(eq(waitlist.id, w.id));
+    await tx.update(waitlist).set(closed()).where(eq(waitlist.id, w.id));
     return true;
   });
 }

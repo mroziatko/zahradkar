@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 import { requireAdmin } from "@/lib/session";
+import { deleteAccount } from "@/lib/account";
 import { assign, assignmentOverview, unassign } from "@/lib/beds/assignments";
 
 const ROLES = ["gardener", "admin"] as const;
@@ -45,6 +46,13 @@ async function removeBed(formData: FormData) {
   revalidatePath("/admin/people");
 }
 
+async function deletePerson(formData: FormData) {
+  "use server";
+  await requireAdmin();
+  await deleteAccount(String(formData.get("id")));
+  revalidatePath("/admin/people");
+}
+
 export default async function PeoplePage() {
   const me = await requireAdmin();
   const t = await getTranslations("people");
@@ -75,7 +83,7 @@ export default async function PeoplePage() {
 
       <div className="card" style={{ overflowX: "auto" }}>
         <table>
-          <thead><tr><th>{t("email")}</th><th>{t("status")}</th><th>{t("role")}</th><th>{t("beds")}</th></tr></thead>
+          <thead><tr><th>{t("email")}</th><th>{t("status")}</th><th>{t("role")}</th><th>{t("beds")}</th><th /></tr></thead>
           <tbody>
             {people.map((p) => (
               <tr key={p.id}>
@@ -110,6 +118,14 @@ export default async function PeoplePage() {
                       <button className="btn" style={{ height: 36 }}>{t("assign")}</button>
                     </form>
                   </div>
+                </td>
+                <td>
+                  {p.role !== "admin" && (
+                    <form action={deletePerson}>
+                      <input type="hidden" name="id" value={p.id} />
+                      <button className="btn" style={{ height: 36 }} aria-label={t("deleteAria", { email: p.email })}>{t("delete")}</button>
+                    </form>
+                  )}
                 </td>
               </tr>
             ))}

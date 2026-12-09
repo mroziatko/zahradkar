@@ -32,7 +32,8 @@
     "notifications": "Notifications",
     "adminNotifications": "Notification settings",
     "adminTasks": "Manage tasks",
-    "adminWaitlist": "Waitlist"
+    "adminWaitlist": "Waitlist",
+    "deleteAccount": "Delete account"
   },
   "people": {
     "title": "People",
@@ -52,7 +53,9 @@
     "assign": "Assign",
     "chooseBed": "Choose a bed…",
     "noBeds": "No published beds yet",
-    "removeBed": "Remove {email} from bed {bed}"
+    "removeBed": "Remove {email} from bed {bed}",
+    "delete": "Delete",
+    "deleteAria": "Delete account {email}"
   },
   "mapEditor": {
     "title": "Draw map",
@@ -472,7 +475,7 @@
     "email": "Email",
     "preference": "Which kind of bed do you prefer?",
     "note": "Note (optional)",
-    "consent": "I agree to my name, e-mail and note being processed to keep me on the waitlist. They are deleted after a bed is assigned or when I withdraw consent.",
+    "consent": "I agree to my name, e-mail and note being processed to keep me on the waitlist. They are deleted 12 months after a bed is assigned or after I withdraw consent.",
     "submit": "Join the waitlist",
     "backToLogin": "Back to sign-in",
     "pref": {
@@ -514,5 +517,13 @@
     "offer": "Offer",
     "withdraw": "Withdraw offer",
     "remove": "Remove"
+  },
+  "account": {
+    "title": "Delete account",
+    "back": "Back",
+    "what": "Deleting your account removes your e-mail, name, settings and your uploaded photos. Your field-book entries, board posts and pest reports stay in the garden as \"former gardener\". This cannot be undone.",
+    "adminBlocked": "Admins cannot delete their own account. Ask another admin to make you a gardener first.",
+    "confirm": "I understand and want to delete my account",
+    "delete": "Delete my account"
   }
 }

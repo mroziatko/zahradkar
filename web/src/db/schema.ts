@@ -318,4 +318,6 @@ export const waitlist = pgTable("waitlist", {
   offerTokenHash: text("offer_token_hash"),
   offeredAt: timestamp("offered_at", { mode: "date" }),
   reminderAt: timestamp("reminder_at", { mode: "date" }),
+  // Set when the entry was assigned or withdrawn; the row is deleted N months later (ADR-0032). Closed rows are not on the list.
+  closedAt: timestamp("closed_at", { mode: "date" }),
 });

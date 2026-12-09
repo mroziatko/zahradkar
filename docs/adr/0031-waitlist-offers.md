@@ -24,4 +24,4 @@ Issue #21: the admin offers a free bed to the next applicant; accepting must be 
 - A unique index on `offer_bed_id` makes two concurrent offers for the same bed impossible; the loser gets an error.
 - If the offer mail fails, the offer is cleared again so the admin can retry.
 - An accepted bed that someone else was assigned meanwhile is shared, not refused (assignments allow several gardeners).
-- Retention deletion of stale entries is still open.
+- Accepting now closes the entry instead of deleting it; retention deletion is ADR-0032.
