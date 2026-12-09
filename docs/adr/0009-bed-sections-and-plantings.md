@@ -1,6 +1,6 @@
 # 0009 – Beds split into free-form sections; plantings have season and status
 
-Date: 2026-12-09 · Status: accepted, not yet built
+Date: 2026-12-09 · Status: accepted; sections built (ADR-0019), plantings not yet
 
 ## Context
 The design used both "rows" and free-form "sections" for the same bed. Plans for next season and what is

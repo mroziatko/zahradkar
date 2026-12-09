@@ -2,6 +2,7 @@ import { pgTable, text, timestamp, integer, primaryKey, pgEnum, jsonb, real, boo
 import { sql } from "drizzle-orm";
 import type { AdapterAccountType } from "next-auth/adapters";
 import { BED_KINDS, type GardenMap, type Shape } from "../lib/map/types.ts";
+import type { SectionShape } from "../lib/map/sections.ts";
 
 export const roleEnum = pgEnum("role", ["admin", "gardener"]);
 
@@ -147,3 +148,12 @@ export const plantCompanions = pgTable(
   },
   (t) => [primaryKey({ columns: [t.plantA, t.plantB] })],
 );
+
+// A bed is split into free-form sections, lettered by `position` (ADR-0009, ADR-0019). Shapes are in map metres.
+export const bedSections = pgTable("bed_section", {
+  id: text("id").notNull(),
+  bedId: text("bed_id").notNull().references(() => beds.id),
+  position: integer("position").notNull(),
+  shape: jsonb("shape").$type<SectionShape>().notNull(),
+  areaM2: real("area_m2").notNull(),
+}, (t) => [primaryKey({ columns: [t.bedId, t.id] })]);

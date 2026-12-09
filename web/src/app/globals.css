@@ -90,3 +90,22 @@ th { font-size: 12px; color: var(--muted); border-top: none; }
 .gm-pill { display: inline-flex; align-items: center; height: 48px; padding: 0 18px; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(27, 38, 32, 0.14); }
 .gm-card { position: absolute; left: 14px; right: 14px; bottom: 14px; max-width: 480px; margin: 0 auto; background: #fff; border-radius: 26px; padding: 14px 18px; box-shadow: 0 10px 30px rgba(27, 38, 32, 0.2); display: flex; flex-direction: column; gap: 4px; }
 .gm-h { font-family: var(--font-display), sans-serif; font-size: 18px; }
+
+/* Bed split editor (/bed/[id]/split), mobile first */
+.sp { max-width: 480px; margin: 0 auto; min-height: 100vh; background: #eef3e8; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.sp-head { display: flex; align-items: center; gap: 10px; }
+.sp-title { flex: 1; display: flex; flex-direction: column; }
+.sp-title h1 { font-weight: 800; font-size: 22px; }
+.sp-round { width: 44px; height: 44px; border-radius: 22px; border: none; background: #fff; color: var(--ink); font: inherit; font-size: 20px; display: flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; flex-shrink: 0; }
+.sp-round:disabled { opacity: 0.4; cursor: default; }
+.sp-done { height: 44px; padding: 0 16px; border-radius: 999px; border: none; background: var(--green); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.sp-canvas { position: relative; height: 372px; border-radius: 28px; background: #dce8cf; overflow: hidden; }
+.sp-canvas svg { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; }
+.sp-hint { position: absolute; left: 12px; bottom: 12px; max-width: 250px; background: rgba(27, 38, 32, 0.82); color: #fff; font-size: 12px; line-height: 1.35; padding: 8px 12px; border-radius: 14px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.sp-close { height: 32px; padding: 0 12px; border-radius: 999px; border: none; background: #fff; color: var(--ink); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.sp-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; background: #fff; border-radius: 22px; padding: 6px; }
+.sp-tools button { height: 56px; border: none; border-radius: 16px; background: transparent; color: #3f4b43; font: inherit; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
+.sp-tools button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.sp-card { background: #fff; border-radius: 26px; padding: 14px; display: flex; align-items: center; gap: 12px; }
+.sp-letter { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display), sans-serif; font-weight: 800; font-size: 18px; }
+.sp-sel { font-family: var(--font-display), sans-serif; font-size: 18px; }

@@ -176,7 +176,9 @@
     },
     "neighbours": "Neighbours: {beds}",
     "noNeighbours": "No neighbours",
-    "back": "Back to the map"
+    "back": "Back to the map",
+    "section": "Section {letter} · {area} m²",
+    "split": "Split bed"
   },
   "plants": {
     "title": "Plants",
@@ -211,5 +213,34 @@
     "relation": "Relation",
     "set": "Set",
     "remove": "Remove"
+  },
+  "split": {
+    "title": "Split bed {bed}",
+    "summary": "{count, plural, one {# section} other {# sections}} · {area} m²",
+    "back": "Back to the bed",
+    "undo": "Undo",
+    "done": "Done",
+    "canvas": "Bed from above, split into sections",
+    "tools": "Split tools",
+    "hint": {
+      "line": "Drag across a section in any direction. The line splits it in two. Tap to pick a section.",
+      "pen": "Tap the points of the outline, then close the shape.",
+      "circle": "Drag from the centre. Good for a pumpkin or a flower island.",
+      "move": "Move the points of the selected section. The area is recalculated."
+    },
+    "tool": {
+      "line": "Split line",
+      "pen": "Pen shape",
+      "circle": "Circle",
+      "move": "Edit points"
+    },
+    "closeShape": "Close shape",
+    "section": "Section {letter}",
+    "delete": "Delete section",
+    "outside": "A section must lie on the bed.",
+    "lineMisses": "The line does not cross the section.",
+    "circleNoSplit": "A circular section can not be split by a line.",
+    "tooMany": "No more sections possible.",
+    "saveFailed": "Could not save."
   }
 }

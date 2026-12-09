@@ -63,7 +63,7 @@ C4Container
   Person(user, "Gardener / admin")
   System_Boundary(h, "Hriadka instance") {
     Container(web, "Web app", "Next.js 16, Node 24", "Pages, server actions, Auth.js API, migrations on start")
-    ContainerDb(db, "Database", "Postgres 17", "Users, sessions, file metadata, garden map, beds, plants and companion pairs")
+    ContainerDb(db, "Database", "Postgres 17", "Users, sessions, file metadata, garden map, beds, bed sections, plants and companion pairs")
     Container(store, "Object storage", "S3-compatible; SeaweedFS locally", "Photos and map underlay (ADR-0012)")
   }
   System_Ext(smtp, "SMTP server")
@@ -108,6 +108,8 @@ C4Component
   Rel(pages, api, "plant forms POST /api/plants (propose, CRUD, approve, companions)")
   Rel(api, dbm, "plant, plant_companion")
   Rel(mig, dbm, "seedPlants on empty plant table")
+  Rel(pages, api, "split editor (/bed/[id]/split) PUT /api/beds/[id]/sections")
+  Rel(api, dbm, "bed_section")
 ```
 
 | Path | Responsibility |
@@ -121,6 +123,7 @@ C4Component
 | `web/src/db` | Drizzle schema and client. Migrations in `web/drizzle`. |
 | `web/src/app/map`, `web/src/app/bed/[id]`, `web/src/lib/beds/gardener.ts` | Gardener map (server-rendered SVG: own bed linked, neighbours by number, others grey) and placeholder bed screen; bed numbers only (ADR-0017). |
 | `web/src/app/admin/map` | Admin map editor (client component, SVG): tools, properties, undo/redo, autosave, publish, photo underlay. |
+| `web/src/app/bed/[id]/split`, `web/src/lib/map/sections.ts`, `web/src/lib/beds/sections.ts`, `web/src/app/api/beds` | Mobile split editor (client component), split/validation logic, section store and API; sections are rows in `bed_section` (ADR-0019). |
 | `web/src/lib/map` | Map document types, geometry (area, perimeter, scale), validation of browser input, draft/publish store. |
 | `web/src/lib/storage.ts`, `upload.ts` | S3 client and upload rules. |
 | `web/messages` | UI strings per locale. |

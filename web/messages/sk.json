@@ -176,7 +176,9 @@
     },
     "neighbours": "Susedia: {beds}",
     "noNeighbours": "Bez susedov",
-    "back": "Späť na mapu"
+    "back": "Späť na mapu",
+    "section": "Úsek {letter} · {area} m²",
+    "split": "Rozdeliť záhon"
   },
   "plants": {
     "title": "Rastliny",
@@ -211,5 +213,34 @@
     "relation": "Vzťah",
     "set": "Nastaviť",
     "remove": "Odstrániť"
+  },
+  "split": {
+    "title": "Rozdeliť záhon {bed}",
+    "summary": "{count, plural, one {# úsek} few {# úseky} other {# úsekov}} · {area} m²",
+    "back": "Späť na záhon",
+    "undo": "Späť o krok",
+    "done": "Hotovo",
+    "canvas": "Záhon zhora rozdelený na úseky",
+    "tools": "Nástroje delenia",
+    "hint": {
+      "line": "Potiahni prstom cez úsek v ľubovoľnom smere. Čiara ho rozdelí na dva úseky. Ťuknutím vyber úsek.",
+      "pen": "Ťukaj body obrysu a potom tvar zatvor.",
+      "circle": "Potiahni od stredu. Hodí sa pre tekvicu alebo kvetinový ostrov.",
+      "move": "Posuň body vybraného úseku. Plocha sa prepočíta."
+    },
+    "tool": {
+      "line": "Deliaca čiara",
+      "pen": "Úsek perom",
+      "circle": "Kruh",
+      "move": "Upraviť body"
+    },
+    "closeShape": "Zatvoriť tvar",
+    "section": "Úsek {letter}",
+    "delete": "Zmazať úsek",
+    "outside": "Úsek musí ležať na záhone.",
+    "lineMisses": "Čiara úsek nepretína.",
+    "circleNoSplit": "Kruhový úsek sa nedá deliť čiarou.",
+    "tooMany": "Viac úsekov sa nedá.",
+    "saveFailed": "Uloženie sa nepodarilo."
   }
 }

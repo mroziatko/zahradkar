@@ -104,3 +104,17 @@ function circleToPolygon(c: Extract<Shape, { kind: "circle" }>, p: Extract<Shape
   if (inPolygon(c.center, p.points)) return 0;
   return Math.max(0, Math.min(...segments(p.points).map((s) => pointSegDist(c.center, s))) - c.r);
 }
+
+/** True when p lies inside the polygon or circle, or within `tol` metres of its edge. */
+export function pointInShape(p: Point, shape: Shape, tol = 0.01): boolean {
+  if (shape.kind === "circle") return distance(p, shape.center) <= shape.r + tol;
+  if (shape.kind !== "polygon") return false;
+  return inPolygon(p, shape.points) || segments(shape.points).some((s) => pointSegDist(p, s) <= tol);
+}
+
+/** True when the circle lies wholly on the bed (within `tol` metres). */
+export function circleOnBed(c: Extract<Shape, { kind: "circle" }>, bed: Shape, tol = 0.01): boolean {
+  if (bed.kind === "circle") return distance(c.center, bed.center) + c.r <= bed.r + tol;
+  if (bed.kind !== "polygon" || !inPolygon(c.center, bed.points)) return false;
+  return segments(bed.points).every((s) => pointSegDist(c.center, s) >= c.r - tol);
+}

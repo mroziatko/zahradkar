@@ -10,7 +10,7 @@ const isNum = (v: unknown, min = -LIMIT_M, max = LIMIT_M): v is number => typeof
 const isPoint = (v: unknown): v is Point => isObj(v) && isNum(v.x) && isNum(v.y);
 const isPoints = (v: unknown, min: number): v is Point[] => Array.isArray(v) && v.length >= min && v.length <= MAX_POINTS && v.every(isPoint);
 
-function isShape(v: unknown): v is Shape {
+export function isShape(v: unknown): v is Shape {
   if (!isObj(v)) return false;
   switch (v.kind) {
     case "polygon": return isPoints(v.points, 3);

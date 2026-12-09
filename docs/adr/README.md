@@ -13,7 +13,7 @@ numbered in order; to change a decision, add a new ADR that supersedes the old o
 | [0006](0006-locale-without-url-prefix.md) | Slovak and English, locale without URL prefix | accepted |
 | [0007](0007-gdpr-bed-numbers-only.md) | Other gardeners are shown as bed numbers only | accepted |
 | [0008](0008-map-svg-in-metres.md) | Map as SVG in metres, geometry in code | accepted; model built (#3), editor built (#4) |
-| [0009](0009-bed-sections-and-plantings.md) | Beds split into free-form sections; plantings have season and status | accepted, not yet built |
+| [0009](0009-bed-sections-and-plantings.md) | Beds split into free-form sections; plantings have season and status | accepted; sections built (ADR-0019), plantings not yet |
 | [0010](0010-pluggable-notification-channels.md) | Pluggable notification channels; MVP push and e-mail | accepted, not yet built |
 | [0011](0011-mvp-scope-cuts.md) | Features left out of the first version | accepted |
 | [0012](0012-s3-storage-seaweedfs.md) | S3-compatible storage; SeaweedFS for local Docker | accepted |
@@ -23,3 +23,4 @@ numbered in order; to change a decision, add a new ADR that supersedes the old o
 | [0016](0016-neighbour-detection.md) | Neighbours by edge distance within a garden threshold, plus manual overrides | accepted |
 | [0017](0017-gardener-map-view.md) | Gardener map: own bed linked, neighbours by number, others grey | accepted |
 | [0018](0018-plant-database.md) | Plant database: Latin-keyed plants, pair table, proposals approved by the admin | accepted |
+| [0019](0019-bed-sections-table.md) | Bed sections: own table, sections in map metres, mobile split editor | accepted |
