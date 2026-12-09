@@ -1,0 +1,20 @@
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { requireUser } from "@/lib/session";
+import { logout } from "./actions";
+import LocaleSwitch from "./LocaleSwitch";
+
+export default async function Home() {
+  const user = await requireUser();
+  const t = await getTranslations("home");
+
+  return (
+    <main className="page">
+      <h1>{t("title")}</h1>
+      <p className="muted" style={{ margin: 0 }}>{t("signedInAs", { email: user.email ?? "" })} · {t(`role.${user.role}`)}</p>
+      {user.role === "admin" && <Link href="/admin/people">{t("people")}</Link>}
+      <form action={logout}><button className="btn">{t("logout")}</button></form>
+      <LocaleSwitch />
+    </main>
+  );
+}

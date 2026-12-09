@@ -1,0 +1,53 @@
+# Hriadka
+
+Open-source app for a community garden: map of beds, field book, neighbours, board, tasks and waitlist.
+One deployment serves one garden. License: AGPL-3.0.
+
+## Run locally with Docker
+
+```sh
+docker compose up --build
+```
+
+| Service | URL | What it is |
+|---|---|---|
+| web | http://localhost:3000 | the app |
+| mailpit | http://localhost:8025 | catches every e-mail, including sign-in links |
+| db | localhost:5432 | Postgres (`hriadka` / `hriadka`) |
+
+Sign in as `admin@hriadka.local` (set `ADMIN_EMAIL` to change it), open Mailpit and click the link.
+That address becomes the first admin; everyone else must be added by an admin under **People**.
+
+Parts can run on their own: `docker compose up db mailpit` starts only the database and mail catcher.
+
+### If containers can't reach the network
+
+Some Docker engines (seen on Kiri/WSL2) have a broken bridge network: the image build times out on
+docker.io or npm, and `web` can't reach `db`. Build with a host-network builder and run `web` on the host network:
+
+```sh
+docker buildx create --name hriadka-host --driver docker-container --driver-opt network=host --driver-opt default-load=true
+BUILDX_BUILDER=hriadka-host docker compose -f docker-compose.yml -f docker-compose.hostnet.yml up --build
+```
+
+## Develop without rebuilding the image
+
+```sh
+docker compose up -d db mailpit
+cd web
+cp .env.example .env.local   # set AUTH_SECRET
+npm install
+npm run dev
+```
+
+Database migrations run automatically on server start. After changing `web/src/db/schema.ts`, run
+`npx drizzle-kit generate` in `web/` to create a new migration.
+
+## Deploying to Vercel
+
+Use a hosted Postgres (for example Neon) for `DATABASE_URL` and an SMTP provider for `EMAIL_SERVER`.
+Note: the Vercel Hobby plan is for personal, non-commercial use only; check its terms for your garden association.
+
+## Configuration
+
+See `web/.env.example`. Google sign-in appears only when `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` are set.

@@ -1,0 +1,34 @@
+{
+  "login": {
+    "tagline": "Váš záhon, poľná kniha a susedia z komunitnej záhrady na jednom mieste.",
+    "google": "Pokračovať cez Google",
+    "email": "E-mail",
+    "sendLink": "Poslať prihlasovací odkaz",
+    "sentTitle": "Skontrolujte si schránku",
+    "sentBody": "Poslali sme vám odkaz. Jedným klikom sa prihlásite.",
+    "otherWay": "Použiť iný spôsob",
+    "notInvited": "Tento e-mail v záhrade nepoznáme. Požiadajte správcu, aby vás pridal.",
+    "error": "Prihlásenie sa nepodarilo. Skúste to znova.",
+    "noBedTitle": "Ešte nemáte záhon?",
+    "noBedBody": "Ozvite sa správcovi záhrady."
+  },
+  "home": {
+    "title": "Hriadka",
+    "signedInAs": "Prihlásený ako {email}",
+    "role": { "admin": "správca", "gardener": "záhradkár" },
+    "people": "Ľudia",
+    "logout": "Odhlásiť sa"
+  },
+  "people": {
+    "title": "Ľudia",
+    "back": "Späť",
+    "email": "E-mail",
+    "role": "Rola",
+    "roles": { "admin": "Správca", "gardener": "Záhradkár" },
+    "add": "Pridať",
+    "save": "Uložiť",
+    "status": "Stav",
+    "active": "aktívny",
+    "invited": "pozvaný"
+  }
+}

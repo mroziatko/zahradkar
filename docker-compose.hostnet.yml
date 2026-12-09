@@ -1,0 +1,13 @@
+# Workaround for Docker engines whose bridge network is broken (seen on Kiri/WSL2):
+# the web container uses the host network and reaches db/mailpit through their published ports.
+#   docker compose -f docker-compose.yml -f docker-compose.hostnet.yml up --build
+services:
+  web:
+    network_mode: host
+    ports: !reset []
+    build:
+      context: ./web
+      network: host
+    environment:
+      DATABASE_URL: postgres://hriadka:hriadka@localhost:5432/hriadka
+      EMAIL_SERVER: smtp://localhost:1025

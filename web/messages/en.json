@@ -1,0 +1,34 @@
+{
+  "login": {
+    "tagline": "Your bed, field book and neighbours from the community garden in one place.",
+    "google": "Continue with Google",
+    "email": "Email",
+    "sendLink": "Send sign-in link",
+    "sentTitle": "Check your inbox",
+    "sentBody": "We sent you a link. One click signs you in.",
+    "otherWay": "Use another way",
+    "notInvited": "We don't know this email in the garden. Ask the admin to add you.",
+    "error": "Sign-in failed. Please try again.",
+    "noBedTitle": "No bed yet?",
+    "noBedBody": "Get in touch with the garden admin."
+  },
+  "home": {
+    "title": "Hriadka",
+    "signedInAs": "Signed in as {email}",
+    "role": { "admin": "admin", "gardener": "gardener" },
+    "people": "People",
+    "logout": "Sign out"
+  },
+  "people": {
+    "title": "People",
+    "back": "Back",
+    "email": "Email",
+    "role": "Role",
+    "roles": { "admin": "Admin", "gardener": "Gardener" },
+    "add": "Add",
+    "save": "Save",
+    "status": "Status",
+    "active": "active",
+    "invited": "invited"
+  }
+}

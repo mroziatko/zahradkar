@@ -1,0 +1,49 @@
+/* Tokens from the Hriadka design canvas. */
+:root {
+  --bg: #f3f5ef;
+  --surface: #ffffff;
+  --ink: #1b2620;
+  --muted: #4f5b53;
+  --line: #c9d2c5;
+  --green: #2e6b3e;
+  --green-soft: #e3eedf;
+  --warn-soft: #fbebdd;
+  --warn-ink: #7a3810;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+h1, h2 { font-family: var(--font-display), sans-serif; line-height: 1.1; margin: 0; }
+a { color: var(--green); }
+
+.page { max-width: 480px; margin: 0 auto; padding: 56px 24px 32px; display: flex; flex-direction: column; gap: 24px; }
+.page.wide { max-width: 1100px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.muted { color: var(--muted); }
+.card { background: var(--surface); border: 1px solid #dde3d9; border-radius: 16px; padding: 20px; }
+
+.btn {
+  height: 48px; padding: 0 18px; border-radius: var(--radius); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer;
+}
+.btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+.input, select.input {
+  height: 48px; padding: 0 14px; border-radius: var(--radius); border: 1px solid var(--line);
+  background: var(--surface); font: inherit; color: var(--ink); width: 100%;
+}
+label { font-size: 14px; font-weight: 600; }
+.notice { border-radius: var(--radius); padding: 12px 14px; background: var(--green-soft); }
+.notice.error { background: var(--warn-soft); color: var(--warn-ink); }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 8px; border-top: 1px solid #ecefea; }
+th { font-size: 12px; color: var(--muted); border-top: none; }
