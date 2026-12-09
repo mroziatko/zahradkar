@@ -21,7 +21,8 @@
     },
     "people": "People",
     "logout": "Sign out",
-    "map": "Draw map"
+    "map": "Draw map",
+    "gardenMap": "Garden map"
   },
   "people": {
     "title": "People",
@@ -155,5 +156,25 @@
       "add": "Add",
       "failed": "Could not update the neighbours."
     }
+  },
+  "gardenMap": {
+    "canvas": "Garden map. Your bed is coloured, other beds are grey.",
+    "open": "Open my bed {bed}",
+    "back": "Back",
+    "empty": "The map is not published yet.",
+    "yourBeds": "Your bed {beds}",
+    "noBed": "You have no bed yet",
+    "legend": "Grey beds belong to other gardeners. Neighbouring beds show their number."
+  },
+  "bed": {
+    "title": "Bed {bed}",
+    "kind": {
+      "raised": "Raised",
+      "ground": "In-ground",
+      "flower": "Flower"
+    },
+    "neighbours": "Neighbours: {beds}",
+    "noNeighbours": "No neighbours",
+    "back": "Back to the map"
   }
 }

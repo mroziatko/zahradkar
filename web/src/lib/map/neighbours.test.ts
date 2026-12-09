@@ -33,3 +33,10 @@ test("threshold is inclusive and overrides win", () => {
   assert.deepEqual(effectivePairs(auto, [{ a: "b", b: "a", neighbour: false }]), []);
   assert.deepEqual(effectivePairs(auto, [{ a: "c", b: "a", neighbour: true }]), [["a", "b"], ["a", "c"]]);
 });
+
+test("neighbourIds lists neighbours of my beds, not my own", async () => {
+  const { neighbourIds } = await import("./neighbours.ts");
+  const pairs = [{ a: "1", b: "2" }, { a: "2", b: "3" }, { a: "1", b: "4" }, { a: "5", b: "6" }];
+  assert.deepEqual([...neighbourIds(pairs, new Set(["1", "2"]))].sort(), ["3", "4"]);
+  assert.equal(neighbourIds(pairs, new Set()).size, 0);
+});

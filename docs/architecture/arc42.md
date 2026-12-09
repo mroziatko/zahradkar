@@ -79,7 +79,7 @@ Components inside the web app (C4 level 3):
 C4Component
   title Web app components (C4 level 3)
   Container_Boundary(web, "Web app") {
-    Component(pages, "Pages", "React Server Components", "src/app: login, home, admin/people, admin/map (server page)")
+    Component(pages, "Pages", "React Server Components", "src/app: login, home, map (gardener map), bed/[id], admin/people, admin/map (server page)")
     Component(api, "API routes", "Route handlers", "api/files, files/[id], api/map, api/map/publish; each checks the session")
     Component(editor, "Map editor", "React client component", "/admin/map: draws shapes in metres, autosaves the draft, publishes (ADR-0014)")
     Component(map, "Map model", "TypeScript", "src/lib/map: types, geometry, validation, draft/publish store")
@@ -115,6 +115,7 @@ C4Component
 | `web/src/lib/beds/neighbours.ts`, `lib/map/neighbours.ts` | Neighbours: edge distance (`shapeDistance`), threshold setting and manual overrides; computed on read (ADR-0016). |
 | `web/src/lib/session.ts` | `requireUser`, `requireAdmin` guards used by pages and actions. |
 | `web/src/db` | Drizzle schema and client. Migrations in `web/drizzle`. |
+| `web/src/app/map`, `web/src/app/bed/[id]`, `web/src/lib/beds/gardener.ts` | Gardener map (server-rendered SVG: own bed linked, neighbours by number, others grey) and placeholder bed screen; bed numbers only (ADR-0017). |
 | `web/src/app/admin/map` | Admin map editor (client component, SVG): tools, properties, undo/redo, autosave, publish, photo underlay. |
 | `web/src/lib/map` | Map document types, geometry (area, perimeter, scale), validation of browser input, draft/publish store. |
 | `web/src/lib/storage.ts`, `upload.ts` | S3 client and upload rules. |

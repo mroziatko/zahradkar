@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
-  changeType, edgeCount, fitView, handles, insertMidpoint, moveHandle, newId, nextBedNumber, parseNumber,
+  centre, changeType, edgeCount, fitView, handles, insertMidpoint, moveHandle, newId, nextBedNumber, parseNumber,
   push, rectangle, redo, removePoint, replace, setEdgeLength, snap, startHistory, typesFor, undo, zoomView, type View,
 } from "@/lib/map/editor";
 import { area, distance, perimeter } from "@/lib/map/geometry";
@@ -26,7 +26,6 @@ const look: Record<FeatureType, { fill: string; stroke: string }> = {
 const SELECTED = "#3d6fe0";
 const pts = (p: Point[]) => p.map((q) => `${q.x},${q.y}`).join(" ");
 const edgeName = (i: number) => (i < 26 ? String.fromCharCode(97 + i) : String(i + 1));
-const centre = (s: Shape): Point => s.kind === "circle" ? s.center : s.kind === "point" ? s.at : { x: s.points.reduce((a, p) => a + p.x, 0) / s.points.length, y: s.points.reduce((a, p) => a + p.y, 0) / s.points.length };
 
 export default function MapEditor({ initial, updatedAt }: { initial: GardenMap; updatedAt: string }) {
   const t = useTranslations("mapEditor");

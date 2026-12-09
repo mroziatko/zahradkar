@@ -24,3 +24,13 @@ export function effectivePairs(auto: [string, string][], overrides: { a: string;
   for (const o of overrides) set[o.neighbour ? "add" : "delete"](pairKey(o.a, o.b));
   return [...set].map((k) => k.split("|") as [string, string]);
 }
+
+/** Ids of beds that neighbour any bed in `mine`, excluding `mine` itself. */
+export function neighbourIds(pairs: { a: string; b: string }[], mine: Set<string>) {
+  const out = new Set<string>();
+  for (const { a, b } of pairs) {
+    if (mine.has(a) && !mine.has(b)) out.add(b);
+    if (mine.has(b) && !mine.has(a)) out.add(a);
+  }
+  return out;
+}

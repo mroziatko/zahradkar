@@ -103,3 +103,5 @@ export function zoomView(v: View, factor: number): View {
 
 /** Parses a number typed by a Slovak user ("4,3"); NaN when it isn't one. */
 export const parseNumber = (s: string) => Number(s.replace(/\s/g, "").replace(",", "."));
+
+export const centre = (s: Shape): Point => s.kind === "circle" ? s.center : s.kind === "point" ? s.at : { x: s.points.reduce((a, p) => a + p.x, 0) / s.points.length, y: s.points.reduce((a, p) => a + p.y, 0) / s.points.length };

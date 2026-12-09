@@ -82,3 +82,11 @@ th { font-size: 12px; color: var(--muted); border-top: none; }
 .ed-field { display: flex; flex-direction: column; gap: 4px; }
 .ed-field .input { height: 40px; }
 .ed-sub { font-size: 13px; font-weight: 600; }
+
+/* Gardener map (/map) */
+.gm { position: fixed; inset: 0; background: #dce8cf; }
+.gm svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gm-top { position: absolute; left: 16px; top: 20px; }
+.gm-pill { display: inline-flex; align-items: center; height: 48px; padding: 0 18px; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(27, 38, 32, 0.14); }
+.gm-card { position: absolute; left: 14px; right: 14px; bottom: 14px; max-width: 480px; margin: 0 auto; background: #fff; border-radius: 26px; padding: 14px 18px; box-shadow: 0 10px 30px rgba(27, 38, 32, 0.2); display: flex; flex-direction: column; gap: 4px; }
+.gm-h { font-family: var(--font-display), sans-serif; font-size: 18px; }

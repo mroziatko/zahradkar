@@ -21,7 +21,8 @@
     },
     "people": "Ľudia",
     "logout": "Odhlásiť sa",
-    "map": "Kreslenie mapy"
+    "map": "Kreslenie mapy",
+    "gardenMap": "Mapa záhrady"
   },
   "people": {
     "title": "Ľudia",
@@ -155,5 +156,25 @@
       "add": "Pridať",
       "failed": "Susedov sa nepodarilo zmeniť."
     }
+  },
+  "gardenMap": {
+    "canvas": "Mapa záhrady. Váš záhon je farebný, záhony ostatných sú sivé.",
+    "open": "Otvoriť môj záhon {bed}",
+    "back": "Späť",
+    "empty": "Mapa ešte nie je zverejnená.",
+    "yourBeds": "Váš záhon {beds}",
+    "noBed": "Zatiaľ nemáte pridelený záhon",
+    "legend": "Sivé záhony majú iní záhradkári. Susedné záhony sú označené číslom."
+  },
+  "bed": {
+    "title": "Záhon {bed}",
+    "kind": {
+      "raised": "Vyvýšený",
+      "ground": "V zemi",
+      "flower": "Kvetinový"
+    },
+    "neighbours": "Susedia: {beds}",
+    "noNeighbours": "Bez susedov",
+    "back": "Späť na mapu"
   }
 }
