@@ -91,6 +91,7 @@ C4Component
     Component(mig, "Migrator", "instrumentation hook", "src/instrumentation.ts -> src/migrate.ts")
   }
   ContainerDb(db, "Postgres")
+  System_Ext(smtp, "SMTP server")
   Rel(pages, auth, "auth(), requireUser/requireAdmin")
   Rel(pages, actions, "form actions")
   Rel(actions, dbm, "queries")
@@ -115,6 +116,9 @@ C4Component
   Rel(api, dbm, "bed_section")
   Rel(pages, api, "bed screen: /api/beds/[id]/plantings")
   Rel(api, dbm, "planting")
+  Rel(pages, api, "bed screen: POST /api/beds/[id]/alerts (remind, tell admin; ADR-0023)")
+  Rel(api, dbm, "bed_alert, field_entry, garden_settings")
+  Rel(api, smtp, "reminder / report e-mail (nodemailer)")
 ```
 
 | Path | Responsibility |
@@ -125,6 +129,7 @@ C4Component
 | `web/src/lib/beds/neighbours.ts`, `lib/map/neighbours.ts` | Neighbours: edge distance (`shapeDistance`), threshold setting and manual overrides; computed on read (ADR-0016). |
 | `web/src/lib/plants`, `app/plants`, `app/admin/plants`, `app/api/plants` | Plant database: parsing (`parse.ts`), store, starter seed; gardener list/search/propose, admin CRUD, approve, companion pairs (ADR-0018). |
 | `web/src/lib/plants/suggest.ts`, `lib/beds/suggest.ts`, `app/bed/[id]/suggest` | Planting suggestions: pure ranking by neighbours' crops and the companion table, page per bed and season (ADR-0022). |
+| `web/src/lib/beds/unmaintained.ts`, `unmaintained-days.ts`, `app/admin/unmaintained`, `app/api/beds/[id]/alerts` | Unmaintained-bed counter (days since the last field-book entry, winter months paused), anonymous reminder and report to the admin, admin settings and open reports (ADR-0023). |
 | `web/src/lib/session.ts` | `requireUser`, `requireAdmin` guards used by pages and actions. |
 | `web/src/db` | Drizzle schema and client. Migrations in `web/drizzle`. |
 | `web/src/app/map`, `web/src/app/bed/[id]`, `web/src/lib/beds/gardener.ts` | Gardener map (server-rendered SVG: own bed linked, neighbours by number, others grey) and the bed screen (sections with plantings, `lib/beds/plantings.ts`, ADR-0020); bed numbers only (ADR-0017). |
@@ -212,6 +217,21 @@ C4Deployment
 - **Untrusted input**: everything from the browser is validated on the server: the map field by field (`validateMap`), uploads by their first bytes, not the declared type.
 - **Concurrent edits**: whole-document saves carry the version they were based on; a stale save gets 409 (ADR-0013).
 - **Schema changes**: edit `src/db/schema.ts`, run `npx drizzle-kit generate`, commit the SQL; it applies on next start.
+
+Reminding a neighbour (ADR-0023):
+
+```mermaid
+sequenceDiagram
+  actor G as Neighbour
+  participant W as Web app
+  participant D as Postgres
+  participant M as SMTP
+  G->>W: POST /api/beds/:id/alerts {kind}
+  W->>D: does G tend a bed next to :id? days without entry over the threshold? sent this week already?
+  W->>D: insert bed_alert (sender kept for rate limit only)
+  W->>M: bcc the bed's gardeners (remind) or the admins (admin), no sender
+  W-->>G: 201
+```
 
 ## 9. Architecture decisions
 

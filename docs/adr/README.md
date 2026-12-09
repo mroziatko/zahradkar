@@ -27,3 +27,4 @@ numbered in order; to change a decision, add a new ADR that supersedes the old o
 | [0020](0020-plantings.md) | Plantings: season is a calendar year, section link without foreign key | accepted |
 | [0021](0021-field-book.md) | Field book: entries per bed, authors named to co-gardeners only | accepted |
 | [0022](0022-planting-suggestions.md) | Planting suggestions: computed on read from neighbours' plantings and the companion table | accepted |
+| [0023](0023-unmaintained-bed.md) | Unmaintained bed: counter from field-book entries, anonymous remind and report | accepted |

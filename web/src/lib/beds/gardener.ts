@@ -24,5 +24,5 @@ export async function bedFor(userId: string, isAdmin: boolean, bedId: string) {
   if (!link && !isAdmin) return null;
   const overview = await neighbourOverview();
   const ids = neighbourIds(overview.pairs, new Set([bedId]));
-  return { bed, neighbours: overview.beds.filter((b) => ids.has(b.id)).map((b) => b.number).sort() };
+  return { bed, mine: !!link, neighbours: overview.beds.filter((b) => ids.has(b.id)).map((b) => b.number).sort() };
 }

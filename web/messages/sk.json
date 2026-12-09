@@ -23,7 +23,8 @@
     "logout": "Odhlásiť sa",
     "map": "Kreslenie mapy",
     "gardenMap": "Mapa záhrady",
-    "plants": "Rastliny"
+    "plants": "Rastliny",
+    "unmaintained": "Neudržiavané hriadky"
   },
   "people": {
     "title": "Ľudia",
@@ -300,5 +301,31 @@
       "conflict": "Konflikt"
     },
     "back": "Späť na záhon"
+  },
+  "alerts": {
+    "title": "Susedné hriadky",
+    "bed": "Hriadka {bed}",
+    "days": "{n, plural, one {# deň} few {# dni} many {# dňa} other {# dní}} bez záznamu",
+    "remind": "Pripomenúť",
+    "tellAdmin": "Povedať adminovi",
+    "result": {
+      "remind": "Záhradníci dostali anonymnú pripomienku.",
+      "admin": "Admin bol upovedomený.",
+      "repeat": "Toto ste už nedávno urobili.",
+      "failed": "Nepodarilo sa odoslať."
+    }
+  },
+  "unmaintained": {
+    "title": "Neudržiavané hriadky",
+    "back": "Späť",
+    "days": "Dní bez záznamu",
+    "winter": "Zimné mesiace (počítadlo stojí)",
+    "save": "Uložiť",
+    "bed": "Hriadka",
+    "none": "Všetky hriadky sú udržiavané.",
+    "reports": "Hlásenia od susedov",
+    "noReports": "Žiadne otvorené hlásenia.",
+    "done": "Hotovo",
+    "over": "Nad limitom"
   }
 }

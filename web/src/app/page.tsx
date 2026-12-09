@@ -15,6 +15,7 @@ export default async function Home() {
       <Link href="/map">{t("gardenMap")}</Link>
       <Link href="/plants">{t("plants")}</Link>
       {user.role === "admin" && <Link href="/admin/people">{t("people")}</Link>}
+      {user.role === "admin" && <Link href="/admin/unmaintained">{t("unmaintained")}</Link>}
       {user.role === "admin" && <Link href="/admin/map">{t("map")}</Link>}
       <form action={logout}><button className="btn">{t("logout")}</button></form>
       <LocaleSwitch />

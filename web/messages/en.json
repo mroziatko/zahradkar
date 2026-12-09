@@ -23,7 +23,8 @@
     "logout": "Sign out",
     "map": "Draw map",
     "gardenMap": "Garden map",
-    "plants": "Plants"
+    "plants": "Plants",
+    "unmaintained": "Unmaintained beds"
   },
   "people": {
     "title": "People",
@@ -300,5 +301,31 @@
       "conflict": "Conflict"
     },
     "back": "Back to the bed"
+  },
+  "alerts": {
+    "title": "Neighbouring beds",
+    "bed": "Bed {bed}",
+    "days": "{n, plural, one {# day} other {# days}} without an entry",
+    "remind": "Remind",
+    "tellAdmin": "Tell the admin",
+    "result": {
+      "remind": "The gardeners were reminded, anonymously.",
+      "admin": "The admin was told.",
+      "repeat": "You already did this recently.",
+      "failed": "Could not send."
+    }
+  },
+  "unmaintained": {
+    "title": "Unmaintained beds",
+    "back": "Back",
+    "days": "Days without an entry",
+    "winter": "Winter months (counter paused)",
+    "save": "Save",
+    "bed": "Bed",
+    "none": "All beds are maintained.",
+    "reports": "Reports from neighbours",
+    "noReports": "No open reports.",
+    "done": "Done",
+    "over": "Over the limit"
   }
 }

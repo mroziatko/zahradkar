@@ -105,6 +105,9 @@ export const verificationTokens = pgTable(
 export const gardenSettings = pgTable("garden_settings", {
   id: integer("id").primaryKey().default(1),
   neighbourThresholdM: real("neighbour_threshold_m").notNull().default(1.5),
+  // A bed counts as unmaintained after this many days without a field-book entry; days in winterMonths (1-12) do not count (ADR-0023).
+  unmaintainedDays: integer("unmaintained_days").notNull().default(14),
+  winterMonths: integer("winter_months").array().notNull().default(sql`'{12,1,2}'`),
 });
 
 // Admin's manual correction of the automatic neighbours; (bed_a < bed_b). neighbour=false removes an automatic pair.
@@ -186,4 +189,16 @@ export const fieldEntries = pgTable("field_entry", {
   fileId: text("file_id").unique().references(() => files.id, { onDelete: "set null" }),
   authorId: text("author_id").references(() => users.id, { onDelete: "set null" }),
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+});
+
+export const bedAlertKindEnum = pgEnum("bed_alert_kind", ["remind", "admin"]);
+
+// A neighbour's reminder to a bed's gardeners or report to the admin (ADR-0023). senderId is for rate limiting only and is never shown.
+export const bedAlerts = pgTable("bed_alert", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  bedId: text("bed_id").notNull().references(() => beds.id),
+  kind: bedAlertKindEnum("kind").notNull(),
+  senderId: text("sender_id").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+  resolvedAt: timestamp("resolved_at", { mode: "date" }),
 });
