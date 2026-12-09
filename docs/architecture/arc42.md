@@ -139,6 +139,7 @@ C4Component
 | `web/src/lib/plants`, `app/plants`, `app/admin/plants`, `app/api/plants` | Plant database: parsing (`parse.ts`), store, starter seed; gardener list/search/propose, admin CRUD, approve, companion pairs (ADR-0018). |
 | `web/src/lib/plants/suggest.ts`, `lib/beds/suggest.ts`, `app/bed/[id]/suggest` | Planting suggestions: pure ranking by neighbours' crops and the companion table, page per bed and season (ADR-0022). |
 | `web/src/lib/beds/unmaintained.ts`, `unmaintained-days.ts`, `app/admin/unmaintained`, `app/api/beds/[id]/alerts` | Unmaintained-bed counter (days since the last field-book entry, winter months paused), anonymous reminder and report to the admin, admin settings and open reports (ADR-0023). |
+| `web/src/app/manifest.ts`, `app/Pwa.tsx`, `public/sw.js`, `public/offline.html`, `public/icons` | PWA shell: web app manifest, install button, service worker with offline page and Web Push display (ADR-0025). |
 | `web/src/lib/notify`, `app/notifications`, `app/admin/notifications`, `app/api/notifications/push`, `app/api/cron/digest`, `public/sw.js` | Notification infrastructure: `Channel` interface with e-mail and Web Push, built-in and admin-edited templates, per-user categories/channels/pest radius with garden defaults, localized sign-in e-mail, weekly digest (ADR-0024). |
 | `web/src/lib/session.ts` | `requireUser`, `requireAdmin` guards used by pages and actions. |
 | `web/src/db` | Drizzle schema and client. Migrations in `web/drizzle`. |
@@ -261,6 +262,8 @@ sequenceDiagram
 ```
 
 Weekly digest: the web process checks hourly and calls `runDigest` on Mondays (UTC); `runDigest` sends at most once per six days (atomic claim on `garden_settings.last_digest_at`), also when called from `GET /api/cron/digest` (`CRON_SECRET`; on Vercel, schedule Vercel Cron weekly).
+
+Installability: the browser reads `/manifest.webmanifest` and the root layout's icons; `Pwa.tsx` (rendered in the root layout) registers `/sw.js` on every page and shows an install button when `beforeinstallprompt` fires. The service worker answers a failed navigation with `/offline.html` and never caches pages (they are per user). Push subscriptions are stored per device (`push_subscription`, ADR-0024).
 
 ## 9. Architecture decisions
 

@@ -1,4 +1,7 @@
 {
+  "pwa": {
+    "install": "Nainštalovať aplikáciu do zariadenia"
+  },
   "login": {
     "tagline": "Váš záhon, poľná kniha a susedia z komunitnej záhrady na jednom mieste.",
     "google": "Pokračovať cez Google",

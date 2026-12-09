@@ -29,3 +29,4 @@ numbered in order; to change a decision, add a new ADR that supersedes the old o
 | [0022](0022-planting-suggestions.md) | Planting suggestions: computed on read from neighbours' plantings and the companion table | accepted |
 | [0023](0023-unmaintained-bed.md) | Unmaintained bed: counter from field-book entries, anonymous remind and report | accepted |
 | [0024](0024-notification-infrastructure.md) | Notifications: channel interface, per-user preferences, templates in the database, digest by timer or cron endpoint | accepted |
+| [0025](0025-pwa-shell.md) | PWA shell: manifest, hand-written service worker, install button | accepted |

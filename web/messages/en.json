@@ -1,4 +1,7 @@
 {
+  "pwa": {
+    "install": "Install the app on this device"
+  },
   "login": {
     "tagline": "Your bed, field book and neighbours from the community garden in one place.",
     "google": "Continue with Google",
