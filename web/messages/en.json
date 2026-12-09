@@ -36,7 +36,12 @@
     "save": "Save",
     "status": "Status",
     "active": "active",
-    "invited": "invited"
+    "invited": "invited",
+    "beds": "Beds",
+    "assign": "Assign",
+    "chooseBed": "Choose a bed…",
+    "noBeds": "No published beds yet",
+    "removeBed": "Remove {email} from bed {bed}"
   },
   "mapEditor": {
     "title": "Draw map",
@@ -127,6 +132,16 @@
       "remove": "Remove photo",
       "help": "Upload an aerial photo or plan and trace it."
     },
-    "errors": "Problems in the map"
+    "errors": "Problems in the map",
+    "gardeners": {
+      "title": "Gardeners",
+      "none": "Nobody yet",
+      "remove": "Remove {email} from this bed",
+      "person": "Person",
+      "choose": "Choose a person…",
+      "add": "Assign",
+      "publishFirst": "Publish the map first, then you can assign gardeners to this bed.",
+      "failed": "Could not update the assignment."
+    }
   }
 }

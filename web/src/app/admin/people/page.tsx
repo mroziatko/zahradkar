@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 import { requireAdmin } from "@/lib/session";
+import { assign, assignmentOverview, unassign } from "@/lib/beds/assignments";
 
 const ROLES = ["gardener", "admin"] as const;
 const isRole = (v: unknown): v is (typeof ROLES)[number] => ROLES.includes(v as never);
@@ -30,10 +31,26 @@ async function changeRole(formData: FormData) {
   revalidatePath("/admin/people");
 }
 
+async function assignBed(formData: FormData) {
+  "use server";
+  await requireAdmin();
+  await assign(String(formData.get("bedId")), String(formData.get("userId")));
+  revalidatePath("/admin/people");
+}
+
+async function removeBed(formData: FormData) {
+  "use server";
+  await requireAdmin();
+  await unassign(String(formData.get("bedId")), String(formData.get("userId")));
+  revalidatePath("/admin/people");
+}
+
 export default async function PeoplePage() {
   const me = await requireAdmin();
   const t = await getTranslations("people");
   const people = await db.select({ id: users.id, email: users.email, role: users.role, verified: users.emailVerified }).from(users).orderBy(asc(users.email));
+  const { beds, links } = await assignmentOverview();
+  const number = new Map(beds.map((b) => [b.id, b.number]));
 
   return (
     <main className="page wide">
@@ -58,7 +75,7 @@ export default async function PeoplePage() {
 
       <div className="card" style={{ overflowX: "auto" }}>
         <table>
-          <thead><tr><th>{t("email")}</th><th>{t("status")}</th><th>{t("role")}</th></tr></thead>
+          <thead><tr><th>{t("email")}</th><th>{t("status")}</th><th>{t("role")}</th><th>{t("beds")}</th></tr></thead>
           <tbody>
             {people.map((p) => (
               <tr key={p.id}>
@@ -74,6 +91,25 @@ export default async function PeoplePage() {
                       <button className="btn" style={{ height: 36 }}>{t("save")}</button>
                     </form>
                   )}
+                </td>
+                <td>
+                  <div className="row" style={{ gap: 6 }}>
+                    {links.filter((l) => l.userId === p.id).map((l) => (
+                      <form key={l.bedId} action={removeBed}>
+                        <input type="hidden" name="bedId" value={l.bedId} />
+                        <input type="hidden" name="userId" value={p.id} />
+                        <button className="ed-chip" aria-label={t("removeBed", { email: p.email, bed: number.get(l.bedId)! })}>{number.get(l.bedId)} ×</button>
+                      </form>
+                    ))}
+                    <form action={assignBed} className="row" style={{ gap: 6 }}>
+                      <input type="hidden" name="userId" value={p.id} />
+                      <select name="bedId" className="input" style={{ height: 36, width: "auto" }} aria-label={t("beds")} defaultValue="">
+                        <option value="" disabled>{beds.length ? t("chooseBed") : t("noBeds")}</option>
+                        {beds.filter((b) => !links.some((l) => l.userId === p.id && l.bedId === b.id)).map((b) => <option key={b.id} value={b.id}>{b.number}</option>)}
+                      </select>
+                      <button className="btn" style={{ height: 36 }}>{t("assign")}</button>
+                    </form>
+                  </div>
                 </td>
               </tr>
             ))}

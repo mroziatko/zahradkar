@@ -55,6 +55,17 @@ export const beds = pgTable(
   (t) => [uniqueIndex("bed_active_number").on(sql`upper(${t.number})`).where(sql`${t.active}`)],
 );
 
+// Who tends a bed. Removing a row never touches the bed (its field book stays with it, ADR-0009).
+export const bedGardeners = pgTable(
+  "bed_gardener",
+  {
+    bedId: text("bed_id").notNull().references(() => beds.id),
+    userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.bedId, t.userId] })],
+);
+
 export const accounts = pgTable(
   "account",
   {

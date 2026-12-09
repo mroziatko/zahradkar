@@ -337,6 +337,51 @@ function NumField({ value, label, onCommit, min = 0.01 }: { value: number; label
   );
 }
 
+type Overview = { beds: { id: string; number: string }[]; people: { id: string; email: string }[]; links: { bedId: string; userId: string }[] };
+
+/** Assign and remove gardeners of a published bed (ADR-0015). Works on the server state, not on the draft. */
+function BedGardeners({ bedId }: { bedId: string }) {
+  const t = useTranslations("mapEditor.gardeners");
+  const [ov, setOv] = useState<Overview | null>(null);
+  const [pick, setPick] = useState("");
+  const [failed, setFailed] = useState(false);
+  const load = () => fetch("/api/assignments").then((r) => r.json()).then(setOv).catch(() => setFailed(true));
+  useEffect(() => { load(); }, []);
+  async function call(method: "POST" | "DELETE", userId: string) {
+    const res = await fetch("/api/assignments", { method, headers: { "content-type": "application/json" }, body: JSON.stringify({ bedId, userId }) }).catch(() => null);
+    setFailed(!res?.ok);
+    setPick("");
+    load();
+  }
+  if (!ov) return failed ? <div className="notice error" role="alert">{t("failed")}</div> : null;
+  const published = ov.beds.some((b) => b.id === bedId);
+  const mine = ov.links.filter((l) => l.bedId === bedId).map((l) => l.userId);
+  return (
+    <div className="stack" style={{ gap: 8 }} data-testid="bed-gardeners">
+      <span className="ed-sub">{t("title")}</span>
+      {!published ? <p className="muted" style={{ margin: 0, fontSize: 13 }}>{t("publishFirst")}</p> : (
+        <>
+          <div className="ed-chips">
+            {mine.length === 0 && <span className="muted" style={{ fontSize: 13 }}>{t("none")}</span>}
+            {mine.map((id) => {
+              const email = ov.people.find((p) => p.id === id)?.email ?? id;
+              return <button key={id} className="ed-chip" aria-label={t("remove", { email })} onClick={() => call("DELETE", id)}>{email} ×</button>;
+            })}
+          </div>
+          <div className="ed-chips">
+            <select className="input" style={{ height: 36, width: "auto", flex: 1 }} value={pick} onChange={(e) => setPick(e.target.value)} aria-label={t("person")}>
+              <option value="">{t("choose")}</option>
+              {ov.people.filter((p) => !mine.includes(p.id)).map((p) => <option key={p.id} value={p.id}>{p.email}</option>)}
+            </select>
+            <button className="ed-chip" disabled={!pick} onClick={() => call("POST", pick)}>{t("add")}</button>
+          </div>
+        </>
+      )}
+      {failed && <div className="notice error" role="alert">{t("failed")}</div>}
+    </div>
+  );
+}
+
 function Properties({ f, vtx, num, onShape, onUpdate, onType, onRemove, onVtx }: {
   f: Feature; vtx: number | null; num: (n: number) => string;
   onShape: (s: Shape) => void; onUpdate: (fn: (f: Feature) => Feature) => void; onType: (t: FeatureType) => void; onRemove: () => void; onVtx: (i: number | null) => void;
@@ -382,6 +427,7 @@ function Properties({ f, vtx, num, onShape, onUpdate, onType, onRemove, onVtx }:
               {BED_KINDS.map((k) => <button key={k} className="ed-chip" aria-pressed={f.bed!.kind === k} onClick={() => onUpdate((o) => ({ ...o, bed: { ...o.bed!, kind: k } }))}>{t(`kinds.${k}`)}</button>)}
             </div>
           </div>
+          <BedGardeners bedId={f.id} />
         </>
       ) : (
         <div className="ed-field">

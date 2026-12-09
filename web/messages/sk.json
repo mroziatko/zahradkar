@@ -36,7 +36,12 @@
     "save": "Uložiť",
     "status": "Stav",
     "active": "aktívny",
-    "invited": "pozvaný"
+    "invited": "pozvaný",
+    "beds": "Záhony",
+    "assign": "Priradiť",
+    "chooseBed": "Vyber záhon…",
+    "noBeds": "Zatiaľ nie sú zverejnené žiadne záhony",
+    "removeBed": "Odobrať {email} zo záhona {bed}"
   },
   "mapEditor": {
     "title": "Kreslenie mapy",
@@ -127,6 +132,16 @@
       "remove": "Odstrániť fotku",
       "help": "Nahraj letecký snímok alebo plán a obkresli ho."
     },
-    "errors": "Chyby v mape"
+    "errors": "Chyby v mape",
+    "gardeners": {
+      "title": "Záhradkári",
+      "none": "Zatiaľ nikto",
+      "remove": "Odobrať {email} z tohto záhona",
+      "person": "Osoba",
+      "choose": "Vyber osobu…",
+      "add": "Priradiť",
+      "publishFirst": "Najprv zverejni mapu, potom môžeš k záhonu priradiť záhradkárov.",
+      "failed": "Priradenie sa nepodarilo zmeniť."
+    }
   }
 }

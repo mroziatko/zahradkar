@@ -101,12 +101,15 @@ C4Component
   Rel(editor, api, "GET/PUT /api/map, POST publish, upload underlay")
   Rel(api, storage, "put/get objects")
   Rel(map, dbm, "garden_map, bed")
+  Rel(editor, api, "GET/POST/DELETE /api/assignments (bed panel)")
+  Rel(api, dbm, "bed_gardener")
 ```
 
 | Path | Responsibility |
 |---|---|
 | `web/src/app` | Routes and UI. `admin/*` requires the admin role. |
 | `web/src/auth.ts` | Auth.js config, role on the session, first-admin bootstrap from `ADMIN_EMAIL`. |
+| `web/src/lib/beds/assignments.ts` | Assign and remove gardeners of a bed (`bed_gardener`), used by `/api/assignments` and the People page (ADR-0015). |
 | `web/src/lib/session.ts` | `requireUser`, `requireAdmin` guards used by pages and actions. |
 | `web/src/db` | Drizzle schema and client. Migrations in `web/drizzle`. |
 | `web/src/app/admin/map` | Admin map editor (client component, SVG): tools, properties, undo/redo, autosave, publish, photo underlay. |
