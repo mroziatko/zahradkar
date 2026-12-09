@@ -13,7 +13,8 @@
     "notInvited": "We don't know this email in the garden. Ask the admin to add you.",
     "error": "Sign-in failed. Please try again.",
     "noBedTitle": "No bed yet?",
-    "noBedBody": "Get in touch with the garden admin."
+    "noBedBody": "Get in touch with the garden admin.",
+    "waitlistLink": "No bed? Join the waitlist."
   },
   "home": {
     "title": "Hriadka",
@@ -367,7 +368,8 @@
       "task": "Task",
       "pinned": "Pinned post",
       "digest": "Weekly digest",
-      "waitlist": "Waitlist offer (e-mail only)"
+      "waitlist": "Waitlist offer (e-mail only)",
+      "waitlistverify": "Waitlist e-mail verification"
     }
   },
   "nav": {
@@ -460,6 +462,31 @@
       "weekly": "Weekly",
       "monthly": "Monthly",
       "seasonal": "Seasonal"
+    }
+  },
+  "waitlist": {
+    "intro": "Waitlist for a bed in the community garden.",
+    "name": "Name",
+    "email": "Email",
+    "preference": "Which kind of bed do you prefer?",
+    "note": "Note (optional)",
+    "consent": "I agree to my name, e-mail and note being processed to keep me on the waitlist. They are deleted after a bed is assigned or when I withdraw consent.",
+    "submit": "Join the waitlist",
+    "backToLogin": "Back to sign-in",
+    "pref": {
+      "raised": "Raised",
+      "ground": "In the ground",
+      "shared": "Shared",
+      "any": "No preference"
+    },
+    "sentTitle": "Check your inbox",
+    "sentBody": "We sent you a link. Open it to confirm your e-mail and we will put you on the list.",
+    "verifiedTitle": "You are on the waitlist",
+    "verifiedBody": "Your e-mail is confirmed. We will get in touch when a bed is free.",
+    "error": {
+      "invalid": "Check your details and consent and try again.",
+      "rate": "Too many attempts. Try again later.",
+      "token": "This link is not valid."
     }
   }
 }

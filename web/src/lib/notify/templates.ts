@@ -1,7 +1,7 @@
 // Built-in message templates; the admin can override each per language (ADR-0024). Placeholders: {bed} {beds} {count} {title} {url}.
 export const LOCALES = ["sk", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
-export const TEMPLATE_KEYS = ["signin", "pest", "pestgarden", "task", "pinned", "digest", "waitlist"] as const;
+export const TEMPLATE_KEYS = ["signin", "pest", "pestgarden", "task", "pinned", "digest", "waitlist", "waitlistverify"] as const;
 export type TemplateKey = (typeof TEMPLATE_KEYS)[number];
 export type Template = { subject: string; body: string };
 
@@ -29,6 +29,10 @@ export const DEFAULT_TEMPLATES: Record<TemplateKey, Record<Locale, Template>> = 
   digest: {
     sk: { subject: "Týždenný prehľad z Hriadky", body: "Za posledný týždeň pribudlo {count} záznamov od spolupestovateľov v hriadkach: {beds}." },
     en: { subject: "Your weekly Hriadka digest", body: "This week co-gardeners added {count} field-book entries in beds: {beds}." },
+  },
+  waitlistverify: {
+    sk: { subject: "Potvrďte e-mail pre čakaciu listinu", body: "Ďakujeme za záujem o hriadku. E-mail potvrdíte otvorením tohto odkazu:\n{url}\n\nAk ste sa neprihlasovali, správu ignorujte." },
+    en: { subject: "Confirm your e-mail for the waitlist", body: "Thanks for your interest in a bed. Open this link to confirm your e-mail:\n{url}\n\nIf you did not apply, ignore this message." },
   },
   waitlist: {
     sk: { subject: "Uvoľnila sa hriadka", body: "Pre vás sa uvoľnila hriadka {bed}. Ozvite sa správcovi záhrady." },

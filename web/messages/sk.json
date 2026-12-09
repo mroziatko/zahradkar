@@ -13,7 +13,8 @@
     "notInvited": "Tento e-mail v záhrade nepoznáme. Požiadajte správcu, aby vás pridal.",
     "error": "Prihlásenie sa nepodarilo. Skúste to znova.",
     "noBedTitle": "Ešte nemáte záhon?",
-    "noBedBody": "Ozvite sa správcovi záhrady."
+    "noBedBody": "Ozvite sa správcovi záhrady.",
+    "waitlistLink": "Nemáte hriadku? Zapíšte sa na čakaciu listinu."
   },
   "home": {
     "title": "Hriadka",
@@ -367,7 +368,8 @@
       "task": "Úloha",
       "pinned": "Pripnutý príspevok",
       "digest": "Týždenný prehľad",
-      "waitlist": "Ponuka z čakacej listiny (len e-mail)"
+      "waitlist": "Ponuka z čakacej listiny (len e-mail)",
+      "waitlistverify": "Overenie e-mailu pre čakaciu listinu"
     }
   },
   "nav": {
@@ -460,6 +462,31 @@
       "weekly": "Týždenne",
       "monthly": "Mesačne",
       "seasonal": "Sezónne"
+    }
+  },
+  "waitlist": {
+    "intro": "Čakacia listina na hriadku v komunitnej záhrade.",
+    "name": "Meno",
+    "email": "E-mail",
+    "preference": "Aká hriadka vás láka?",
+    "note": "Poznámka (nepovinné)",
+    "consent": "Súhlasím so spracovaním mena, e-mailu a poznámky na účely zaradenia na čakaciu listinu. Údaje sa zmažú po pridelení hriadky alebo po odvolaní súhlasu.",
+    "submit": "Zapísať sa",
+    "backToLogin": "Späť na prihlásenie",
+    "pref": {
+      "raised": "Vyvýšená",
+      "ground": "V zemi",
+      "shared": "Zdieľaná",
+      "any": "Je mi to jedno"
+    },
+    "sentTitle": "Skontrolujte schránku",
+    "sentBody": "Poslali sme vám odkaz. Po jeho otvorení potvrdíte e-mail a zapíšeme vás na listinu.",
+    "verifiedTitle": "Ste na čakacej listine",
+    "verifiedBody": "E-mail je potvrdený. Ozveme sa, keď sa uvoľní hriadka.",
+    "error": {
+      "invalid": "Skontrolujte údaje a súhlas a skúste to znova.",
+      "rate": "Príliš veľa pokusov. Skúste to neskôr.",
+      "token": "Odkaz nie je platný."
     }
   }
 }

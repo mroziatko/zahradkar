@@ -298,3 +298,19 @@ export const taskCompletions = pgTable("task_completion", {
   userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
   doneAt: timestamp("done_at", { mode: "date" }).notNull().defaultNow(),
 }, (t) => [primaryKey({ columns: [t.taskId, t.period] })]);
+
+export const bedPreferenceEnum = pgEnum("bed_preference", ["raised", "ground", "shared", "any"]);
+
+// Public waitlist (ADR-0030). `email` is lowercase; `verifiedAt` is set when the applicant opens the mailed link,
+// and only the SHA-256 of that link's token is stored. `consentAt` records the GDPR consent given in the form.
+export const waitlist = pgTable("waitlist", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  name: text("name").notNull(),
+  email: text("email").notNull().unique(),
+  preference: bedPreferenceEnum("preference").notNull(),
+  note: text("note").notNull().default(""),
+  tokenHash: text("token_hash").notNull(),
+  verifiedAt: timestamp("verified_at", { mode: "date" }),
+  consentAt: timestamp("consent_at", { mode: "date" }).notNull(),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+});

@@ -14,7 +14,7 @@ const defaultLocale = (): Locale => (isLocale(process.env.DEFAULT_LOCALE) ? proc
  * Sends a templated message to users on the channels each one enabled. Waitlist offers go by e-mail only, whatever the
  * user chose (ADR-0010). A failing channel is logged and never blocks the others.
  */
-export async function notify(key: Exclude<TemplateKey, "signin">, userIds: string[], vars: Record<string, string | number> = {}) {
+export async function notify(key: Exclude<TemplateKey, "signin" | "waitlistverify">, userIds: string[], vars: Record<string, string | number> = {}) {
   if (!userIds.length) return;
   const [people, prefs, overrides] = await Promise.all([
     db.select({ id: users.id, email: users.email, locale: users.locale }).from(users).where(inArray(users.id, userIds)),

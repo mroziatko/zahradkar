@@ -44,6 +44,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <div className="notice stack" style={{ gap: 4 }}>
         <strong>{t("noBedTitle")}</strong>
         <span className="muted">{t("noBedBody")}</span>
+        <Link href="/waitlist">{t("waitlistLink")}</Link>
       </div>
       <LocaleSwitch />
     </main>

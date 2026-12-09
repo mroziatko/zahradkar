@@ -34,3 +34,4 @@ numbered in order; to change a decision, add a new ADR that supersedes the old o
 | [0027](0027-board.md) | Board: posts, comments, pinning, display name chosen on the board | accepted |
 | [0028](0028-pest-reports.md) | Pest reports: scope bed, point or garden, anonymous reporter, confirmations, field-book opt-in | accepted |
 | [0029](0029-tasks.md) | Tasks: recurring, computed period key, claim and complete per occurrence | accepted |
+| [0030](0030-public-waitlist.md) | Public waitlist: own table, e-mail verified by hashed token, honeypot and in-memory rate limit | accepted |
