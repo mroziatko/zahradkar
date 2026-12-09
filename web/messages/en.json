@@ -179,7 +179,8 @@
     "back": "Back to the map",
     "section": "Section {letter} · {area} m²",
     "split": "Split bed",
-    "book": "Field book"
+    "book": "Field book",
+    "suggest": "Planting suggestions"
   },
   "plants": {
     "title": "Plants",
@@ -284,6 +285,20 @@
     "error": "Could not save.",
     "someone": "Co-gardener",
     "former": "Former gardener",
+    "back": "Back to the bed"
+  },
+  "suggest": {
+    "title": "What to plant here?",
+    "sub": "Bed {bed} · season {year}",
+    "neighbours": "NEIGHBOURS AND THEIR CROPS",
+    "unknownNeighbour": "nothing planned (unknown)",
+    "none": "No neighbouring beds.",
+    "unknown": "unknown",
+    "verdict": {
+      "fit": "Good fit",
+      "neutral": "Neutral",
+      "conflict": "Conflict"
+    },
     "back": "Back to the bed"
   }
 }

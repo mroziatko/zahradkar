@@ -107,6 +107,7 @@ C4Component
   Rel(api, dbm, "garden_settings, bed_neighbour_override")
   Rel(pages, api, "plant forms POST /api/plants (propose, CRUD, approve, companions)")
   Rel(api, dbm, "plant, plant_companion")
+  Rel(pages, dbm, "suggestions page reads neighbours, planting, plant_companion (ADR-0022)")
   Rel(pages, api, "field book: POST /api/beds/:id/field-book; photo via POST /api/files (ADR-0021)")
   Rel(api, dbm, "field_entry")
   Rel(mig, dbm, "seedPlants on empty plant table")
@@ -123,6 +124,7 @@ C4Component
 | `web/src/lib/beds/assignments.ts` | Assign and remove gardeners of a bed (`bed_gardener`), used by `/api/assignments` and the People page (ADR-0015). |
 | `web/src/lib/beds/neighbours.ts`, `lib/map/neighbours.ts` | Neighbours: edge distance (`shapeDistance`), threshold setting and manual overrides; computed on read (ADR-0016). |
 | `web/src/lib/plants`, `app/plants`, `app/admin/plants`, `app/api/plants` | Plant database: parsing (`parse.ts`), store, starter seed; gardener list/search/propose, admin CRUD, approve, companion pairs (ADR-0018). |
+| `web/src/lib/plants/suggest.ts`, `lib/beds/suggest.ts`, `app/bed/[id]/suggest` | Planting suggestions: pure ranking by neighbours' crops and the companion table, page per bed and season (ADR-0022). |
 | `web/src/lib/session.ts` | `requireUser`, `requireAdmin` guards used by pages and actions. |
 | `web/src/db` | Drizzle schema and client. Migrations in `web/drizzle`. |
 | `web/src/app/map`, `web/src/app/bed/[id]`, `web/src/lib/beds/gardener.ts` | Gardener map (server-rendered SVG: own bed linked, neighbours by number, others grey) and the bed screen (sections with plantings, `lib/beds/plantings.ts`, ADR-0020); bed numbers only (ADR-0017). |

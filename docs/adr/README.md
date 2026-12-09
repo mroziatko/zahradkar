@@ -26,3 +26,4 @@ numbered in order; to change a decision, add a new ADR that supersedes the old o
 | [0019](0019-bed-sections-table.md) | Bed sections: own table, sections in map metres, mobile split editor | accepted |
 | [0020](0020-plantings.md) | Plantings: season is a calendar year, section link without foreign key | accepted |
 | [0021](0021-field-book.md) | Field book: entries per bed, authors named to co-gardeners only | accepted |
+| [0022](0022-planting-suggestions.md) | Planting suggestions: computed on read from neighbours' plantings and the companion table | accepted |

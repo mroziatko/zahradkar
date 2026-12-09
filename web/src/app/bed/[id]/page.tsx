@@ -38,6 +38,7 @@ export default async function BedPage({ params }: PageProps<"/bed/[id]">) {
         ))}
       </div>
       <Link className="btn primary" data-testid="book-link" style={{ display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }} href={`/bed/${bed.id}/book`}>{t("book")}</Link>
+      <Link className="btn" data-testid="suggest-link" style={{ display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }} href={`/bed/${bed.id}/suggest`}>{t("suggest")}</Link>
       <Link className="btn" style={{ display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }} href={`/bed/${bed.id}/split`}>{t("split")}</Link>
       <Link href="/map">{t("back")}</Link>
     </main>

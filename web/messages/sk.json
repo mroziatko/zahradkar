@@ -179,7 +179,8 @@
     "back": "Späť na mapu",
     "section": "Úsek {letter} · {area} m²",
     "split": "Rozdeliť záhon",
-    "book": "Poľná kniha"
+    "book": "Poľná kniha",
+    "suggest": "Návrhy výsadby"
   },
   "plants": {
     "title": "Rastliny",
@@ -284,6 +285,20 @@
     "error": "Nepodarilo sa uložiť.",
     "someone": "Spolupestovateľ",
     "former": "Bývalý pestovateľ",
+    "back": "Späť na záhon"
+  },
+  "suggest": {
+    "title": "Čo tu zasadiť?",
+    "sub": "Záhon {bed} · sezóna {year}",
+    "neighbours": "SUSEDIA A ICH PLODINY",
+    "unknownNeighbour": "nič neplánované (neznáme)",
+    "none": "Žiadni susedia.",
+    "unknown": "neznáme",
+    "verdict": {
+      "fit": "Vhodné",
+      "neutral": "Neutrálne",
+      "conflict": "Konflikt"
+    },
     "back": "Späť na záhon"
   }
 }
