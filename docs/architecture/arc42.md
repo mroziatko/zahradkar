@@ -79,8 +79,9 @@ Components inside the web app (C4 level 3):
 C4Component
   title Web app components (C4 level 3)
   Container_Boundary(web, "Web app") {
-    Component(pages, "Pages", "React Server Components", "src/app: login, home, admin/people")
+    Component(pages, "Pages", "React Server Components", "src/app: login, home, admin/people, admin/map (server page)")
     Component(api, "API routes", "Route handlers", "api/files, files/[id], api/map, api/map/publish; each checks the session")
+    Component(editor, "Map editor", "React client component", "/admin/map: draws shapes in metres, autosaves the draft, publishes (ADR-0014)")
     Component(map, "Map model", "TypeScript", "src/lib/map: types, geometry, validation, draft/publish store")
     Component(storage, "Storage", "aws4fetch", "src/lib/storage.ts; src/lib/upload.ts checks images, 10 MB")
     Component(actions, "Server actions", "Next.js", "src/app/actions.ts and inline actions; every action re-checks the role")
@@ -97,6 +98,7 @@ C4Component
   Rel(mig, db, "applies drizzle/*.sql")
   Rel(dbm, db, "SQL")
   Rel(api, map, "validate, save, publish")
+  Rel(editor, api, "GET/PUT /api/map, POST publish, upload underlay")
   Rel(api, storage, "put/get objects")
   Rel(map, dbm, "garden_map, bed")
 ```
@@ -107,6 +109,7 @@ C4Component
 | `web/src/auth.ts` | Auth.js config, role on the session, first-admin bootstrap from `ADMIN_EMAIL`. |
 | `web/src/lib/session.ts` | `requireUser`, `requireAdmin` guards used by pages and actions. |
 | `web/src/db` | Drizzle schema and client. Migrations in `web/drizzle`. |
+| `web/src/app/admin/map` | Admin map editor (client component, SVG): tools, properties, undo/redo, autosave, publish, photo underlay. |
 | `web/src/lib/map` | Map document types, geometry (area, perimeter, scale), validation of browser input, draft/publish store. |
 | `web/src/lib/storage.ts`, `upload.ts` | S3 client and upload rules. |
 | `web/messages` | UI strings per locale. |
@@ -136,7 +139,7 @@ sequenceDiagram
   end
 ```
 
-Publishing the map ([map-model.feature](../features/map-model.feature), ADR-0013):
+Publishing the map ([map-model.feature](../features/map-model.feature), [map-editor.feature](../features/map-editor.feature), ADR-0013, ADR-0014). The editor sends `PUT` automatically 700 ms after the last change and `POST publish` only after a successful save:
 
 ```mermaid
 sequenceDiagram

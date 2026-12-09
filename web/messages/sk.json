@@ -15,20 +15,118 @@
   "home": {
     "title": "Hriadka",
     "signedInAs": "Prihlásený ako {email}",
-    "role": { "admin": "správca", "gardener": "záhradkár" },
+    "role": {
+      "admin": "správca",
+      "gardener": "záhradkár"
+    },
     "people": "Ľudia",
-    "logout": "Odhlásiť sa"
+    "logout": "Odhlásiť sa",
+    "map": "Kreslenie mapy"
   },
   "people": {
     "title": "Ľudia",
     "back": "Späť",
     "email": "E-mail",
     "role": "Rola",
-    "roles": { "admin": "Správca", "gardener": "Záhradkár" },
+    "roles": {
+      "admin": "Správca",
+      "gardener": "Záhradkár"
+    },
     "add": "Pridať",
     "save": "Uložiť",
     "status": "Stav",
     "active": "aktívny",
     "invited": "pozvaný"
+  },
+  "mapEditor": {
+    "title": "Kreslenie mapy",
+    "exit": "Ukončiť kreslenie",
+    "status": {
+      "saved": "Koncept · uložené automaticky",
+      "saving": "Ukladám…",
+      "dirty": "Neuložené zmeny",
+      "invalid": "Oprav chyby, koncept sa neukladá",
+      "conflict": "Mapu zmenil niekto iný",
+      "error": "Uloženie sa nepodarilo"
+    },
+    "reload": "Načítať znova",
+    "conflictBody": "Mapu medzitým uložil iný správca. Načítaj ju znova; tvoje neuložené zmeny sa stratia.",
+    "undo": "Späť",
+    "redo": "Znova",
+    "publish": "Zverejniť mapu",
+    "published": "Mapa je zverejnená.",
+    "publishFailed": "Zverejnenie sa nepodarilo.",
+    "toolbar": "Kresliace nástroje",
+    "canvas": "Plán záhrady",
+    "tools": {
+      "select": "Výber",
+      "polygon": "Mnohouholník",
+      "rectangle": "Obdĺžnik",
+      "circle": "Kruh",
+      "point": "Bod",
+      "line": "Čiara"
+    },
+    "hints": {
+      "select": "Vyber objekt alebo potiahni bod",
+      "polygon": "Klikaj body, dokonči Enterom alebo tlačidlom",
+      "rectangle": "Klikni dva protiľahlé rohy",
+      "circle": "Klikni stred a potom okraj",
+      "point": "Klikni, kam objekt patrí",
+      "line": "Klikaj body, dokonči Enterom alebo tlačidlom"
+    },
+    "finish": "Dokončiť",
+    "cancel": "Zrušiť",
+    "drawType": "Čo kreslíš",
+    "types": {
+      "outline": "Pozemok",
+      "bed": "Záhon",
+      "tree": "Strom",
+      "building": "Stavba",
+      "water": "Voda",
+      "path": "Chodník"
+    },
+    "kinds": {
+      "raised": "Vyvýšený",
+      "ground": "V zemi",
+      "flower": "Kvetinový"
+    },
+    "zoomIn": "Priblížiť",
+    "zoomOut": "Oddialiť",
+    "fit": "Zobraziť všetko",
+    "panel": {
+      "type": "Typ",
+      "kind": "Druh záhonu",
+      "number": "Číslo záhonu",
+      "label": "Názov",
+      "area": "Plocha",
+      "perimeter": "Obvod",
+      "radius": "Polomer (m)",
+      "width": "Šírka (m)",
+      "edges": "Dĺžky hrán (m)",
+      "edge": "Hrana {name} v metroch",
+      "addPoint": "+ Pridať bod",
+      "removePoint": "Odstrániť bod",
+      "delete": "Odstrániť objekt",
+      "nothing": "Nič nie je vybrané",
+      "features": "Objektov na mape: {count}",
+      "shape": {
+        "polygon": "Mnohouholník · {count} bodov",
+        "circle": "Kruh",
+        "point": "Bod",
+        "line": "Čiara · {count} bodov"
+      }
+    },
+    "underlay": {
+      "title": "Fotka pod mapou",
+      "upload": "Nahrať fotku",
+      "uploadFailed": "Fotku sa nepodarilo nahrať.",
+      "width": "Šírka (m)",
+      "x": "Vľavo (m)",
+      "y": "Hore (m)",
+      "opacity": "Priehľadnosť",
+      "remove": "Odstrániť fotku",
+      "help": "Nahraj letecký snímok alebo plán a obkresli ho."
+    },
+    "errors": "Chyby v mape"
   }
 }

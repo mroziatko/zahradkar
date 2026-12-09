@@ -12,9 +12,10 @@ numbered in order; to change a decision, add a new ADR that supersedes the old o
 | [0005](0005-invite-only-passwordless-sign-in.md) | Invite-only, passwordless sign-in | accepted |
 | [0006](0006-locale-without-url-prefix.md) | Slovak and English, locale without URL prefix | accepted |
 | [0007](0007-gdpr-bed-numbers-only.md) | Other gardeners are shown as bed numbers only | accepted |
-| [0008](0008-map-svg-in-metres.md) | Map as SVG in metres, geometry in code | accepted; model built (#3), editor pending |
+| [0008](0008-map-svg-in-metres.md) | Map as SVG in metres, geometry in code | accepted; model built (#3), editor built (#4) |
 | [0009](0009-bed-sections-and-plantings.md) | Beds split into free-form sections; plantings have season and status | accepted, not yet built |
 | [0010](0010-pluggable-notification-channels.md) | Pluggable notification channels; MVP push and e-mail | accepted, not yet built |
 | [0011](0011-mvp-scope-cuts.md) | Features left out of the first version | accepted |
 | [0012](0012-s3-storage-seaweedfs.md) | S3-compatible storage; SeaweedFS for local Docker | accepted |
 | [0013](0013-map-document-and-bed-table.md) | Map as one draft/published document; beds mirrored into a table | accepted |
+| [0014](0014-map-editor-client-side.md) | Map editor: one client component over pure helpers, autosave by debounce | accepted |

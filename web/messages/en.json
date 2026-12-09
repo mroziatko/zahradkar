@@ -15,20 +15,118 @@
   "home": {
     "title": "Hriadka",
     "signedInAs": "Signed in as {email}",
-    "role": { "admin": "admin", "gardener": "gardener" },
+    "role": {
+      "admin": "admin",
+      "gardener": "gardener"
+    },
     "people": "People",
-    "logout": "Sign out"
+    "logout": "Sign out",
+    "map": "Draw map"
   },
   "people": {
     "title": "People",
     "back": "Back",
     "email": "Email",
     "role": "Role",
-    "roles": { "admin": "Admin", "gardener": "Gardener" },
+    "roles": {
+      "admin": "Admin",
+      "gardener": "Gardener"
+    },
     "add": "Add",
     "save": "Save",
     "status": "Status",
     "active": "active",
     "invited": "invited"
+  },
+  "mapEditor": {
+    "title": "Draw map",
+    "exit": "Leave editor",
+    "status": {
+      "saved": "Draft · saved automatically",
+      "saving": "Saving…",
+      "dirty": "Unsaved changes",
+      "invalid": "Fix the errors, the draft is not saved",
+      "conflict": "Someone else changed the map",
+      "error": "Saving failed"
+    },
+    "reload": "Reload",
+    "conflictBody": "Another admin saved the map meanwhile. Reload it; your unsaved changes will be lost.",
+    "undo": "Undo",
+    "redo": "Redo",
+    "publish": "Publish map",
+    "published": "The map is published.",
+    "publishFailed": "Publishing failed.",
+    "toolbar": "Drawing tools",
+    "canvas": "Garden plan",
+    "tools": {
+      "select": "Select",
+      "polygon": "Polygon",
+      "rectangle": "Rectangle",
+      "circle": "Circle",
+      "point": "Point",
+      "line": "Line"
+    },
+    "hints": {
+      "select": "Pick an object or drag a point",
+      "polygon": "Click points, finish with Enter or the button",
+      "rectangle": "Click two opposite corners",
+      "circle": "Click the centre, then the edge",
+      "point": "Click where the object belongs",
+      "line": "Click points, finish with Enter or the button"
+    },
+    "finish": "Finish",
+    "cancel": "Cancel",
+    "drawType": "What you draw",
+    "types": {
+      "outline": "Plot",
+      "bed": "Bed",
+      "tree": "Tree",
+      "building": "Building",
+      "water": "Water",
+      "path": "Path"
+    },
+    "kinds": {
+      "raised": "Raised",
+      "ground": "In ground",
+      "flower": "Flower"
+    },
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fit": "Show everything",
+    "panel": {
+      "type": "Type",
+      "kind": "Bed kind",
+      "number": "Bed number",
+      "label": "Name",
+      "area": "Area",
+      "perimeter": "Perimeter",
+      "radius": "Radius (m)",
+      "width": "Width (m)",
+      "edges": "Edge lengths (m)",
+      "edge": "Edge {name} in metres",
+      "addPoint": "+ Add point",
+      "removePoint": "Remove point",
+      "delete": "Delete object",
+      "nothing": "Nothing selected",
+      "features": "Objects on the map: {count}",
+      "shape": {
+        "polygon": "Polygon · {count} points",
+        "circle": "Circle",
+        "point": "Point",
+        "line": "Line · {count} points"
+      }
+    },
+    "underlay": {
+      "title": "Photo under the map",
+      "upload": "Upload photo",
+      "uploadFailed": "The photo could not be uploaded.",
+      "width": "Width (m)",
+      "x": "Left (m)",
+      "y": "Top (m)",
+      "opacity": "Opacity",
+      "remove": "Remove photo",
+      "help": "Upload an aerial photo or plan and trace it."
+    },
+    "errors": "Problems in the map"
   }
 }
