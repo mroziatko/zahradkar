@@ -377,5 +377,33 @@
     "soon": "Čoskoro.",
     "noBedTitle": "Zatiaľ žiadny záhon",
     "noBedBody": "Nemáte pridelený záhon. Obráťte sa na správcu záhrady."
+  },
+  "board": {
+    "title": "Nástenka",
+    "new": "Nový oznam",
+    "categories": {
+      "operations": "Prevádzka",
+      "community": "Komunita",
+      "exchange": "Burza"
+    },
+    "all": "Všetko",
+    "filters": "Kategória",
+    "pinned": "Pripnuté",
+    "pin": "Pripnúť",
+    "unpin": "Odopnúť",
+    "former": "Bývalý pestovateľ",
+    "postTitle": "Nadpis",
+    "postBody": "Text",
+    "category": "Kategória",
+    "publish": "Zverejniť",
+    "comments": "Komentáre",
+    "comment": "Komentár",
+    "send": "Odoslať",
+    "empty": "Zatiaľ žiadne oznamy.",
+    "error": "Nepodarilo sa uložiť.",
+    "nameTitle": "Zvoľte si meno na nástenke",
+    "nameHelp": "Na nástenke vás ostatní uvidia pod týmto menom, inde len ako číslo záhona.",
+    "nameLabel": "Zobrazované meno",
+    "nameSave": "Uložiť meno"
   }
 }

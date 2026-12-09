@@ -233,3 +233,24 @@ export const notificationTemplates = pgTable("notification_template", {
   subject: text("subject").notNull(),
   body: text("body").notNull(),
 }, (t) => [primaryKey({ columns: [t.key, t.locale] })]);
+
+export const postCategoryEnum = pgEnum("post_category", ["operations", "community", "exchange"]);
+
+// Board post (ADR-0027). The author is shown by display name only; null author = "former gardener" (ADR-0007).
+export const posts = pgTable("post", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  authorId: text("author_id").references(() => users.id, { onDelete: "set null" }),
+  category: postCategoryEnum("category").notNull(),
+  title: text("title").notNull(),
+  body: text("body").notNull().default(""),
+  pinned: boolean("pinned").notNull().default(false),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+});
+
+export const postComments = pgTable("post_comment", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  postId: text("post_id").notNull().references(() => posts.id, { onDelete: "cascade" }),
+  authorId: text("author_id").references(() => users.id, { onDelete: "set null" }),
+  body: text("body").notNull(),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+});

@@ -377,5 +377,33 @@
     "soon": "Coming soon.",
     "noBedTitle": "No bed yet",
     "noBedBody": "You have no bed assigned. Get in touch with the garden admin."
+  },
+  "board": {
+    "title": "Board",
+    "new": "New post",
+    "categories": {
+      "operations": "Operations",
+      "community": "Community",
+      "exchange": "Exchange"
+    },
+    "all": "All",
+    "filters": "Category",
+    "pinned": "Pinned",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "former": "Former gardener",
+    "postTitle": "Title",
+    "postBody": "Text",
+    "category": "Category",
+    "publish": "Publish",
+    "comments": "Comments",
+    "comment": "Comment",
+    "send": "Send",
+    "empty": "No posts yet.",
+    "error": "Could not save.",
+    "nameTitle": "Choose your board name",
+    "nameHelp": "Others see you under this name on the board; everywhere else you are only a bed number.",
+    "nameLabel": "Display name",
+    "nameSave": "Save name"
   }
 }

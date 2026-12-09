@@ -128,6 +128,10 @@ C4Component
   Rel(mig, notify, "hourly timer -> runDigest (Mondays)")
   Rel(notify, dbm, "notification_pref, push_subscription, notification_template, garden_settings")
   Rel(notify, smtp, "e-mail channel")
+  Component(board, "Board", "TypeScript", "src/lib/board, app/board: posts, comments, pinning, display name (ADR-0027)")
+  Rel(pages, api, "board: /api/board, /api/board/[id]/comments, /api/board/[id]/pin (admin), PUT /api/display-name")
+  Rel(api, board, "validate, store")
+  Rel(board, dbm, "post, post_comment, user.display_name")
 ```
 
 | Path | Responsibility |
@@ -140,7 +144,8 @@ C4Component
 | `web/src/lib/plants/suggest.ts`, `lib/beds/suggest.ts`, `app/bed/[id]/suggest` | Planting suggestions: pure ranking by neighbours' crops and the companion table, page per bed and season (ADR-0022). |
 | `web/src/lib/beds/unmaintained.ts`, `unmaintained-days.ts`, `app/admin/unmaintained`, `app/api/beds/[id]/alerts` | Unmaintained-bed counter (days since the last field-book entry, winter months paused), anonymous reminder and report to the admin, admin settings and open reports (ADR-0023). |
 | `web/src/app/manifest.ts`, `app/Pwa.tsx`, `public/sw.js`, `public/offline.html`, `public/icons` | PWA shell: web app manifest, install button, service worker with offline page and Web Push display (ADR-0025). |
-| `web/src/app/TabBar.tsx`, `app/bed/page.tsx`, `app/board`, `app/tasks` | Mobile tab bar rendered by the root layout for signed-in users; `/bed` redirects to the own bed; Board and Tasks placeholders (ADR-0026). |
+| `web/src/app/TabBar.tsx`, `app/bed/page.tsx`, `app/tasks` | Mobile tab bar rendered by the root layout for signed-in users; `/bed` redirects to the own bed; Tasks placeholder (ADR-0026). |
+| `web/src/lib/board`, `app/board`, `app/api/board`, `app/api/display-name` | Board: categorised posts, comments, admin pinning; authors by self-chosen display name only (ADR-0027). |
 | `web/src/lib/notify`, `app/notifications`, `app/admin/notifications`, `app/api/notifications/push`, `app/api/cron/digest`, `public/sw.js` | Notification infrastructure: `Channel` interface with e-mail and Web Push, built-in and admin-edited templates, per-user categories/channels/pest radius with garden defaults, localized sign-in e-mail, weekly digest (ADR-0024). |
 | `web/src/lib/session.ts` | `requireUser`, `requireAdmin` guards used by pages and actions. |
 | `web/src/db` | Drizzle schema and client. Migrations in `web/drizzle`. |
@@ -223,7 +228,7 @@ C4Deployment
 ## 8. Cross-cutting concepts
 
 - **Authorization**: pages and server actions call `requireUser`/`requireAdmin`; a server action never trusts that the UI hid a button.
-- **Privacy**: names of other gardeners are never sent to a gardener's view, only bed numbers; the board shows a self-chosen display name. Waitlist data is deleted after a retention period (planned).
+- **Privacy**: names of other gardeners are never sent to a gardener's view, only bed numbers; the board shows a self-chosen display name. The display name is set on the board and is the only name any query on `post`/`post_comment` selects. Waitlist data is deleted after a retention period (planned).
 - **i18n**: no locale in URLs; cookie, then browser language, then `DEFAULT_LOCALE`. Plants will be keyed by Latin name.
 - **Configuration**: all through environment variables, read at request time (Auth.js lazy config), so one image fits every garden.
 - **Untrusted input**: everything from the browser is validated on the server: the map field by field (`validateMap`), uploads by their first bytes, not the declared type.

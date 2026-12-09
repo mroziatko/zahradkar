@@ -31,3 +31,4 @@ numbered in order; to change a decision, add a new ADR that supersedes the old o
 | [0024](0024-notification-infrastructure.md) | Notifications: channel interface, per-user preferences, templates in the database, digest by timer or cron endpoint | accepted |
 | [0025](0025-pwa-shell.md) | PWA shell: manifest, hand-written service worker, install button | accepted |
 | [0026](0026-mobile-tab-bar.md) | Mobile tab bar: five tabs in the root layout, /bed redirects to own bed, placeholders for Board and Tasks | accepted |
+| [0027](0027-board.md) | Board: posts, comments, pinning, display name chosen on the board | accepted |
