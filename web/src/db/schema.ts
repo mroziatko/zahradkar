@@ -116,3 +116,34 @@ export const bedNeighbourOverrides = pgTable(
   },
   (t) => [primaryKey({ columns: [t.bedA, t.bedB] })],
 );
+
+export const plantStatusEnum = pgEnum("plant_status", ["approved", "proposed"]);
+export const relationEnum = pgEnum("plant_relation", ["good", "bad", "neutral"]);
+
+// Admin-curated plants keyed by Latin name; gardeners propose, the admin approves (ADR-0018).
+export const plants = pgTable(
+  "plant",
+  {
+    id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+    latin: text("latin").notNull(),
+    nameSk: text("name_sk").notNull().default(""),
+    nameEn: text("name_en").notNull().default(""),
+    sowMonths: integer("sow_months").array().notNull().default(sql`'{}'`),
+    plantMonths: integer("plant_months").array().notNull().default(sql`'{}'`),
+    status: plantStatusEnum("status").notNull().default("approved"),
+    proposedBy: text("proposed_by").references(() => users.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("plant_latin").on(sql`lower(${t.latin})`)],
+);
+
+// One row per pair, plant_a < plant_b; a missing pair means unknown.
+export const plantCompanions = pgTable(
+  "plant_companion",
+  {
+    plantA: text("plant_a").notNull().references(() => plants.id, { onDelete: "cascade" }),
+    plantB: text("plant_b").notNull().references(() => plants.id, { onDelete: "cascade" }),
+    relation: relationEnum("relation").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.plantA, t.plantB] })],
+);

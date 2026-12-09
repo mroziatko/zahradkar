@@ -22,7 +22,8 @@
     "people": "Ľudia",
     "logout": "Odhlásiť sa",
     "map": "Kreslenie mapy",
-    "gardenMap": "Mapa záhrady"
+    "gardenMap": "Mapa záhrady",
+    "plants": "Rastliny"
   },
   "people": {
     "title": "Ľudia",
@@ -176,5 +177,39 @@
     "neighbours": "Susedia: {beds}",
     "noNeighbours": "Bez susedov",
     "back": "Späť na mapu"
+  },
+  "plants": {
+    "title": "Rastliny",
+    "back": "Späť",
+    "manage": "Správa rastlín",
+    "search": "Hľadať v {n} rastlinách",
+    "searchBtn": "Hľadať",
+    "latin": "Latinský názov",
+    "nameSk": "Slovenský názov",
+    "nameEn": "Anglický názov",
+    "sowMonths": "Výsev (mesiace)",
+    "plantMonths": "Sadenie (mesiace)",
+    "calendar": "Výsev: {sow}. Sadenie: {plant}.",
+    "good": "Sedí k",
+    "bad": "Nesedí k",
+    "neutral": "Neutrálne",
+    "none": "Žiadne rastliny.",
+    "myProposals": "Moje návrhy",
+    "error": "Nepodarilo sa uložiť: latinský názov je prázdny alebo už existuje.",
+    "waiting": "čaká na admina",
+    "propose": "Navrhnúť rastlinu",
+    "send": "Odoslať návrh",
+    "proposals": "Návrhy",
+    "approve": "Schváliť",
+    "reject": "Zamietnuť",
+    "add": "Pridať rastlinu",
+    "addBtn": "Pridať",
+    "edit": "Upraviť",
+    "save": "Uložiť",
+    "delete": "Zmazať rastlinu",
+    "companions": "Susedia v záhone",
+    "relation": "Vzťah",
+    "set": "Nastaviť",
+    "remove": "Odstrániť"
   }
 }

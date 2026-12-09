@@ -22,7 +22,8 @@
     "people": "People",
     "logout": "Sign out",
     "map": "Draw map",
-    "gardenMap": "Garden map"
+    "gardenMap": "Garden map",
+    "plants": "Plants"
   },
   "people": {
     "title": "People",
@@ -176,5 +177,39 @@
     "neighbours": "Neighbours: {beds}",
     "noNeighbours": "No neighbours",
     "back": "Back to the map"
+  },
+  "plants": {
+    "title": "Plants",
+    "back": "Back",
+    "manage": "Manage plants",
+    "search": "Search {n} plants",
+    "searchBtn": "Search",
+    "latin": "Latin name",
+    "nameSk": "Slovak name",
+    "nameEn": "English name",
+    "sowMonths": "Sow (months)",
+    "plantMonths": "Plant out (months)",
+    "calendar": "Sow: {sow}. Plant out: {plant}.",
+    "good": "Good with",
+    "bad": "Bad with",
+    "neutral": "Neutral",
+    "none": "No plants found.",
+    "myProposals": "My proposals",
+    "error": "Could not save: the Latin name is empty or already exists.",
+    "waiting": "waiting for the admin",
+    "propose": "Propose a plant",
+    "send": "Send proposal",
+    "proposals": "Proposals",
+    "approve": "Approve",
+    "reject": "Reject",
+    "add": "Add a plant",
+    "addBtn": "Add",
+    "edit": "Edit",
+    "save": "Save",
+    "delete": "Delete plant",
+    "companions": "Companions",
+    "relation": "Relation",
+    "set": "Set",
+    "remove": "Remove"
   }
 }

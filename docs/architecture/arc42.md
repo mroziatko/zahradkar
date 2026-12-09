@@ -63,7 +63,7 @@ C4Container
   Person(user, "Gardener / admin")
   System_Boundary(h, "Hriadka instance") {
     Container(web, "Web app", "Next.js 16, Node 24", "Pages, server actions, Auth.js API, migrations on start")
-    ContainerDb(db, "Database", "Postgres 17", "Users, sessions, file metadata, garden map, beds")
+    ContainerDb(db, "Database", "Postgres 17", "Users, sessions, file metadata, garden map, beds, plants and companion pairs")
     Container(store, "Object storage", "S3-compatible; SeaweedFS locally", "Photos and map underlay (ADR-0012)")
   }
   System_Ext(smtp, "SMTP server")
@@ -79,7 +79,7 @@ Components inside the web app (C4 level 3):
 C4Component
   title Web app components (C4 level 3)
   Container_Boundary(web, "Web app") {
-    Component(pages, "Pages", "React Server Components", "src/app: login, home, map (gardener map), bed/[id], admin/people, admin/map (server page)")
+    Component(pages, "Pages", "React Server Components", "src/app: login, home, map (gardener map), bed/[id], admin/people, admin/map (server page), plants, admin/plants")
     Component(api, "API routes", "Route handlers", "api/files, files/[id], api/map, api/map/publish; each checks the session")
     Component(editor, "Map editor", "React client component", "/admin/map: draws shapes in metres, autosaves the draft, publishes (ADR-0014)")
     Component(map, "Map model", "TypeScript", "src/lib/map: types, geometry, validation, draft/publish store")
@@ -105,6 +105,9 @@ C4Component
   Rel(api, dbm, "bed_gardener")
   Rel(editor, api, "GET/PUT/POST /api/neighbours (threshold, manual pairs)")
   Rel(api, dbm, "garden_settings, bed_neighbour_override")
+  Rel(pages, api, "plant forms POST /api/plants (propose, CRUD, approve, companions)")
+  Rel(api, dbm, "plant, plant_companion")
+  Rel(mig, dbm, "seedPlants on empty plant table")
 ```
 
 | Path | Responsibility |
@@ -113,6 +116,7 @@ C4Component
 | `web/src/auth.ts` | Auth.js config, role on the session, first-admin bootstrap from `ADMIN_EMAIL`. |
 | `web/src/lib/beds/assignments.ts` | Assign and remove gardeners of a bed (`bed_gardener`), used by `/api/assignments` and the People page (ADR-0015). |
 | `web/src/lib/beds/neighbours.ts`, `lib/map/neighbours.ts` | Neighbours: edge distance (`shapeDistance`), threshold setting and manual overrides; computed on read (ADR-0016). |
+| `web/src/lib/plants`, `app/plants`, `app/admin/plants`, `app/api/plants` | Plant database: parsing (`parse.ts`), store, starter seed; gardener list/search/propose, admin CRUD, approve, companion pairs (ADR-0018). |
 | `web/src/lib/session.ts` | `requireUser`, `requireAdmin` guards used by pages and actions. |
 | `web/src/db` | Drizzle schema and client. Migrations in `web/drizzle`. |
 | `web/src/app/map`, `web/src/app/bed/[id]`, `web/src/lib/beds/gardener.ts` | Gardener map (server-rendered SVG: own bed linked, neighbours by number, others grey) and placeholder bed screen; bed numbers only (ADR-0017). |

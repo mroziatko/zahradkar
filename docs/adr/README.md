@@ -22,3 +22,4 @@ numbered in order; to change a decision, add a new ADR that supersedes the old o
 | [0015](0015-bed-assignments.md) | Bed assignments: a link table to published beds, admin-only API | accepted |
 | [0016](0016-neighbour-detection.md) | Neighbours by edge distance within a garden threshold, plus manual overrides | accepted |
 | [0017](0017-gardener-map-view.md) | Gardener map: own bed linked, neighbours by number, others grey | accepted |
+| [0018](0018-plant-database.md) | Plant database: Latin-keyed plants, pair table, proposals approved by the admin | accepted |
