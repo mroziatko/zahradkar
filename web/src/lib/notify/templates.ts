@@ -1,7 +1,7 @@
-// Built-in message templates; the admin can override each per language (ADR-0024). Placeholders: {bed} {beds} {count} {url}.
+// Built-in message templates; the admin can override each per language (ADR-0024). Placeholders: {bed} {beds} {count} {title} {url}.
 export const LOCALES = ["sk", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
-export const TEMPLATE_KEYS = ["signin", "pest", "task", "pinned", "digest", "waitlist"] as const;
+export const TEMPLATE_KEYS = ["signin", "pest", "pestgarden", "task", "pinned", "digest", "waitlist"] as const;
 export type TemplateKey = (typeof TEMPLATE_KEYS)[number];
 export type Template = { subject: string; body: string };
 
@@ -13,6 +13,10 @@ export const DEFAULT_TEMPLATES: Record<TemplateKey, Record<Locale, Template>> = 
   pest: {
     sk: { subject: "Škodca pri hriadke {bed}", body: "V hriadke {bed} bol nahlásený škodca, ktorý je vo vašom okolí." },
     en: { subject: "Pest near bed {bed}", body: "A pest was reported in bed {bed}, within your radius." },
+  },
+  pestgarden: {
+    sk: { subject: "Škodca v záhrade: {title}", body: "V záhrade bol nahlásený škodca: {title}. Podrobnosti nájdete v zozname škodcov v aplikácii." },
+    en: { subject: "Pest in the garden: {title}", body: "A pest was reported in the garden: {title}. See the pest list in the app." },
   },
   task: {
     sk: { subject: "Nová úloha", body: "Bola vám pridelená alebo je splatná úloha." },

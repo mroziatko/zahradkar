@@ -291,7 +291,8 @@
     "error": "Nepodarilo sa uložiť.",
     "someone": "Spolupestovateľ",
     "former": "Bývalý pestovateľ",
-    "back": "Späť na záhon"
+    "back": "Späť na záhon",
+    "reportToGarden": "Nahlásiť záhrade"
   },
   "suggest": {
     "title": "Čo tu zasadiť?",
@@ -357,10 +358,11 @@
     "pushUnsupported": "Tento prehliadač push nepodporuje.",
     "pushDenied": "Push je v tomto prehliadači zablokovaný.",
     "defaults": "Predvolené nastavenie pre pestovateľov, ktorí si nič nezmenili",
-    "placeholders": "Zástupné znaky: {bed}, {beds}, {count}, {url}. Vyprázdnením oboch polí jazyka sa vráti pôvodný text.",
+    "placeholders": "Zástupné znaky: {bed}, {beds}, {count}, {title}, {url}. Vyprázdnením oboch polí jazyka sa vráti pôvodný text.",
     "template": {
       "signin": "E-mail s prihlásením",
       "pest": "Škodca v okolí",
+      "pestgarden": "Škodca v záhrade",
       "task": "Úloha",
       "pinned": "Pripnutý príspevok",
       "digest": "Týždenný prehľad",
@@ -404,6 +406,31 @@
     "nameTitle": "Zvoľte si meno na nástenke",
     "nameHelp": "Na nástenke vás ostatní uvidia pod týmto menom, inde len ako číslo záhona.",
     "nameLabel": "Zobrazované meno",
-    "nameSave": "Uložiť meno"
+    "nameSave": "Uložiť meno",
+    "pests": "Škodcovia"
+  },
+  "pests": {
+    "title": "O čo ide?",
+    "board": "Nástenka",
+    "new": "Nahlásiť škodcu",
+    "scope": "Kde",
+    "scopes": {
+      "bed": "Na hriadke",
+      "point": "V bode na mape",
+      "garden": "V celej záhrade"
+    },
+    "bed": "Hriadka",
+    "bedOption": "Hriadka {bed}",
+    "pickPoint": "Ťuknutím do mapy označte miesto",
+    "pointAt": "Bod na mape {x}, {y}",
+    "note": "Podrobnosti",
+    "photo": "Fotka (nepovinné)",
+    "send": "Nahlásiť",
+    "error": "Nepodarilo sa uložiť.",
+    "empty": "Žiadne hlásenia škodcov.",
+    "confirm": "Vidím to tiež",
+    "resolve": "Označiť za vyriešené",
+    "resolved": "vyriešené",
+    "confirmations": "{count, plural, =0 {Zatiaľ nikto nepotvrdil} one {Potvrdil 1 pestovateľ} few {Potvrdili # pestovatelia} other {Potvrdilo # pestovateľov}}"
   }
 }

@@ -254,3 +254,27 @@ export const postComments = pgTable("post_comment", {
   body: text("body").notNull(),
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
 });
+
+export const pestScopeEnum = pgEnum("pest_scope", ["bed", "point", "garden"]);
+
+// A pest report on a bed, a map point (x, y in metres) or the whole garden (ADR-0028). Visible to every signed-in user;
+// authorId is used only to let the reporter resolve it and is never shown (ADR-0007).
+export const pestReports = pgTable("pest_report", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  authorId: text("author_id").references(() => users.id, { onDelete: "set null" }),
+  scope: pestScopeEnum("scope").notNull(),
+  bedId: text("bed_id").references(() => beds.id),
+  x: real("x"),
+  y: real("y"),
+  title: text("title").notNull(),
+  note: text("note").notNull().default(""),
+  fileId: text("file_id").unique().references(() => files.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+  resolvedAt: timestamp("resolved_at", { mode: "date" }),
+});
+
+// "I see it too": one row per gardener and report.
+export const pestConfirmations = pgTable("pest_confirmation", {
+  reportId: text("report_id").notNull().references(() => pestReports.id, { onDelete: "cascade" }),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+}, (t) => [primaryKey({ columns: [t.reportId, t.userId] })]);

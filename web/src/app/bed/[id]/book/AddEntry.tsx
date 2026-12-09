@@ -26,7 +26,7 @@ export default function AddEntry({ bedId, sections, plans }: { bedId: string; se
     }
     const res = await fetch(`/api/beds/${bedId}/field-book`, {
       method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ type, title: f.get("title"), note: f.get("note"), sectionId: f.get("sectionId"), plantingId: type === "planting" ? f.get("plantingId") : "", fileId }),
+      body: JSON.stringify({ type, title: f.get("title"), note: f.get("note"), sectionId: f.get("sectionId"), plantingId: type === "planting" ? f.get("plantingId") : "", fileId, report: type === "pests" && f.get("report") === "on" }),
     });
     if (!res.ok) return setError(true);
     form.reset();
@@ -53,6 +53,7 @@ export default function AddEntry({ bedId, sections, plans }: { bedId: string; se
           {plans.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
         </select>
       )}
+      {type === "pests" && <label className="row" style={{ gap: 8 }}><input type="checkbox" name="report" /> {t("reportToGarden")}</label>}
       <input className="input" type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label={t("photo")} style={{ paddingTop: 10 }} />
       <button className="btn primary">{t("save")}</button>
       {error && <p role="alert" className="muted">{t("error")}</p>}

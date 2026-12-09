@@ -29,6 +29,8 @@ test("pest radius: 0 means the whole garden", () => {
 test("waitlist ignores category and channel choices, others respect them", () => {
   assert.ok(wantsCategory("waitlist", []));
   assert.ok(!wantsCategory("pest", ["digest"]));
+  assert.ok(wantsCategory("pestgarden", ["pest"]));
+  assert.ok(!wantsCategory("pestgarden", ["digest"]));
   assert.ok(wantsChannel("waitlist", "email", ["push"]));
   assert.ok(!wantsChannel("waitlist", "push", ["push"]));
   assert.ok(wantsChannel("pest", "push", ["push"]));

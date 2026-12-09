@@ -19,8 +19,8 @@ export function parsePrefs(categories: unknown[], channels: unknown[], radius: u
 /** Does a pest `distM` metres away fall inside the user's radius? */
 export const inPestRadius = (distM: number, radiusM: number) => radiusM === 0 || distM <= radiusM;
 
-/** Waitlist offers ignore the category switch (ADR-0010). */
-export const wantsCategory = (key: string, categories: string[]) => key === "waitlist" || categories.includes(key);
+/** Waitlist offers ignore the category switch (ADR-0010); garden-wide pest alerts follow the "pest" switch. */
+export const wantsCategory = (key: string, categories: string[]) => key === "waitlist" || categories.includes(key === "pestgarden" ? "pest" : key);
 
 /** Waitlist offers go by e-mail only, whatever channels the user chose (ADR-0010). */
 export const wantsChannel = (key: string, channelId: string, channels: string[]) => (key === "waitlist" ? channelId === "email" : channels.includes(channelId));

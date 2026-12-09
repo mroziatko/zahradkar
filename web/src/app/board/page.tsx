@@ -20,7 +20,10 @@ export default async function Page({ searchParams }: PageProps<"/board">) {
 
   return (
     <main className="page">
-      <h1>{t("title")}</h1>
+      <div className="row" style={{ justifyContent: "space-between" }}>
+        <h1>{t("title")}</h1>
+        <Link href="/pests" data-testid="pests-link">{t("pests")}</Link>
+      </div>
       {name ? <NewPost /> : <DisplayNameForm />}
       <nav className="row" style={{ gap: 8 }} aria-label={t("filters")}>
         <Link style={chip(!category)} href="/board">{t("all")}</Link>

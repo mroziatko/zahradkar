@@ -2,6 +2,7 @@ import { and, eq, gt, inArray, ne, or, isNull, lt, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { bedGardeners, beds, fieldEntries, gardenSettings, users } from "@/db/schema";
 import { shapeDistance } from "@/lib/map/geometry";
+import type { Shape } from "@/lib/map/types";
 import { channels } from "./channels";
 import { inPestRadius, wantsCategory, wantsChannel } from "./prefs.ts";
 import { allTemplates, prefsOfMany } from "./store";
@@ -34,15 +35,26 @@ export async function notify(key: Exclude<TemplateKey, "signin">, userIds: strin
 
 /** Gardeners (not the reporter) of beds within their own pest radius of the reported bed. Bed numbers only, no names (ADR-0007). */
 export async function reportPest(bedId: string, authorId: string) {
+  const [source] = await db.select({ number: beds.number, shape: beds.shape }).from(beds).where(eq(beds.id, bedId));
+  if (source) await alertPest(source.shape, authorId, { bed: source.number });
+}
+
+/**
+ * Pest alert from a shape (bed or map point as a zero-radius circle): gardeners within their own radius, or everybody
+ * but the reporter when `source` is null (garden-wide, ADR-0028). `vars.bed` is the bed number to show; for a point the nearest bed.
+ */
+export async function alertPest(source: Shape | null, authorId: string, vars: { bed?: string; title?: string }) {
+  if (!source) {
+    const all = await db.select({ id: users.id }).from(users).where(ne(users.id, authorId));
+    return notify("pestgarden", all.map((u) => u.id), { bed: "", title: vars.title ?? "" });
+  }
   const rows = await db.select({ id: beds.id, number: beds.number, shape: beds.shape, userId: bedGardeners.userId }).from(beds)
     .innerJoin(bedGardeners, eq(bedGardeners.bedId, beds.id)).where(and(eq(beds.active, true), ne(bedGardeners.userId, authorId)));
-  const source = (await db.select({ number: beds.number, shape: beds.shape }).from(beds).where(eq(beds.id, bedId)))[0];
-  if (!source) return;
   const nearest = new Map<string, number>();
-  for (const r of rows) nearest.set(r.userId, Math.min(nearest.get(r.userId) ?? Infinity, shapeDistance(source.shape, r.shape)));
+  for (const r of rows) nearest.set(r.userId, Math.min(nearest.get(r.userId) ?? Infinity, shapeDistance(source, r.shape)));
   const prefs = await prefsOfMany([...nearest.keys()]);
   const ids = [...nearest].filter(([id, d]) => inPestRadius(d, prefs.get(id)!.pestRadiusM)).map(([id]) => id);
-  await notify("pest", ids, { bed: source.number });
+  await notify("pest", ids, { bed: vars.bed ?? "", title: vars.title ?? "" });
 }
 
 const DAY_MS = 864e5;

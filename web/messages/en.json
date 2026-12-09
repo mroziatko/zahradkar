@@ -291,7 +291,8 @@
     "error": "Could not save.",
     "someone": "Co-gardener",
     "former": "Former gardener",
-    "back": "Back to the bed"
+    "back": "Back to the bed",
+    "reportToGarden": "Report to the garden"
   },
   "suggest": {
     "title": "What to plant here?",
@@ -357,10 +358,11 @@
     "pushUnsupported": "This browser does not support push.",
     "pushDenied": "Push is blocked in this browser.",
     "defaults": "Defaults for gardeners who never changed their settings",
-    "placeholders": "Placeholders: {bed}, {beds}, {count}, {url}. Clear both fields of a language to restore the built-in text.",
+    "placeholders": "Placeholders: {bed}, {beds}, {count}, {title}, {url}. Clear both fields of a language to restore the built-in text.",
     "template": {
       "signin": "Sign-in e-mail",
       "pest": "Pest nearby",
+      "pestgarden": "Pest in the garden",
       "task": "Task",
       "pinned": "Pinned post",
       "digest": "Weekly digest",
@@ -404,6 +406,31 @@
     "nameTitle": "Choose your board name",
     "nameHelp": "Others see you under this name on the board; everywhere else you are only a bed number.",
     "nameLabel": "Display name",
-    "nameSave": "Save name"
+    "nameSave": "Save name",
+    "pests": "Pest reports"
+  },
+  "pests": {
+    "title": "What is it?",
+    "board": "Board",
+    "new": "Report a pest",
+    "scope": "Where",
+    "scopes": {
+      "bed": "On a bed",
+      "point": "At a point on the map",
+      "garden": "Garden-wide"
+    },
+    "bed": "Bed",
+    "bedOption": "Bed {bed}",
+    "pickPoint": "Tap the map to mark the spot",
+    "pointAt": "Map point {x}, {y}",
+    "note": "Details",
+    "photo": "Photo (optional)",
+    "send": "Report",
+    "error": "Could not save.",
+    "empty": "No pest reports.",
+    "confirm": "I see it too",
+    "resolve": "Mark resolved",
+    "resolved": "resolved",
+    "confirmations": "{count, plural, =0 {Nobody confirmed yet} one {1 gardener confirmed} other {# gardeners confirmed}}"
   }
 }
