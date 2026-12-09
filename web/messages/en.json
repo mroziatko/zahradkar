@@ -24,7 +24,9 @@
     "map": "Draw map",
     "gardenMap": "Garden map",
     "plants": "Plants",
-    "unmaintained": "Unmaintained beds"
+    "unmaintained": "Unmaintained beds",
+    "notifications": "Notifications",
+    "adminNotifications": "Notification settings"
   },
   "people": {
     "title": "People",
@@ -327,5 +329,39 @@
     "noReports": "No open reports.",
     "done": "Done",
     "over": "Over the limit"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "adminTitle": "Notification settings",
+    "back": "Back",
+    "categories": "Notify me about",
+    "channels": "Through",
+    "category": {
+      "pest": "Pests reported nearby",
+      "task": "Tasks",
+      "pinned": "New pinned posts",
+      "digest": "Weekly digest"
+    },
+    "channel": {
+      "email": "E-mail",
+      "push": "Push on my devices"
+    },
+    "radius": "Pest radius in metres",
+    "radiusHint": "0 means the whole garden.",
+    "save": "Save",
+    "pushOn": "Turn on push on this device",
+    "pushOff": "Turn off push on this device",
+    "pushUnsupported": "This browser does not support push.",
+    "pushDenied": "Push is blocked in this browser.",
+    "defaults": "Defaults for gardeners who never changed their settings",
+    "placeholders": "Placeholders: {bed}, {beds}, {count}, {url}. Clear both fields of a language to restore the built-in text.",
+    "template": {
+      "signin": "Sign-in e-mail",
+      "pest": "Pest nearby",
+      "task": "Task",
+      "pinned": "Pinned post",
+      "digest": "Weekly digest",
+      "waitlist": "Waitlist offer (e-mail only)"
+    }
   }
 }

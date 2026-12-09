@@ -14,7 +14,7 @@ numbered in order; to change a decision, add a new ADR that supersedes the old o
 | [0007](0007-gdpr-bed-numbers-only.md) | Other gardeners are shown as bed numbers only | accepted |
 | [0008](0008-map-svg-in-metres.md) | Map as SVG in metres, geometry in code | accepted; model built (#3), editor built (#4) |
 | [0009](0009-bed-sections-and-plantings.md) | Beds split into free-form sections; plantings have season and status | accepted; sections built (ADR-0019), plantings built (ADR-0020) |
-| [0010](0010-pluggable-notification-channels.md) | Pluggable notification channels; MVP push and e-mail | accepted, not yet built |
+| [0010](0010-pluggable-notification-channels.md) | Pluggable notification channels; MVP push and e-mail | accepted; built (ADR-0024) |
 | [0011](0011-mvp-scope-cuts.md) | Features left out of the first version | accepted |
 | [0012](0012-s3-storage-seaweedfs.md) | S3-compatible storage; SeaweedFS for local Docker | accepted |
 | [0013](0013-map-document-and-bed-table.md) | Map as one draft/published document; beds mirrored into a table | accepted |
@@ -28,3 +28,4 @@ numbered in order; to change a decision, add a new ADR that supersedes the old o
 | [0021](0021-field-book.md) | Field book: entries per bed, authors named to co-gardeners only | accepted |
 | [0022](0022-planting-suggestions.md) | Planting suggestions: computed on read from neighbours' plantings and the companion table | accepted |
 | [0023](0023-unmaintained-bed.md) | Unmaintained bed: counter from field-book entries, anonymous remind and report | accepted |
+| [0024](0024-notification-infrastructure.md) | Notifications: channel interface, per-user preferences, templates in the database, digest by timer or cron endpoint | accepted |

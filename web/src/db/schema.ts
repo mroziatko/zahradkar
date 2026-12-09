@@ -16,6 +16,8 @@ export const users = pgTable("user", {
   role: roleEnum("role").notNull().default("gardener"),
   // Shown only on the board (GDPR decision); elsewhere users appear as their bed number.
   displayName: text("display_name"),
+  // Language of e-mails and push; set when the user switches language or saves notification settings (ADR-0024).
+  locale: text("locale"),
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
 });
 
@@ -108,6 +110,11 @@ export const gardenSettings = pgTable("garden_settings", {
   // A bed counts as unmaintained after this many days without a field-book entry; days in winterMonths (1-12) do not count (ADR-0023).
   unmaintainedDays: integer("unmaintained_days").notNull().default(14),
   winterMonths: integer("winter_months").array().notNull().default(sql`'{12,1,2}'`),
+  // Notification defaults for users who never saved settings; pest radius 0 = whole garden (ADR-0024).
+  defaultCategories: text("default_categories").array().notNull().default(sql`'{pest,task,pinned,digest}'`),
+  defaultChannels: text("default_channels").array().notNull().default(sql`'{email,push}'`),
+  defaultPestRadiusM: real("default_pest_radius_m").notNull().default(5),
+  lastDigestAt: timestamp("last_digest_at", { mode: "date" }),
 });
 
 // Admin's manual correction of the automatic neighbours; (bed_a < bed_b). neighbour=false removes an automatic pair.
@@ -202,3 +209,27 @@ export const bedAlerts = pgTable("bed_alert", {
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
   resolvedAt: timestamp("resolved_at", { mode: "date" }),
 });
+
+// A user's own notification choices (ADR-0024). No row = the garden defaults.
+export const notificationPrefs = pgTable("notification_pref", {
+  userId: text("user_id").primaryKey().references(() => users.id, { onDelete: "cascade" }),
+  categories: text("categories").array().notNull(),
+  channels: text("channels").array().notNull(),
+  pestRadiusM: real("pest_radius_m").notNull(),
+});
+
+// Web Push subscriptions, one per browser.
+export const pushSubscriptions = pgTable("push_subscription", {
+  endpoint: text("endpoint").primaryKey(),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  p256dh: text("p256dh").notNull(),
+  auth: text("auth").notNull(),
+});
+
+// Admin overrides of the built-in message templates, per template key and language (ADR-0024).
+export const notificationTemplates = pgTable("notification_template", {
+  key: text("key").notNull(),
+  locale: text("locale").notNull(),
+  subject: text("subject").notNull(),
+  body: text("body").notNull(),
+}, (t) => [primaryKey({ columns: [t.key, t.locale] })]);

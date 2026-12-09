@@ -67,10 +67,12 @@ C4Container
     Container(store, "Object storage", "S3-compatible; SeaweedFS locally", "Photos and map underlay (ADR-0012)")
   }
   System_Ext(smtp, "SMTP server")
+  System_Ext(push, "Browser push service", "FCM, Mozilla autopush, APNs")
   Rel(user, web, "HTTPS")
   Rel(web, db, "SQL", "postgres-js")
   Rel(web, store, "S3 API", "aws4fetch")
   Rel(web, smtp, "SMTP")
+  Rel(web, push, "Web Push (VAPID)", "web-push")
 ```
 
 Components inside the web app (C4 level 3):
@@ -119,6 +121,13 @@ C4Component
   Rel(pages, api, "bed screen: POST /api/beds/[id]/alerts (remind, tell admin; ADR-0023)")
   Rel(api, dbm, "bed_alert, field_entry, garden_settings")
   Rel(api, smtp, "reminder / report e-mail (nodemailer)")
+  Component(notify, "Notifications", "TypeScript", "src/lib/notify: channel interface (e-mail, Web Push), templates, preferences, pest radius, weekly digest (ADR-0024)")
+  Rel(pages, notify, "field book pest entry -> reportPest")
+  Rel(auth, notify, "localized sign-in e-mail")
+  Rel(api, notify, "POST /api/notifications/push; GET /api/cron/digest (CRON_SECRET)")
+  Rel(mig, notify, "hourly timer -> runDigest (Mondays)")
+  Rel(notify, dbm, "notification_pref, push_subscription, notification_template, garden_settings")
+  Rel(notify, smtp, "e-mail channel")
 ```
 
 | Path | Responsibility |
@@ -130,6 +139,7 @@ C4Component
 | `web/src/lib/plants`, `app/plants`, `app/admin/plants`, `app/api/plants` | Plant database: parsing (`parse.ts`), store, starter seed; gardener list/search/propose, admin CRUD, approve, companion pairs (ADR-0018). |
 | `web/src/lib/plants/suggest.ts`, `lib/beds/suggest.ts`, `app/bed/[id]/suggest` | Planting suggestions: pure ranking by neighbours' crops and the companion table, page per bed and season (ADR-0022). |
 | `web/src/lib/beds/unmaintained.ts`, `unmaintained-days.ts`, `app/admin/unmaintained`, `app/api/beds/[id]/alerts` | Unmaintained-bed counter (days since the last field-book entry, winter months paused), anonymous reminder and report to the admin, admin settings and open reports (ADR-0023). |
+| `web/src/lib/notify`, `app/notifications`, `app/admin/notifications`, `app/api/notifications/push`, `app/api/cron/digest`, `public/sw.js` | Notification infrastructure: `Channel` interface with e-mail and Web Push, built-in and admin-edited templates, per-user categories/channels/pest radius with garden defaults, localized sign-in e-mail, weekly digest (ADR-0024). |
 | `web/src/lib/session.ts` | `requireUser`, `requireAdmin` guards used by pages and actions. |
 | `web/src/db` | Drizzle schema and client. Migrations in `web/drizzle`. |
 | `web/src/app/map`, `web/src/app/bed/[id]`, `web/src/lib/beds/gardener.ts` | Gardener map (server-rendered SVG: own bed linked, neighbours by number, others grey) and the bed screen (sections with plantings, `lib/beds/plantings.ts`, ADR-0020); bed numbers only (ADR-0017). |
@@ -204,7 +214,7 @@ C4Deployment
 
 | Target | How | Notes |
 |---|---|---|
-| Local | `docker compose up --build` | Mailpit catches all e-mail. `docker-compose.hostnet.yml` is a workaround for engines with a broken bridge network. |
+| Local | `docker compose up --build` | Mailpit catches all e-mail. Web Push needs `VAPID_PUBLIC_KEY`/`VAPID_PRIVATE_KEY` and `CRON_SECRET` (guards the digest endpoint) are optional, with no committed defaults. `docker-compose.hostnet.yml` is a workaround for engines with a broken bridge network. |
 | Vercel | Vercel project on `web/`, Postgres from Neon, any SMTP, an S3 bucket (R2, S3, B2…) | Vercel Hobby is non-commercial only; check the terms. Vercel Blob is not supported (ADR-0012). |
 | Own server | Same compose file with a real SMTP server, `AUTH_SECRET` and own S3 credentials | Change the SeaweedFS credentials in `docker-compose.yml`. |
 
@@ -232,6 +242,25 @@ sequenceDiagram
   W->>M: bcc the bed's gardeners (remind) or the admins (admin), no sender
   W-->>G: 201
 ```
+
+Sending a notification (ADR-0024):
+
+```mermaid
+sequenceDiagram
+  participant F as Feature (e.g. pest entry)
+  participant N as notify()
+  participant D as Postgres
+  participant C as Channels
+  F->>N: key, recipients, vars
+  N->>D: user locale, preferences (or garden defaults), template overrides
+  loop each recipient
+    N->>N: category enabled? radius ok?
+    N->>C: send on each enabled channel (waitlist: e-mail only)
+  end
+  Note over C: e-mail via SMTP, push via Web Push; a failing channel is logged
+```
+
+Weekly digest: the web process checks hourly and calls `runDigest` on Mondays (UTC); `runDigest` sends at most once per six days (atomic claim on `garden_settings.last_digest_at`), also when called from `GET /api/cron/digest` (`CRON_SECRET`; on Vercel, schedule Vercel Cron weekly).
 
 ## 9. Architecture decisions
 

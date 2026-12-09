@@ -24,7 +24,9 @@
     "map": "Kreslenie mapy",
     "gardenMap": "Mapa záhrady",
     "plants": "Rastliny",
-    "unmaintained": "Neudržiavané hriadky"
+    "unmaintained": "Neudržiavané hriadky",
+    "notifications": "Upozornenia",
+    "adminNotifications": "Nastavenie upozornení"
   },
   "people": {
     "title": "Ľudia",
@@ -327,5 +329,39 @@
     "noReports": "Žiadne otvorené hlásenia.",
     "done": "Hotovo",
     "over": "Nad limitom"
+  },
+  "notifications": {
+    "title": "Upozornenia",
+    "adminTitle": "Nastavenie upozornení",
+    "back": "Späť",
+    "categories": "Upozorňovať ma na",
+    "channels": "Cez",
+    "category": {
+      "pest": "Škodcov v okolí",
+      "task": "Úlohy",
+      "pinned": "Nové pripnuté príspevky",
+      "digest": "Týždenný prehľad"
+    },
+    "channel": {
+      "email": "E-mail",
+      "push": "Push na mojich zariadeniach"
+    },
+    "radius": "Okruh pre škodcov v metroch",
+    "radiusHint": "0 znamená celú záhradu.",
+    "save": "Uložiť",
+    "pushOn": "Zapnúť push na tomto zariadení",
+    "pushOff": "Vypnúť push na tomto zariadení",
+    "pushUnsupported": "Tento prehliadač push nepodporuje.",
+    "pushDenied": "Push je v tomto prehliadači zablokovaný.",
+    "defaults": "Predvolené nastavenie pre pestovateľov, ktorí si nič nezmenili",
+    "placeholders": "Zástupné znaky: {bed}, {beds}, {count}, {url}. Vyprázdnením oboch polí jazyka sa vráti pôvodný text.",
+    "template": {
+      "signin": "E-mail s prihlásením",
+      "pest": "Škodca v okolí",
+      "task": "Úloha",
+      "pinned": "Pripnutý príspevok",
+      "digest": "Týždenný prehľad",
+      "waitlist": "Ponuka z čakacej listiny (len e-mail)"
+    }
   }
 }

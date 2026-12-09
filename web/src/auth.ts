@@ -4,6 +4,7 @@ import Google from "next-auth/providers/google";
 import { DrizzleAdapter } from "@auth/drizzle-adapter";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
+import { sendSignInMail } from "@/lib/notify/signin";
 import { users, accounts, sessions, verificationTokens } from "@/db/schema";
 
 type Role = "admin" | "gardener";
@@ -23,7 +24,7 @@ export const googleEnabled = () => !!(process.env.AUTH_GOOGLE_ID && process.env.
 export const { handlers, auth, signIn, signOut } = NextAuth(() => ({
   adapter: DrizzleAdapter(db, { usersTable: users, accountsTable: accounts, sessionsTable: sessions, verificationTokensTable: verificationTokens }),
   providers: [
-    Nodemailer({ server: process.env.EMAIL_SERVER, from: process.env.EMAIL_FROM }),
+    Nodemailer({ server: process.env.EMAIL_SERVER, from: process.env.EMAIL_FROM, sendVerificationRequest: sendSignInMail }),
     ...(googleEnabled() ? [Google] : []),
   ],
   pages: { signIn: "/login", verifyRequest: "/login", error: "/login" },

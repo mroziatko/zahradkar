@@ -14,6 +14,8 @@ export default async function Home() {
       <p className="muted" style={{ margin: 0 }}>{t("signedInAs", { email: user.email ?? "" })} · {t(`role.${user.role}`)}</p>
       <Link href="/map">{t("gardenMap")}</Link>
       <Link href="/plants">{t("plants")}</Link>
+      <Link href="/notifications">{t("notifications")}</Link>
+      {user.role === "admin" && <Link href="/admin/notifications">{t("adminNotifications")}</Link>}
       {user.role === "admin" && <Link href="/admin/people">{t("people")}</Link>}
       {user.role === "admin" && <Link href="/admin/unmaintained">{t("unmaintained")}</Link>}
       {user.role === "admin" && <Link href="/admin/map">{t("map")}</Link>}

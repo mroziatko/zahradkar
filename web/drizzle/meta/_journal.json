@@ -78,6 +78,13 @@
       "when": 1796831330870,
       "tag": "0010_silent_nekra",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796833727552,
+      "tag": "0011_blue_blacklash",
+      "breakpoints": true
     }
   ]
 }

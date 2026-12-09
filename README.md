@@ -57,4 +57,4 @@ Note: the Vercel Hobby plan is for personal, non-commercial use only; check its 
 
 ## Configuration
 
-See `web/.env.example`. Google sign-in appears only when `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` are set.
+See `web/.env.example`. Optional notification settings: `VAPID_PUBLIC_KEY`/`VAPID_PRIVATE_KEY` turn on Web Push (generate with `npx web-push generate-vapid-keys`); `CRON_SECRET` enables `GET /api/cron/digest` (send `Authorization: Bearer <secret>`, call it weekly). Neither has a default. Set `CRON_SECRET` for both `docker compose up` and `npm run e2e` to run the digest e2e check. Google sign-in appears only when `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` are set.

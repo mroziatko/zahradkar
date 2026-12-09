@@ -1,6 +1,7 @@
 import { and, desc, eq, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import { bedGardeners, fieldEntries, files, users } from "@/db/schema";
+import { reportPest } from "@/lib/notify/notify";
 import { confirmPlanting } from "./plantings";
 import type { EntryType, parseEntry } from "./field-book-parse.ts";
 
@@ -26,11 +27,14 @@ export async function addEntry(bedId: string, userId: string, e: NonNullable<Ret
     if (f?.by !== userId || used) return false;
   }
   // one transaction: a failed insert (photo used in parallel, unique file_id) must not leave the plan planted
-  return db.transaction(async (tx) => {
+  const saved = await db.transaction(async (tx) => {
     if (e.plantingId && !(await confirmPlanting(bedId, e.plantingId, year, tx))) return false;
     await tx.insert(fieldEntries).values({ bedId, authorId: userId, type: e.type, title: e.title, note: e.note, sectionId: e.sectionId, fileId: e.fileId });
     return true;
   }).catch(() => false);
+  // a pest entry alerts gardeners within their radius (ADR-0024); a failed alert never undoes the entry
+  if (saved && e.type === "pests") await reportPest(bedId, userId).catch((err) => console.error("pest notification failed", err));
+  return saved;
 }
 
 /** The bed a stored photo belongs to; null for files outside the field book. */

@@ -52,6 +52,10 @@ services:
       S3_ACCESS_KEY: hriadka
       S3_SECRET_KEY: hriadka-local-secret
       S3_CREATE_BUCKET: "true"
+      # Optional. Web Push stays off without VAPID keys (`npx web-push generate-vapid-keys`); GET /api/cron/digest answers 404 without CRON_SECRET.
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      CRON_SECRET: ${CRON_SECRET:-}
 
 volumes:
   db-data:

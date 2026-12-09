@@ -1,0 +1,44 @@
+// Built-in message templates; the admin can override each per language (ADR-0024). Placeholders: {bed} {beds} {count} {url}.
+export const LOCALES = ["sk", "en"] as const;
+export type Locale = (typeof LOCALES)[number];
+export const TEMPLATE_KEYS = ["signin", "pest", "task", "pinned", "digest", "waitlist"] as const;
+export type TemplateKey = (typeof TEMPLATE_KEYS)[number];
+export type Template = { subject: string; body: string };
+
+export const DEFAULT_TEMPLATES: Record<TemplateKey, Record<Locale, Template>> = {
+  signin: {
+    sk: { subject: "Prihlásenie do Hriadky", body: "Na prihlásenie otvorte tento odkaz:\n{url}\n\nAk ste o prihlásenie nežiadali, správu ignorujte." },
+    en: { subject: "Sign in to Hriadka", body: "Open this link to sign in:\n{url}\n\nIf you did not ask for it, ignore this message." },
+  },
+  pest: {
+    sk: { subject: "Škodca pri hriadke {bed}", body: "V hriadke {bed} bol nahlásený škodca, ktorý je vo vašom okolí." },
+    en: { subject: "Pest near bed {bed}", body: "A pest was reported in bed {bed}, within your radius." },
+  },
+  task: {
+    sk: { subject: "Nová úloha", body: "Bola vám pridelená alebo je splatná úloha." },
+    en: { subject: "New task", body: "A task was assigned to you or is due." },
+  },
+  pinned: {
+    sk: { subject: "Nový pripnutý príspevok", body: "Na nástenke je nový pripnutý príspevok." },
+    en: { subject: "New pinned post", body: "There is a new pinned post on the board." },
+  },
+  digest: {
+    sk: { subject: "Týždenný prehľad z Hriadky", body: "Za posledný týždeň pribudlo {count} záznamov od spolupestovateľov v hriadkach: {beds}." },
+    en: { subject: "Your weekly Hriadka digest", body: "This week co-gardeners added {count} field-book entries in beds: {beds}." },
+  },
+  waitlist: {
+    sk: { subject: "Uvoľnila sa hriadka", body: "Pre vás sa uvoľnila hriadka {bed}. Ozvite sa správcovi záhrady." },
+    en: { subject: "A bed is free for you", body: "Bed {bed} is free for you. Contact the garden admin." },
+  },
+};
+
+/** Replaces {name} with vars[name]; unknown placeholders become empty. */
+export const render = (text: string, vars: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
+
+/** Admin override if present, else the built-in text. */
+export function pickTemplate(key: TemplateKey, locale: Locale, overrides: { key: string; locale: string; subject: string; body: string }[]): Template {
+  return overrides.find((o) => o.key === key && o.locale === locale) ?? DEFAULT_TEMPLATES[key][locale];
+}
+
+export const isLocale = (v: unknown): v is Locale => (LOCALES as readonly unknown[]).includes(v);
+export const isTemplateKey = (v: unknown): v is TemplateKey => (TEMPLATE_KEYS as readonly unknown[]).includes(v);

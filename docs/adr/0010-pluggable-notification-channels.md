@@ -1,6 +1,6 @@
 # 0010 – Pluggable notification channels; MVP push and e-mail
 
-Date: 2026-12-09 · Status: accepted, not yet built
+Date: 2026-12-09 · Status: accepted; built (ADR-0024)
 
 ## Context
 WhatsApp was requested. Its Business Cloud API needs a verified Meta business account per garden, approved
