@@ -18,8 +18,8 @@ export async function addPlanting(bedId: string, p: NonNullable<ReturnType<typeo
 }
 
 /** A plan becomes planted; only this season's plans can (the field-book "Planting" entry will call this too, ADR-0009). */
-export async function confirmPlanting(bedId: string, id: string, year: number) {
-  const rows = await db.update(plantings).set({ status: "planted" })
+export async function confirmPlanting(bedId: string, id: string, year: number, tx: Pick<typeof db, "update"> = db) {
+  const rows = await tx.update(plantings).set({ status: "planted" })
     .where(and(eq(plantings.id, id), eq(plantings.bedId, bedId), eq(plantings.season, year))).returning({ id: plantings.id });
   return rows.length > 0;
 }

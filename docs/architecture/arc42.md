@@ -63,7 +63,7 @@ C4Container
   Person(user, "Gardener / admin")
   System_Boundary(h, "Hriadka instance") {
     Container(web, "Web app", "Next.js 16, Node 24", "Pages, server actions, Auth.js API, migrations on start")
-    ContainerDb(db, "Database", "Postgres 17", "Users, sessions, file metadata, garden map, beds, bed sections, plantings, plants and companion pairs")
+    ContainerDb(db, "Database", "Postgres 17", "Users, sessions, file metadata, garden map, beds, bed sections, plantings, field-book entries, plants and companion pairs")
     Container(store, "Object storage", "S3-compatible; SeaweedFS locally", "Photos and map underlay (ADR-0012)")
   }
   System_Ext(smtp, "SMTP server")
@@ -79,7 +79,7 @@ Components inside the web app (C4 level 3):
 C4Component
   title Web app components (C4 level 3)
   Container_Boundary(web, "Web app") {
-    Component(pages, "Pages", "React Server Components", "src/app: login, home, map (gardener map), bed/[id], admin/people, admin/map (server page), plants, admin/plants")
+    Component(pages, "Pages", "React Server Components", "src/app: login, home, map (gardener map), bed/[id], bed/[id]/book (field book), admin/people, admin/map (server page), plants, admin/plants")
     Component(api, "API routes", "Route handlers", "api/files, files/[id], api/map, api/map/publish; each checks the session")
     Component(editor, "Map editor", "React client component", "/admin/map: draws shapes in metres, autosaves the draft, publishes (ADR-0014)")
     Component(map, "Map model", "TypeScript", "src/lib/map: types, geometry, validation, draft/publish store")
@@ -107,6 +107,8 @@ C4Component
   Rel(api, dbm, "garden_settings, bed_neighbour_override")
   Rel(pages, api, "plant forms POST /api/plants (propose, CRUD, approve, companions)")
   Rel(api, dbm, "plant, plant_companion")
+  Rel(pages, api, "field book: POST /api/beds/:id/field-book; photo via POST /api/files (ADR-0021)")
+  Rel(api, dbm, "field_entry")
   Rel(mig, dbm, "seedPlants on empty plant table")
   Rel(pages, api, "split editor (/bed/[id]/split) PUT /api/beds/[id]/sections")
   Rel(api, dbm, "bed_section")
@@ -230,7 +232,7 @@ See [`docs/adr`](../adr/README.md).
 | Sign-in e-mail uses Auth.js's default English text | Slovak users get an English e-mail | Localized template with the notifications work ([#14](https://github.com/mroziatko/zahradkar/issues/14)). |
 | Some Docker engines (Kiri/WSL2) have no bridge networking | Local build/run fails | Host-network builder + `docker-compose.hostnet.yml`, documented in README. |
 | `next-auth` v5 is still beta | API changes on upgrade | Pin the version; upgrade deliberately. |
-| Any signed-in user can read any uploaded file | A gardener could open another bed's field-book photo by its id | Per-file access check with the field book ([#11](https://github.com/mroziatko/zahradkar/issues/11)); `shortcut:` in `files/[id]/route.ts`. |
+| A new kind of upload could be served to the wrong people | `/files/:id` allows only the bed's gardeners and admin for field-book photos, and only the uploader and admin for a gardener's unattached upload; files the admin uploaded (map underlay) are open to any signed-in user | `files/[id]/route.ts` (ADR-0021); a public file kind needs an explicit rule there. |
 | SeaweedFS ignores its S3 config file; auth only via env credentials | A misconfigured deployment allows anonymous S3 access | `e2e/storage.e2e.ts` asserts wrong credentials are refused. |
 
 ## 12. Glossary

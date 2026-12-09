@@ -1,10 +1,18 @@
 import { eq } from "drizzle-orm";
 import { auth } from "@/auth";
 import { db } from "@/db";
-import { files } from "@/db/schema";
+import { files, users } from "@/db/schema";
+import { editableBed } from "@/lib/beds/sections";
+import { bedOfFile } from "@/lib/beds/field-book";
 import { getObject } from "@/lib/storage";
 
-// shortcut: any signed-in gardener can read any file; field-book photos (#11) need a per-bed check.
+async function uploadedByAdmin(userId: string | null) {
+  if (!userId) return false;
+  const [u] = await db.select({ role: users.role }).from(users).where(eq(users.id, userId));
+  return u?.role === "admin";
+}
+
+// A photo in a field book needs the bed's gardener or the admin; one a gardener uploaded and did not attach yet only that gardener or the admin; files the admin uploaded (map underlay) are readable by any signed-in user (ADR-0021).
 export async function GET(_request: Request, ctx: RouteContext<"/files/[id]">) {
   const session = await auth();
   if (!session?.user) return new Response("Unauthorized", { status: 401 });
@@ -12,6 +20,11 @@ export async function GET(_request: Request, ctx: RouteContext<"/files/[id]">) {
   const { id } = await ctx.params;
   const file = await db.query.files.findFirst({ where: eq(files.id, id) });
   if (!file) return new Response("Not found", { status: 404 });
+
+  const bedId = await bedOfFile(id);
+  const isAdmin = session.user.role === "admin";
+  const allowed = bedId ? await editableBed(session.user.id!, isAdmin, bedId) : isAdmin || file.uploadedBy === session.user.id || (await uploadedByAdmin(file.uploadedBy));
+  if (!allowed) return new Response("Not found", { status: 404 });
 
   const object = await getObject(file.key);
   return new Response(object.body, {

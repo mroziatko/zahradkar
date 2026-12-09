@@ -178,7 +178,8 @@
     "noNeighbours": "No neighbours",
     "back": "Back to the map",
     "section": "Section {letter} · {area} m²",
-    "split": "Split bed"
+    "split": "Split bed",
+    "book": "Field book"
   },
   "plants": {
     "title": "Plants",
@@ -257,5 +258,32 @@
     "status": "Status",
     "add": "Add",
     "error": "Could not save."
+  },
+  "book": {
+    "title": "What happened",
+    "bed": "Bed {bed}",
+    "filters": "Entry type",
+    "all": "All",
+    "types": {
+      "planting": "Planting",
+      "care": "Care",
+      "harvest": "Harvest",
+      "pests": "Pests"
+    },
+    "section": "Section",
+    "sectionLabel": "Section {letter}",
+    "wholeBed": "Whole bed",
+    "empty": "No entries yet.",
+    "add": "Add entry",
+    "type": "Type",
+    "note": "Note (optional)",
+    "confirms": "Confirms plan",
+    "confirmsNone": "No plan",
+    "photo": "Photo (optional)",
+    "save": "Save entry",
+    "error": "Could not save.",
+    "someone": "Co-gardener",
+    "former": "Former gardener",
+    "back": "Back to the bed"
   }
 }

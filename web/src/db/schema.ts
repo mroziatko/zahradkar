@@ -171,3 +171,19 @@ export const plantings = pgTable("planting", {
   status: plantingStatusEnum("status").notNull().default("planned"),
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
 });
+
+export const fieldEntryTypeEnum = pgEnum("field_entry_type", ["planting", "care", "harvest", "pests"]);
+
+// The bed's field book (ADR-0021). sectionId has no foreign key (virtual whole-bed section, like plantings).
+// author_id becomes null when the account is deleted: shown as "former gardener" (ADR-0007).
+export const fieldEntries = pgTable("field_entry", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  bedId: text("bed_id").notNull().references(() => beds.id),
+  sectionId: text("section_id"),
+  type: fieldEntryTypeEnum("type").notNull(),
+  title: text("title").notNull(),
+  note: text("note").notNull().default(""),
+  fileId: text("file_id").unique().references(() => files.id, { onDelete: "set null" }),
+  authorId: text("author_id").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+});

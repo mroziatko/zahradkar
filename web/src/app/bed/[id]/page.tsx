@@ -10,7 +10,7 @@ import { plantingsOf } from "@/lib/beds/plantings";
 import { listPlants } from "@/lib/plants/store";
 import { area } from "@/lib/map/geometry";
 
-// Bed screen: sections with their plantings; the field book arrives with a later issue.
+// Bed screen: sections with their plantings, link to the field book.
 export default async function BedPage({ params }: PageProps<"/bed/[id]">) {
   const user = await requireUser();
   const { id } = await params;
@@ -37,7 +37,8 @@ export default async function BedPage({ params }: PageProps<"/bed/[id]">) {
           </section>
         ))}
       </div>
-      <Link className="btn primary" style={{ display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }} href={`/bed/${bed.id}/split`}>{t("split")}</Link>
+      <Link className="btn primary" data-testid="book-link" style={{ display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }} href={`/bed/${bed.id}/book`}>{t("book")}</Link>
+      <Link className="btn" style={{ display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }} href={`/bed/${bed.id}/split`}>{t("split")}</Link>
       <Link href="/map">{t("back")}</Link>
     </main>
   );

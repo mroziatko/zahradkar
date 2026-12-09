@@ -178,7 +178,8 @@
     "noNeighbours": "Bez susedov",
     "back": "Späť na mapu",
     "section": "Úsek {letter} · {area} m²",
-    "split": "Rozdeliť záhon"
+    "split": "Rozdeliť záhon",
+    "book": "Poľná kniha"
   },
   "plants": {
     "title": "Rastliny",
@@ -257,5 +258,32 @@
     "status": "Stav",
     "add": "Pridať",
     "error": "Nepodarilo sa uložiť."
+  },
+  "book": {
+    "title": "Čo sa stalo",
+    "bed": "Záhon {bed}",
+    "filters": "Typ záznamu",
+    "all": "Všetko",
+    "types": {
+      "planting": "Výsadba",
+      "care": "Starostlivosť",
+      "harvest": "Zber",
+      "pests": "Škodcovia"
+    },
+    "section": "Sekcia",
+    "sectionLabel": "Sekcia {letter}",
+    "wholeBed": "Celý záhon",
+    "empty": "Zatiaľ žiadne záznamy.",
+    "add": "Pridať záznam",
+    "type": "Typ",
+    "note": "Poznámka (nepovinné)",
+    "confirms": "Potvrdzuje plán",
+    "confirmsNone": "Bez plánu",
+    "photo": "Fotka (nepovinné)",
+    "save": "Uložiť záznam",
+    "error": "Nepodarilo sa uložiť.",
+    "someone": "Spolupestovateľ",
+    "former": "Bývalý pestovateľ",
+    "back": "Späť na záhon"
   }
 }
