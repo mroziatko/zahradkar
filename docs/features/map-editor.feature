@@ -65,3 +65,27 @@ Feature: Admin map editor
     When the admin uploads a JPEG, PNG or WebP as the underlay
     Then it is shown under the map with a chosen width in metres, position and opacity
     And it is saved with the draft, and can be removed
+
+  Scenario: Moving around the map with mouse and keyboard
+    Given the editor is open on a computer
+    When the admin turns the mouse wheel over the map, vertically or horizontally
+    Then the map scrolls in that direction and the page does not
+    When the admin holds Ctrl and turns the wheel
+    Then the map zooms in or out around the cursor and the browser does not zoom
+    And + and − zoom, 0 fits the whole garden, arrows pan, and Space + drag or the middle button pans with any tool
+    And V, H, P, R, C, O and L pick the select, pan, polygon, rectangle, circle, point and line tools
+    But keys typed into a field are not shortcuts
+
+  Scenario: The pan tool only moves the view
+    Given the admin picked the pan tool
+    When the admin drags across a bed
+    Then the view moves and the bed is neither selected nor changed
+
+  Scenario: Locking an object
+    Given the garden outline is selected
+    When the admin presses "Lock" or Ctrl + Shift + L
+    Then the outline shows a lock, has no drag handles, its properties can't be changed and Delete does not remove it
+    And the lock is saved with the draft
+    When the admin presses "Unlock"
+    Then the outline can be edited again
+    And the map accepts "locked" only as true or false

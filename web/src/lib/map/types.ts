@@ -21,6 +21,8 @@ export type Feature = {
   shape: Shape;
   label?: string;
   bed?: { number: string; kind: BedKind };
+  /** Editor-only guard: a locked feature can't be changed or deleted until unlocked (ADR-0035). */
+  locked?: boolean;
 };
 
 /** A photo or plan placed under the map for tracing. */

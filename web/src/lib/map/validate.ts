@@ -41,6 +41,7 @@ export function validateMap(v: unknown): string[] {
     if (!isShape(f.shape)) errors.push(`${at}: bad shape`);
     else if (!ALLOWED_SHAPES[type].includes(f.shape.kind)) errors.push(`${at}: a ${type} can't be a ${f.shape.kind}`);
     if (f.label !== undefined && (typeof f.label !== "string" || f.label.length > 80)) errors.push(`${at}: bad label`);
+    if (f.locked !== undefined && typeof f.locked !== "boolean") errors.push(`${at}: bad locked flag`);
     if (type === "outline") outlines++;
 
     if (type === "bed") {

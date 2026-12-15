@@ -1,9 +1,24 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { changeType, fitView, handles, insertMidpoint, moveHandle, nextBedNumber, parseNumber, push, rectangle, redo, removePoint, replace, setEdgeLength, startHistory, typesFor, undo } from "./editor.ts";
+import { changeType, fitView, handles, insertMidpoint, moveHandle, nextBedNumber, panView, parseNumber, push, rectangle, redo, removePoint, replace, setEdgeLength, startHistory, typesFor, undo, zoomView } from "./editor.ts";
 import { distance, edgeLengths } from "./geometry.ts";
 import { validateMap } from "./validate.ts";
 import type { GardenMap } from "./types.ts";
+
+test("zooming keeps the anchor point in place; panning moves by a share of the view", () => {
+  const v = { x: 0, y: 0, w: 30, h: 20 };
+  const z = zoomView(v, 2, { x: 6, y: 4 });
+  assert.deepEqual(z, { x: 3, y: 2, w: 15, h: 10 });
+  assert.deepEqual(zoomView(v, 2), { x: 7.5, y: 5, w: 15, h: 10 });
+  assert.equal(zoomView(v, 1000).w, 2);
+  assert.deepEqual(panView(v, 0.1, -0.5), { x: 3, y: -10, w: 30, h: 20 });
+});
+
+test("a locked flag must be a boolean", () => {
+  const f = { id: "a", type: "tree", shape: { kind: "point", at: { x: 1, y: 1 } } };
+  assert.deepEqual(validateMap({ version: 1, features: [{ ...f, locked: true }] }), []);
+  assert.equal(validateMap({ version: 1, features: [{ ...f, locked: "yes" }] }).length, 1);
+});
 
 test("undo and redo walk the history; a new step clears redo; replace adds no step", () => {
   let h = startHistory(1);

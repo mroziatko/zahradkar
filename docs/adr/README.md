@@ -39,3 +39,4 @@ numbered in order; to change a decision, add a new ADR that supersedes the old o
 | [0032](0032-retention-and-account-deletion.md) | Retention: closed waitlist entries purged after 12 months; account deletion keeps entries as "former gardener" | accepted |
 | [0033](0033-deployment-targets.md) | Deployment: one guide for Vercel + Neon and own server, weekly Vercel cron | accepted |
 | [0034](0034-local-dev-sign-in.md) | Local test sign-in without e-mail, only with DEV_LOGIN=true on an http://localhost AUTH_URL | accepted |
+| [0035](0035-map-editor-navigation-and-locks.md) | Map editor: wheel and keyboard navigation, pan tool, locked objects | accepted |

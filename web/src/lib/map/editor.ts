@@ -95,11 +95,14 @@ export function fitView(map: GardenMap): View {
   return { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w, h };
 }
 
-/** Zooms around the view's centre; factor > 1 zooms in. */
-export function zoomView(v: View, factor: number): View {
-  const w = Math.min(2000, Math.max(2, v.w / factor)), h = w / ASPECT;
-  return { x: v.x + v.w / 2 - w / 2, y: v.y + v.h / 2 - h / 2, w, h };
+/** Zooms around `at` (default: the view's centre), which stays put on screen; factor > 1 zooms in. */
+export function zoomView(v: View, factor: number, at: Point = { x: v.x + v.w / 2, y: v.y + v.h / 2 }): View {
+  const w = Math.min(2000, Math.max(2, v.w / factor)), k = w / v.w;
+  return { x: at.x - (at.x - v.x) * k, y: at.y - (at.y - v.y) * k, w, h: w / ASPECT };
 }
+
+/** Shifts the view by a fraction of its size (wheel and arrow keys). */
+export const panView = (v: View, fx: number, fy: number): View => ({ ...v, x: v.x + fx * v.w, y: v.y + fy * v.h });
 
 /** Parses a number typed by a Slovak user ("4,3"); NaN when it isn't one. */
 export const parseNumber = (s: string) => Number(s.replace(/\s/g, "").replace(",", "."));

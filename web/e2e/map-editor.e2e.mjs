@@ -46,3 +46,15 @@ test("a draft with a photo underlay and every shape kind saves and publishes", a
   const g = await gardener();
   assert.equal((await g.fetch(`/files/${fileId}`)).status, 200, "gardeners can load the underlay");
 });
+
+test("a locked object is saved with the draft; a lock that isn't true or false is refused", async () => {
+  const a = await admin();
+  const { updatedAt, map } = await (await a.fetch("/api/map?draft")).json();
+  const lockedTree = { id: "ed-locked", type: "tree", shape: { kind: "point", at: { x: 2, y: 2 } }, locked: true };
+  const bad = await a.fetch("/api/map", json({ map: { ...map, features: [...map.features, { ...lockedTree, locked: "yes" }] }, baseUpdatedAt: updatedAt }));
+  assert.equal(bad.status, 400);
+  const res = await a.fetch("/api/map", json({ map: { ...map, features: [...map.features.filter((f) => f.id !== lockedTree.id), lockedTree] }, baseUpdatedAt: updatedAt }));
+  assert.equal(res.status, 200);
+  const reread = await (await a.fetch("/api/map?draft")).json();
+  assert.equal(reread.map.features.find((f) => f.id === lockedTree.id).locked, true);
+});

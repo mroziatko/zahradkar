@@ -5,16 +5,19 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEven
 import { useLocale, useTranslations } from "next-intl";
 import {
   centre, changeType, edgeCount, fitView, handles, insertMidpoint, moveHandle, newId, nextBedNumber, parseNumber,
-  push, rectangle, redo, removePoint, replace, setEdgeLength, snap, startHistory, typesFor, undo, zoomView, type View,
+  panView, push, rectangle, redo, removePoint, replace, setEdgeLength, snap, startHistory, typesFor, undo, zoomView, type View,
 } from "@/lib/map/editor";
 import { area, distance, perimeter } from "@/lib/map/geometry";
 import type { BedKind, Feature, FeatureType, GardenMap, Point, Shape, Underlay } from "@/lib/map/types";
 import { BED_KINDS } from "@/lib/map/types";
 import { validateMap } from "@/lib/map/validate";
 
-type Tool = "select" | "polygon" | "rectangle" | "circle" | "point" | "line";
-const TOOLS: Tool[] = ["select", "polygon", "rectangle", "circle", "point", "line"];
-const SHAPE_OF: Record<Exclude<Tool, "select">, Shape["kind"]> = { polygon: "polygon", rectangle: "polygon", circle: "circle", point: "point", line: "line" };
+type Tool = "select" | "pan" | "polygon" | "rectangle" | "circle" | "point" | "line";
+type DrawTool = Exclude<Tool, "select" | "pan">;
+const TOOLS: Tool[] = ["select", "pan", "polygon", "rectangle", "circle", "point", "line"];
+const KEY_OF: Record<Tool, string> = { select: "v", pan: "h", polygon: "p", rectangle: "r", circle: "c", point: "o", line: "l" };
+const isDraw = (t: Tool): t is DrawTool => t !== "select" && t !== "pan";
+const SHAPE_OF: Record<DrawTool, Shape["kind"]> = { polygon: "polygon", rectangle: "polygon", circle: "circle", point: "point", line: "line" };
 type Drag = { kind: "vertex"; id: string; i: number; first: boolean } | { kind: "pan"; sx: number; sy: number; view: View };
 type Net = "idle" | "saving" | "conflict" | "error";
 
@@ -47,6 +50,7 @@ export default function MapEditor({ initial, updatedAt }: { initial: GardenMap; 
 
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useRef<Drag | null>(null);
+  const space = useRef(false); // held Space pans with any tool
   const base = useRef(updatedAt);
   const mapRef = useRef(map);
   const savedRef = useRef(initial);
@@ -95,7 +99,7 @@ export default function MapEditor({ initial, updatedAt }: { initial: GardenMap; 
 
   function chooseTool(next: Tool) {
     setTool(next); setDraft([]); setHover(null); setVtx(null);
-    if (next !== "select" && !typesFor(SHAPE_OF[next]).includes(drawType)) setDrawType(typesFor(SHAPE_OF[next])[0]);
+    if (isDraw(next) && !typesFor(SHAPE_OF[next]).includes(drawType)) setDrawType(typesFor(SHAPE_OF[next])[0]);
   }
 
   function create(shape: Shape) {
@@ -119,8 +123,8 @@ export default function MapEditor({ initial, updatedAt }: { initial: GardenMap; 
 
   function onCanvasDown(e: RPointerEvent<SVGSVGElement>) {
     const p = toMap(e);
-    if (tool === "select") {
-      setSel(null); setVtx(null);
+    if (tool === "select" || tool === "pan") {
+      if (tool === "select") { setSel(null); setVtx(null); }
       drag.current = { kind: "pan", sx: e.clientX, sy: e.clientY, view };
       e.currentTarget.setPointerCapture(e.pointerId);
       return;
@@ -155,6 +159,29 @@ export default function MapEditor({ initial, updatedAt }: { initial: GardenMap; 
 
   function onUp() { drag.current = null; }
 
+  /** Middle button or Space + drag pans with any tool, before features or drawing see the click. */
+  function onPanDown(e: RPointerEvent<SVGSVGElement>) {
+    if (e.button !== 1 && !space.current) return;
+    e.stopPropagation(); e.preventDefault();
+    drag.current = { kind: "pan", sx: e.clientX, sy: e.clientY, view };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+
+  // React wheel listeners are passive, so preventDefault (page scroll, browser zoom) needs a native one.
+  useEffect(() => {
+    const svg = svgRef.current!;
+    function onWheel(e: WheelEvent) {
+      e.preventDefault();
+      const r = svg.getBoundingClientRect(), px = e.deltaMode === 1 ? 16 : 1; // Firefox reports lines
+      const swap = e.shiftKey && !e.deltaX; // Shift + vertical wheel scrolls sideways
+      setView((v) => e.ctrlKey || e.metaKey // Ctrl + wheel, and touchpad pinch, zoom at the cursor
+        ? zoomView(v, Math.exp(-e.deltaY * px * 0.002), { x: v.x + ((e.clientX - r.left) / r.width) * v.w, y: v.y + ((e.clientY - r.top) / r.height) * v.h })
+        : panView(v, ((swap ? e.deltaY : e.deltaX) * px) / r.width, (swap ? 0 : e.deltaY * px) / r.height));
+    }
+    svg.addEventListener("wheel", onWheel, { passive: false });
+    return () => svg.removeEventListener("wheel", onWheel);
+  }, []);
+
   function startVertex(e: RPointerEvent, f: Feature, i: number) {
     e.stopPropagation();
     setVtx(i);
@@ -164,16 +191,34 @@ export default function MapEditor({ initial, updatedAt }: { initial: GardenMap; 
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      const field = (e.target as HTMLElement).closest("input, select, textarea");
-      if ((e.ctrlKey || e.metaKey) && !field && (e.key === "z" || e.key === "y")) { e.preventDefault(); setH((x) => (e.key === "y" || e.shiftKey ? redo(x) : undo(x))); }
+      const field = (e.target as HTMLElement).closest("input, select, textarea"), button = (e.target as HTMLElement).closest("button");
+      const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase(); // lower case: Shift turns "z" into "Z"
+      const zoom = k === "+" || k === "=" ? 1.25 : k === "-" ? 0.8 : 0;
+      const arrow = ({ arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] } as Record<string, number[]>)[k];
+      const toolKey = TOOLS.find((x) => KEY_OF[x] === k);
+      if (mod && !field && (k === "z" || k === "y")) { e.preventDefault(); setH((x) => (k === "y" || e.shiftKey ? redo(x) : undo(x))); }
       else if (field) return;
-      else if (e.key === "Enter" && !(e.target as HTMLElement).closest("button")) finish();
-      else if (e.key === "Escape") { setDraft([]); setHover(null); }
-      else if ((e.key === "Delete" || e.key === "Backspace") && sel) remove(sel);
+      else if (mod && e.shiftKey && k === "l") { e.preventDefault(); if (sel) toggleLock(sel); }
+      else if (mod && (zoom || k === "0")) { e.preventDefault(); setView((v) => (zoom ? zoomView(v, zoom) : fitView(map))); } // instead of browser zoom
+      else if (mod || e.altKey) return;
+      else if (zoom) setView((v) => zoomView(v, zoom));
+      else if (k === "0") setView(fitView(map));
+      else if (arrow) { e.preventDefault(); const step = e.shiftKey ? 0.25 : 0.05; setView((v) => panView(v, arrow[0] * step, arrow[1] * step)); }
+      else if (k === " " && !button) { e.preventDefault(); space.current = true; }
+      else if (toolKey) chooseTool(toolKey);
+      else if (k === "enter" && !button) finish();
+      else if (k === "escape") { setDraft([]); setHover(null); }
+      else if ((k === "delete" || k === "backspace") && selected && !selected.locked) remove(selected.id);
     }
+    const onKeyUp = (e: KeyboardEvent) => { if (e.key === " ") space.current = false; };
+    const onBlur = () => { space.current = false; };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("keyup", onKeyUp);
+    window.addEventListener("blur", onBlur);
+    return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("keyup", onKeyUp); window.removeEventListener("blur", onBlur); };
   });
+
+  const toggleLock = (id: string) => update(id, (f) => ({ ...f, locked: f.locked ? undefined : true }));
 
   function remove(id: string) {
     commit({ ...map, features: map.features.filter((f) => f.id !== id) });
@@ -195,7 +240,7 @@ export default function MapEditor({ initial, updatedAt }: { initial: GardenMap; 
   const status = errors.length ? "invalid" : net === "conflict" || net === "error" ? net : net === "saving" ? "saving" : dirty ? "dirty" : "saved";
   const features = [...map.features].sort((a, b) => Number(b.type === "outline") - Number(a.type === "outline"));
   const u = map.underlay;
-  const preview = tool !== "select" && draft.length ? [...draft, ...(hover ? [hover] : [])] : [];
+  const preview = isDraw(tool) && draft.length ? [...draft, ...(hover ? [hover] : [])] : [];
 
   return (
     <div className="ed" data-testid="map-editor">
@@ -225,14 +270,15 @@ export default function MapEditor({ initial, updatedAt }: { initial: GardenMap; 
         <div className="ed-canvas">
           <svg
             ref={svgRef} viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} role="img" aria-label={t("canvas")}
-            style={{ cursor: tool === "select" ? "default" : "crosshair" }}
+            style={{ cursor: tool === "select" ? "default" : tool === "pan" ? "grab" : "crosshair" }}
+            onPointerDownCapture={onPanDown} onMouseDown={(e) => e.button === 1 && e.preventDefault() /* no autoscroll */}
             onPointerDown={onCanvasDown} onPointerMove={onMove} onPointerUp={onUp} onDoubleClick={() => tool !== "select" && finish()}
           >
             {u && <image href={`/files/${encodeURIComponent(u.fileId)}`} x={u.x} y={u.y} width={u.width} height={u.width * 10} preserveAspectRatio="xMinYMin meet" opacity={u.opacity} style={{ pointerEvents: "none" }} />}
             <g style={{ pointerEvents: tool === "select" ? "auto" : "none" }}>
               {features.map((f) => <FeatureShape key={f.id} f={f} on={f.id === sel} fs={view.w * 0.02} onPick={(e) => { e.stopPropagation(); setSel(f.id); setVtx(null); }} />)}
             </g>
-            {tool === "select" && selected && (
+            {tool === "select" && selected && !selected.locked && (
               <g>
                 {selected.shape.kind === "polygon" && selected.shape.points.map((p, i, a) => {
                   const q = a[(i + 1) % a.length];
@@ -250,12 +296,12 @@ export default function MapEditor({ initial, updatedAt }: { initial: GardenMap; 
           </svg>
 
           <div className="ed-float ed-tools" role="toolbar" aria-label={t("toolbar")}>
-            {TOOLS.map((k) => <button key={k} className="ed-tool" aria-pressed={tool === k} onClick={() => chooseTool(k)}>{t(`tools.${k}`)}</button>)}
+            {TOOLS.map((k) => <button key={k} className="ed-tool" aria-pressed={tool === k} title={`${t(`tools.${k}`)} (${KEY_OF[k].toUpperCase()})`} aria-keyshortcuts={KEY_OF[k]} onClick={() => chooseTool(k)}>{t(`tools.${k}`)}</button>)}
           </div>
 
           <div className="ed-float ed-hint">
             <span>{t(`hints.${tool}`)}</span>
-            {tool !== "select" && (
+            {isDraw(tool) && (
               <div className="row" style={{ gap: 6 }}>
                 <select className="input" style={{ height: 36, width: "auto" }} aria-label={t("drawType")} value={drawType} onChange={(e) => setDrawType(e.target.value as FeatureType)}>
                   {typesFor(SHAPE_OF[tool]).map((k) => <option key={k} value={k}>{t(`types.${k}`)}</option>)}
@@ -267,9 +313,9 @@ export default function MapEditor({ initial, updatedAt }: { initial: GardenMap; 
           </div>
 
           <div className="ed-float ed-zoom">
-            <button className="ed-icon" aria-label={t("zoomOut")} onClick={() => setView(zoomView(view, 0.8))}>−</button>
-            <button className="ed-icon" onClick={() => setView(fitView(map))}>{t("fit")}</button>
-            <button className="ed-icon" aria-label={t("zoomIn")} onClick={() => setView(zoomView(view, 1.25))}>+</button>
+            <button className="ed-icon" aria-label={t("zoomOut")} title={`${t("zoomOut")} (−)`} onClick={() => setView(zoomView(view, 0.8))}>−</button>
+            <button className="ed-icon" title={`${t("fit")} (0)`} onClick={() => setView(fitView(map))}>{t("fit")}</button>
+            <button className="ed-icon" aria-label={t("zoomIn")} title={`${t("zoomIn")} (+)`} onClick={() => setView(zoomView(view, 1.25))}>+</button>
           </div>
         </div>
 
@@ -279,7 +325,7 @@ export default function MapEditor({ initial, updatedAt }: { initial: GardenMap; 
               key={selected.id} f={selected} vtx={vtx} num={num}
               onShape={(s) => setShape(selected, s)} onUpdate={(fn) => update(selected.id, fn)}
               onType={(type) => update(selected.id, (f) => changeType(map, f, type))}
-              onRemove={() => remove(selected.id)} onVtx={setVtx}
+              onRemove={() => remove(selected.id)} onVtx={setVtx} onLock={() => toggleLock(selected.id)}
             />
           ) : (
             <>
@@ -306,7 +352,7 @@ function FeatureShape({ f, on, fs, onPick }: { f: Feature; on: boolean; fs: numb
   const fill = f.bed ? bedFill[f.bed.kind] : l.fill;
   const common = { fill, stroke: on ? SELECTED : l.stroke, strokeWidth: on ? 0.14 : 0.08, onPointerDown: onPick, style: { cursor: "pointer" } };
   const c = centre(s);
-  const text = f.bed?.number ?? f.label;
+  const text = [f.bed?.number ?? f.label, f.locked && "🔒"].filter(Boolean).join(" ");
   return (
     <g>
       {s.kind === "polygon" && <polygon points={pts(s.points)} strokeLinejoin="round" {...common} />}
@@ -443,9 +489,9 @@ function BedGardeners({ bedId }: { bedId: string }) {
   );
 }
 
-function Properties({ f, vtx, num, onShape, onUpdate, onType, onRemove, onVtx }: {
+function Properties({ f, vtx, num, onShape, onUpdate, onType, onRemove, onVtx, onLock }: {
   f: Feature; vtx: number | null; num: (n: number) => string;
-  onShape: (s: Shape) => void; onUpdate: (fn: (f: Feature) => Feature) => void; onType: (t: FeatureType) => void; onRemove: () => void; onVtx: (i: number | null) => void;
+  onShape: (s: Shape) => void; onUpdate: (fn: (f: Feature) => Feature) => void; onType: (t: FeatureType) => void; onRemove: () => void; onVtx: (i: number | null) => void; onLock: () => void;
 }) {
   const t = useTranslations("mapEditor");
   const s = f.shape;
@@ -461,6 +507,13 @@ function Properties({ f, vtx, num, onShape, onUpdate, onType, onRemove, onVtx }:
         <h2>{f.bed ? `${t("types.bed")} ${f.bed.number}` : f.label || t(`types.${f.type}`)}</h2>
         <span className="muted" style={{ fontSize: 13 }}>{t(`panel.shape.${s.kind}`, { count: poly?.points.length ?? 0 })}</span>
       </div>
+      <button className="ed-chip" aria-pressed={!!f.locked} title={`${t(f.locked ? "panel.unlock" : "panel.lock")} (Ctrl+Shift+L)`} onClick={onLock}>
+        {f.locked ? `🔒 ${t("panel.unlock")}` : t("panel.lock")}
+      </button>
+      {f.locked && <p className="muted" style={{ margin: 0, fontSize: 13 }}>{t("panel.lockedHelp")}</p>}
+
+      {/* a disabled fieldset disables every control inside: a locked object can't be changed */}
+      <fieldset className="ed-lockable" disabled={!!f.locked}>
 
       {(a > 0 || p > 0) && (
         <div className="ed-stats">
@@ -488,8 +541,6 @@ function Properties({ f, vtx, num, onShape, onUpdate, onType, onRemove, onVtx }:
               {BED_KINDS.map((k) => <button key={k} className="ed-chip" aria-pressed={f.bed!.kind === k} onClick={() => onUpdate((o) => ({ ...o, bed: { ...o.bed!, kind: k } }))}>{t(`kinds.${k}`)}</button>)}
             </div>
           </div>
-          <BedGardeners bedId={f.id} />
-          <BedNeighbours bedId={f.id} />
         </>
       ) : (
         <div className="ed-field">
@@ -523,6 +574,9 @@ function Properties({ f, vtx, num, onShape, onUpdate, onType, onRemove, onVtx }:
 
       <div style={{ flex: 1 }} />
       <button className="btn" onClick={onRemove}>{t("panel.delete")}</button>
+      </fieldset>
+      {/* gardeners and neighbours live on the server, not in the map document, so a lock doesn't cover them */}
+      {f.bed && <><BedGardeners bedId={f.id} /><BedNeighbours bedId={f.id} /></>}
     </>
   );
 }

@@ -84,6 +84,7 @@
     "canvas": "Plán záhrady",
     "tools": {
       "select": "Výber",
+      "pan": "Posun",
       "polygon": "Mnohouholník",
       "rectangle": "Obdĺžnik",
       "circle": "Kruh",
@@ -91,12 +92,13 @@
       "line": "Čiara"
     },
     "hints": {
-      "select": "Vyber objekt alebo potiahni bod",
+      "select": "Vyber objekt alebo potiahni bod · medzerník + ťahanie posúva mapu",
       "polygon": "Klikaj body, dokonči Enterom alebo tlačidlom",
       "rectangle": "Klikni dva protiľahlé rohy",
       "circle": "Klikni stred a potom okraj",
       "point": "Klikni, kam objekt patrí",
-      "line": "Klikaj body, dokonči Enterom alebo tlačidlom"
+      "line": "Klikaj body, dokonči Enterom alebo tlačidlom",
+      "pan": "Ťahaj mapu · koliesko posúva, Shift + koliesko do strán, Ctrl + koliesko približuje"
     },
     "finish": "Dokončiť",
     "cancel": "Zrušiť",
@@ -138,7 +140,10 @@
         "circle": "Kruh",
         "point": "Bod",
         "line": "Čiara · {count} bodov"
-      }
+      },
+      "lock": "Zamknúť",
+      "unlock": "Odomknúť",
+      "lockedHelp": "Zamknutý objekt sa nedá upraviť ani odstrániť."
     },
     "underlay": {
       "title": "Fotka pod mapou",

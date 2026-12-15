@@ -63,6 +63,7 @@ th { font-size: 12px; color: var(--muted); border-top: none; }
 .ed-tool { height: 44px; padding: 0 12px; border: none; border-radius: 12px; background: transparent; color: #3f4b43; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
 .ed-tool[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .ed-hint { left: 16px; top: 76px; padding: 8px 14px; font-size: 13px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.ed-lockable { display: contents; }
 .ed-zoom { left: 16px; bottom: 16px; padding: 4px; display: flex; gap: 2px; }
 .ed-icon { min-width: 40px; height: 40px; padding: 0 10px; border: none; border-radius: 10px; background: transparent; font: inherit; font-size: 18px; font-weight: 600; color: var(--ink); cursor: pointer; }
 .ed-icon:disabled { color: #8b968e; cursor: default; }

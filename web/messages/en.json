@@ -84,6 +84,7 @@
     "canvas": "Garden plan",
     "tools": {
       "select": "Select",
+      "pan": "Pan",
       "polygon": "Polygon",
       "rectangle": "Rectangle",
       "circle": "Circle",
@@ -91,12 +92,13 @@
       "line": "Line"
     },
     "hints": {
-      "select": "Pick an object or drag a point",
+      "select": "Pick an object or drag a point · Space + drag pans the map",
       "polygon": "Click points, finish with Enter or the button",
       "rectangle": "Click two opposite corners",
       "circle": "Click the centre, then the edge",
       "point": "Click where the object belongs",
-      "line": "Click points, finish with Enter or the button"
+      "line": "Click points, finish with Enter or the button",
+      "pan": "Drag the map · wheel scrolls, Shift + wheel sideways, Ctrl + wheel zooms"
     },
     "finish": "Finish",
     "cancel": "Cancel",
@@ -138,7 +140,10 @@
         "circle": "Circle",
         "point": "Point",
         "line": "Line · {count} points"
-      }
+      },
+      "lock": "Lock",
+      "unlock": "Unlock",
+      "lockedHelp": "A locked object can't be changed or deleted."
     },
     "underlay": {
       "title": "Photo under the map",

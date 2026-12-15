@@ -83,7 +83,7 @@ C4Component
   Container_Boundary(web, "Web app") {
     Component(pages, "Pages", "React Server Components", "src/app: login, home, map (gardener map), bed/[id], bed/[id]/book (field book), admin/people, admin/map (server page), plants, admin/plants")
     Component(api, "API routes", "Route handlers", "api/files, files/[id], api/map, api/map/publish; each checks the session")
-    Component(editor, "Map editor", "React client component", "/admin/map: draws shapes in metres, autosaves the draft, publishes (ADR-0014)")
+    Component(editor, "Map editor", "React client component", "/admin/map: draws shapes in metres, autosaves the draft, publishes; wheel and keyboard navigation, locks (ADR-0014, ADR-0035)")
     Component(map, "Map model", "TypeScript", "src/lib/map: types, geometry, validation, draft/publish store")
     Component(storage, "Storage", "aws4fetch", "src/lib/storage.ts; src/lib/upload.ts checks images, 10 MB")
     Component(actions, "Server actions", "Next.js", "src/app/actions.ts and inline actions; every action re-checks the role")
@@ -175,7 +175,7 @@ C4Component
 | `web/src/lib/session.ts` | `requireUser`, `requireAdmin` guards used by pages and actions. |
 | `web/src/db` | Drizzle schema and client. Migrations in `web/drizzle`. |
 | `web/src/app/map`, `web/src/app/bed/[id]`, `web/src/lib/beds/gardener.ts` | Gardener map (server-rendered SVG: own bed linked, neighbours by number, others grey) and the bed screen (sections with plantings, `lib/beds/plantings.ts`, ADR-0020); bed numbers only (ADR-0017). |
-| `web/src/app/admin/map` | Admin map editor (client component, SVG): tools, properties, undo/redo, autosave, publish, photo underlay. |
+| `web/src/app/admin/map` | Admin map editor (client component, SVG): tools, properties, undo/redo, autosave, publish, photo underlay; wheel/keyboard navigation, pan tool and locked objects (ADR-0035). |
 | `web/src/app/bed/[id]/split`, `web/src/lib/map/sections.ts`, `web/src/lib/beds/sections.ts`, `web/src/app/api/beds` | Mobile split editor (client component), split/validation logic, section store and API; sections are rows in `bed_section` (ADR-0019). |
 | `web/src/lib/map` | Map document types, geometry (area, perimeter, scale), validation of browser input, draft/publish store. |
 | `web/src/lib/storage.ts`, `upload.ts` | S3 client and upload rules. |
