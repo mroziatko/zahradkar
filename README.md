@@ -23,6 +23,17 @@ docker compose up --build
 Sign in as `admin@hriadka.local` (set `ADMIN_EMAIL` to change it), open Mailpit and click the link.
 That address becomes the first admin; everyone else must be added by an admin under **People**.
 
+Quicker, without e-mail: the sign-in page has **Test accounts** buttons (on while `DEV_LOGIN=true` and
+`AUTH_URL` is `http://localhost`, the Docker default; see [ADR-0034](docs/adr/0034-local-dev-sign-in.md)).
+
+| Account | Role | Note |
+|---|---|---|
+| `admin@hriadka.local` | admin | the `ADMIN_EMAIL` |
+| `gardener1@hriadka.local` | gardener | created on first sign-in, no bed until an admin assigns one |
+| `gardener2@hriadka.local` | gardener | same |
+
+No passwords: one click signs you in. The form below the buttons signs in any other invited e-mail.
+
 Parts can run on their own: `docker compose up db mailpit s3` starts the services without the app.
 
 Tests: `npm test` in `web/` runs unit tests; `npm run e2e` runs end-to-end tests against the running stack.
