@@ -1,7 +1,7 @@
 // docs/features/pests.feature
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { admin, gardener, sql, MAIL } from "./lib.mjs";
+import { admin, gardener, sql, MAIL, APP } from "./lib.mjs";
 
 const json = (method, body) => ({ method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 const PNG = Uint8Array.from(Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64"));
@@ -63,7 +63,7 @@ test("pest reports: bed, point and garden-wide, photo, confirm, resolve, field-b
   const other = await upload(ub);
   for (const bad of [{ scope: "moon" }, { scope: "bed" }, { scope: "bed", bedId: "nope" }, { scope: "point", x: 1 }, { scope: "garden", title: " " }, { scope: "garden", fileId: other }, { scope: "garden", fileId: photo }])
     assert.equal((await report(ua, { title: "t", ...bad })).status, 400);
-  assert.equal((await fetch("http://localhost:3000/api/pests")).status, 401);
+  assert.equal((await fetch(`${APP}/api/pests`)).status, 401);
 
   // everyone sees all reports, nobody sees who reported
   const all = await list(ud);

@@ -1,7 +1,7 @@
 // docs/features/tasks.feature
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { admin, gardener, sql } from "./lib.mjs";
+import { admin, gardener, sql, APP } from "./lib.mjs";
 
 const json = (method, body) => ({ method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 
@@ -19,7 +19,7 @@ test("tasks: create, claim, release, complete per occurrence, assign, delete", a
   assert.equal((await a.fetch("/api/tasks", json("POST", { title: " ", recurrence: "weekly" }))).status, 400);
   assert.equal((await a.fetch("/api/tasks", json("POST", { title: "x", recurrence: "yearly" }))).status, 400);
   assert.equal((await eva.fetch("/api/tasks", json("POST", { title: "x", recurrence: "daily" }))).status, 403);
-  assert.equal((await fetch("http://localhost:3000/api/tasks")).status, 401);
+  assert.equal((await fetch(`${APP}/api/tasks`)).status, 401);
   const [{ id }] = await db`select id from task where title = 'Water herbs'`;
   assert.deepEqual(titles((await lists(eva)).open), ["Water herbs"]);
   assert.match(await (await a.fetch("/admin/tasks")).text(), /Water herbs/);

@@ -1,7 +1,7 @@
 // docs/features/board.feature
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { admin, gardener, sql } from "./lib.mjs";
+import { admin, gardener, sql, APP } from "./lib.mjs";
 
 const json = (method, body) => ({ method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 
@@ -26,7 +26,7 @@ test("board: display name, posts, categories, pinning, comments, former gardener
   assert.equal((await post(ida, { category: "operations", title: "Water off" })).status, 201);
   for (const bad of [{ category: "x", title: "t" }, { category: "community", title: " " }])
     assert.equal((await post(eva, bad)).status, 400);
-  assert.equal((await fetch("http://localhost:3000/api/board")).status, 401);
+  assert.equal((await fetch(`${APP}/api/board`)).status, 401);
 
   // categories filter, authors by display name
   const all = (await (await ida.fetch("/api/board")).json()).posts;

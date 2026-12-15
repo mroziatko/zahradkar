@@ -14,7 +14,9 @@
     "error": "Sign-in failed. Please try again.",
     "noBedTitle": "No bed yet?",
     "noBedBody": "Get in touch with the garden admin.",
-    "waitlistLink": "No bed? Join the waitlist."
+    "waitlistLink": "No bed? Join the waitlist.",
+    "devTitle": "Local test sign-in (no e-mail)",
+    "devSignIn": "Sign in now"
   },
   "home": {
     "title": "Hriadka",

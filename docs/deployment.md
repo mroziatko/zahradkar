@@ -52,6 +52,7 @@ limits cron jobs to once a day, which is why the schedule is weekly.
    - change `POSTGRES_PASSWORD` (and the password in `DATABASE_URL`), the SeaweedFS `AWS_ACCESS_KEY_ID` /
      `AWS_SECRET_ACCESS_KEY` (and `S3_ACCESS_KEY` / `S3_SECRET_KEY`), or point `S3_*` at an external bucket and drop `s3`;
    - set `AUTH_URL` to your public address, `AUTH_TRUST_HOST: "true"`, a long random `AUTH_SECRET` and your `ADMIN_EMAIL`;
+   - delete `DEV_LOGIN` (it is ignored on a public `AUTH_URL` anyway, ADR-0034);
    - do not publish the `db` and `s3` ports (remove the `ports:` lines);
    - keep `S3_CREATE_BUCKET: "true"` if you keep the bundled `s3` service;
    - do not commit this file: it holds real secrets.

@@ -35,3 +35,20 @@ Feature: Passwordless, invite-only sign-in
     Given "eva@example.com" is signed in
     When she signs out
     Then she is on the sign-in page
+
+  Scenario: Local test sign-in without e-mail
+    Given DEV_LOGIN is "true" and AUTH_URL is "http://localhost:3000"
+    When "admin@hriadka.local" uses the local test sign-in
+    Then they are signed in without any e-mail
+    And their role is "admin"
+
+  Scenario: Local test sign-in keeps the invite rule
+    Given DEV_LOGIN is "true" and AUTH_URL is "http://localhost:3000"
+    When "stranger@example.com" uses the local test sign-in
+    Then they are not signed in
+    And the sign-in page says the e-mail is not known and to ask the admin
+
+  Scenario: No local test sign-in on a public address
+    Given DEV_LOGIN is "true" and AUTH_URL is "https://hriadka.example.org"
+    When someone opens the sign-in page
+    Then there is no local test sign-in

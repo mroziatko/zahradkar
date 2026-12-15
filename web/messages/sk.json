@@ -14,7 +14,9 @@
     "error": "Prihlásenie sa nepodarilo. Skúste to znova.",
     "noBedTitle": "Ešte nemáte záhon?",
     "noBedBody": "Ozvite sa správcovi záhrady.",
-    "waitlistLink": "Nemáte hriadku? Zapíšte sa na čakaciu listinu."
+    "waitlistLink": "Nemáte hriadku? Zapíšte sa na čakaciu listinu.",
+    "devTitle": "Lokálne testovacie prihlásenie (bez e-mailu)",
+    "devSignIn": "Prihlásiť hneď"
   },
   "home": {
     "title": "Hriadka",

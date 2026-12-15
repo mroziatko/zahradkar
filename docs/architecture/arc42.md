@@ -51,7 +51,7 @@ C4Context
 
 - **One full-stack Next.js app** (TypeScript) serves pages, server actions and the auth API ([ADR-0003](../adr/0003-nextjs-fullstack.md)).
 - **Postgres only**, accessed with Drizzle; migrations run on server start, so no deploy step is needed ([ADR-0004](../adr/0004-postgres-drizzle-migrations-on-start.md)).
-- **Invite-only, passwordless sign-in**: an admin adds e-mails; people sign in with a link ([ADR-0005](../adr/0005-invite-only-passwordless-sign-in.md)).
+- **Invite-only, passwordless sign-in**: an admin adds e-mails; people sign in with a link ([ADR-0005](../adr/0005-invite-only-passwordless-sign-in.md)). Locally, `DEV_LOGIN=true` adds a sign-in without e-mail ([ADR-0034](../adr/0034-local-dev-sign-in.md)).
 - **Privacy by default**: other gardeners appear as bed numbers ([ADR-0007](../adr/0007-gdpr-bed-numbers-only.md)).
 - **Map in metres as SVG**, geometry computed in code, no GIS database ([ADR-0008](../adr/0008-map-svg-in-metres.md)).
 
