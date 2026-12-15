@@ -16,7 +16,10 @@
     "noBedBody": "Get in touch with the garden admin.",
     "waitlistLink": "No bed? Join the waitlist.",
     "devTitle": "Local test sign-in (no e-mail)",
-    "devSignIn": "Sign in now"
+    "devSignIn": "Sign in now",
+    "devAccounts": "Test accounts",
+    "devAdmin": "Admin",
+    "devGardener": "Gardener {n}"
   },
   "home": {
     "title": "Hriadka",

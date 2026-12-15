@@ -9,6 +9,8 @@ Auth.js credentials sign-in does not work with database sessions (ADR-0005).
 ## Decision
 - With `DEV_LOGIN=true` the sign-in page shows a second form: enter an e-mail and get signed in at once.
 - It keeps the invite rule: only e-mails in the database or `ADMIN_EMAIL` (created as admin on first use).
+- Test accounts: one-click buttons for `ADMIN_EMAIL`, `gardener1@hriadka.local` and `gardener2@hriadka.local`;
+  the two gardeners are created on first use, without a bed.
 - The server action inserts a row into the Auth.js `session` table and sets the `authjs.session-token` cookie,
   so the rest of the app sees a normal database session.
 - It works only when `AUTH_URL` is `http://localhost` or `http://127.0.0.1`. A production copy of

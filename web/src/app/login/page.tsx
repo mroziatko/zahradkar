@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { auth, googleEnabled } from "@/auth";
-import { devLoginEnabled } from "@/lib/dev-login";
+import { devLoginEnabled, devTestGardeners } from "@/lib/dev-login";
 import { devSignIn, emailSignIn, googleSignIn } from "../actions";
 import LocaleSwitch from "../LocaleSwitch";
 
@@ -39,6 +39,16 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
             <input id="email" name="email" type="email" required autoComplete="email" placeholder="meno@priklad.sk" className="input" />
             <button className="btn primary">{t("sendLink")}</button>
           </form>
+          {devLoginEnabled() && (
+            <form action={devSignIn} className="card stack" aria-label={t("devAccounts")}>
+              <strong>{t("devAccounts")}</strong>
+              {[process.env.ADMIN_EMAIL, ...devTestGardeners].map((email, i) => (
+                <button key={i} name="email" value={email} className="btn">
+                  {i ? t("devGardener", { n: i }) : t("devAdmin")} · {email}
+                </button>
+              ))}
+            </form>
+          )}
           {devLoginEnabled() && (
             <form action={devSignIn} className="card stack">
               <label htmlFor="dev-email">{t("devTitle")}</label>

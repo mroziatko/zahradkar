@@ -16,7 +16,10 @@
     "noBedBody": "Ozvite sa správcovi záhrady.",
     "waitlistLink": "Nemáte hriadku? Zapíšte sa na čakaciu listinu.",
     "devTitle": "Lokálne testovacie prihlásenie (bez e-mailu)",
-    "devSignIn": "Prihlásiť hneď"
+    "devSignIn": "Prihlásiť hneď",
+    "devAccounts": "Testovacie účty",
+    "devAdmin": "Správca",
+    "devGardener": "Záhradkár {n}"
   },
   "home": {
     "title": "Hriadka",

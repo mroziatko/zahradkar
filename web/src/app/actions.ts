@@ -7,7 +7,7 @@ import { eq } from "drizzle-orm";
 import { auth, signIn, signOut } from "@/auth";
 import { db } from "@/db";
 import { users, sessions } from "@/db/schema";
-import { devLoginEnabled } from "@/lib/dev-login";
+import { devLoginEnabled, devTestGardeners } from "@/lib/dev-login";
 import { locales } from "@/i18n/request";
 
 export async function emailSignIn(formData: FormData) {
@@ -24,7 +24,8 @@ export async function devSignIn(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const isAdmin = !!email && email === process.env.ADMIN_EMAIL?.trim().toLowerCase();
   let user = await db.query.users.findFirst({ where: eq(users.email, email), columns: { id: true } });
-  if (!user && isAdmin) [user] = await db.insert(users).values({ email, role: "admin" }).returning({ id: users.id });
+  if (!user && (isAdmin || devTestGardeners.includes(email)))
+    [user] = await db.insert(users).values({ email, role: isAdmin ? "admin" : "gardener" }).returning({ id: users.id });
   if (!user) redirect("/login?error=AccessDenied");
   const sessionToken = crypto.randomUUID();
   const expires = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000); // Auth.js default session age

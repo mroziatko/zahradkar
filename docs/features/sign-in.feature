@@ -42,6 +42,13 @@ Feature: Passwordless, invite-only sign-in
     Then they are signed in without any e-mail
     And their role is "admin"
 
+  Scenario: Test accounts for local testing
+    Given DEV_LOGIN is "true" and AUTH_URL is "http://localhost:3000"
+    Then the sign-in page offers buttons for "admin@hriadka.local", "gardener1@hriadka.local" and "gardener2@hriadka.local"
+    When someone clicks "gardener1@hriadka.local"
+    Then the account is created if missing
+    And they are signed in with role "gardener"
+
   Scenario: Local test sign-in keeps the invite rule
     Given DEV_LOGIN is "true" and AUTH_URL is "http://localhost:3000"
     When "stranger@example.com" uses the local test sign-in

@@ -9,3 +9,6 @@ export function devLoginEnabled(env: Record<string, string | undefined> = proces
     return false;
   }
 }
+
+// Created as gardeners on first local test sign-in, so there is something to test with right away.
+export const devTestGardeners = ["gardener1@hriadka.local", "gardener2@hriadka.local"];
